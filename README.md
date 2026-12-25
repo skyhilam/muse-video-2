@@ -2,8 +2,6 @@
 
 單檔、零依賴、免 build step 的電影導演級工作台，專為 Meta **`muse-video-2.0`** API（720p · 原生有聲影片）設計，可直接以 `file://`、本機伺服器、GitHub Pages 或 Cloudflare Pages / Netlify 託管。
 
-- **線上版（GitHub Pages）**：<https://skyhilam.github.io/muse-video-2/>
-
 > BYOK（Bring Your Own Key）：API Key 僅保留於使用者瀏覽器記憶體（勾選「記住」才會寫入 `localStorage` key `muse_video_api_token`），無任何第三方後端、追蹤器或外部 CDN。
 
 ---
@@ -123,7 +121,7 @@ ThreadingHTTPServer(("127.0.0.1", 8787), Proxy).serve_forever()
 
 ### 範例 B：Cloudflare Worker 轉發代理
 ```js
-const ALLOWED_ORIGIN = "https://skyhilam.github.io"; // 改為你的實際網域，切勿使用 "*"
+const ALLOWED_ORIGIN = "https://<your-pages-origin>"; // 改為你的實際 HTTPS 網域，切勿使用 "*"
 const ALLOWED_PATH_RE = /^\/v1\/videos(?:\/[A-Za-z0-9_-]+(?:\/content)?)?$/;
 
 export default {
