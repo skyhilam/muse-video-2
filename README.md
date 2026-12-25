@@ -11,6 +11,7 @@
 ## 核心功能
 
 - **電影觀景窗與構圖輔助**：支援 `16:9` / `9:16` / `21:9` / `4:3` / `3:4` / `1:1` 動態畫幅（`4–30s`）、三分線、標題安全框（`10cqh`）、9:16 短片遮擋區提示（含非直度警訊）、十字準星及中性 D65 環境微光。
+- **神燈直覺引擎（單一 `LLM_` Key 三引擎）**：按 `✦ 神燈` 即可零額外 Key 串聯 `muse-ember-1.1` / `muse-spark-1.3`（`POST /v1/chat/completions`，嚴格 `json_schema` 結構輸出 + `user`-role 視覺讀圖）與 `muse-image-2.0`（`POST /v1/images/generations`，約 `$0.01/張` 首幀關鍵幀閘門）；支援 **2 穩陣 + 1 叛逆野卡** 提案、局部 JSON 微調、可載入 `.md` 硬事實小卡（免 Notion OAuth）、本機 12 筆品味記憶（清除金鑰時同步刪除），並全面改採 **50–90 字正向鏡頭單**（清除會反向錨定瑕疵的負向詞清單）。
 - **分鏡參考圖與安全 `@ImageN` 連動**：最多 20 張參考圖（單張 ≤ 50 MB、總上限 120 MB）、Pointer Events 長按拖曳重排、劇本內行高亮 `@ImageN` 鏡像編輯器、自動補全彈窗（支援鍵盤與中文標點）、無碰撞 `@Image_已刪除_N` 標記、分類導演詞庫（支援自訂詞新增／編輯／刪除）及多步復原。
 - **非線性剪輯級放映室（Screening Player）**：`J / K / L` 穿梭倍速、`← / →` 逐格步進、SMPTE 時間碼、`I / O` A-B 循環區間、`requestVideoFrameCallback` 實測影格率偵測與規格／片長不符警告、連播控全螢幕，以及一鍵定格匯出 PNG 或續拍參考圖。
 - **片庫膠卷（Reel Library）**：預設列表檢視、30 日到期倒數（少於 1 小時顯示分鐘）、到期／收藏／失敗篩選、IndexedDB 縮圖快取、全部頁面掃描（遇錯即停與隨時中止）、批量下載（鎖定選取並完整顯示失敗原因與重試）。
@@ -56,7 +57,7 @@ import re, urllib.request, urllib.error, urllib.parse
 
 TARGET = "https://api.meta.ai"
 ALLOWED_ORIGIN = "http://127.0.0.1:8000"  # 請改為你實際開啟頁面的來源，切勿使用 "*"
-ALLOWED_PATH_RE = re.compile(r"^/v1/videos(?:/[A-Za-z0-9_-]+(?:/content)?)?$")
+ALLOWED_PATH_RE = re.compile(r"^/v1/(?:models|chat/completions|images/generations|videos(?:/[A-Za-z0-9_-]+(?:/content)?)?)$")
 MAX_BODY_BYTES = 160 * 1024 * 1024
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -124,7 +125,7 @@ ThreadingHTTPServer(("127.0.0.1", 8787), Proxy).serve_forever()
 ### 範例 B：Cloudflare Worker 轉發代理
 ```js
 const ALLOWED_ORIGIN = "https://muse-video-2-3pm.pages.dev"; // 改為你的實際 HTTPS 網域，切勿使用 "*"
-const ALLOWED_PATH_RE = /^\/v1\/videos(?:\/[A-Za-z0-9_-]+(?:\/content)?)?$/;
+const ALLOWED_PATH_RE = /^\/v1\/(?:models|chat\/completions|images\/generations|videos(?:\/[A-Za-z0-9_-]+(?:\/content)?)?)$/;
 
 export default {
   async fetch(request) {
@@ -184,7 +185,7 @@ export default {
 
 ### 公開發佈安全自檢清單
 - 切勿將真實 `LLM_` API Key、`.env` 或個人測試日誌提交至 Git 儲存庫。
-- 自架 CORS 代理務必鎖定實際 `ALLOWED_ORIGIN`、限制 `/v1/videos` 路徑並停用自動轉跳，切勿部署開放式萬用字元（`*`）代理。
+- 自架 CORS 代理務必鎖定實際 `ALLOWED_ORIGIN`、限制 `/v1/models`、`chat/completions`、`images/generations` 與 `/v1/videos` 白名單路徑並停用自動轉跳，切勿部署開放式萬用字元（`*`）代理。
 - 若有修改 `index.html` 的 `<script>` 或 `<style>`，提交前務必重新計算並同步第 8 行 CSP 對應的 SHA-256 hash。
 
 ---

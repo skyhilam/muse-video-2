@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <!-- Deploy Note: For HTTP hosting, set response headers: Content-Security-Policy (include frame-ancestors 'none'), X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E7qO59zE93nG5JInmskgFZF3Au4Cjng+SaMdCb4N3Jo='; style-src 'sha256-xAVhhUOhuC7jF81NUzvO2Dw8J35v9Y8jt+RWoVrotOM='; img-src 'self' data: blob: https://meta.ai https://*.meta.ai https://fbcdn.net https://*.fbcdn.net https://fbsbx.com https://*.fbsbx.com; media-src 'self' blob:; connect-src https://api.meta.ai https://*.meta.ai http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oZPtYFzAdFhaNXg9EVo8QqA3TX+II3F75INGAoDGi58='; style-src 'sha256-H65Tdk0d2o1b+yyqhzQnKERvaLGHBMEDAyU9QdwprC0='; img-src 'self' data: blob: https://meta.ai https://*.meta.ai https://fbcdn.net https://*.fbcdn.net https://fbsbx.com https://*.fbsbx.com; media-src 'self' blob:; connect-src https://api.meta.ai https://*.meta.ai http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'none'; form-action 'none';">
 <title>MUSE VIDEO 2.0 · 電影導演工作台</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2308080a'/%3E%3Cpath d='M7 12V7h5M20 7h5v5M25 20v5h-5M12 25H7v-5' stroke='%23f5a623' stroke-width='2.4' fill='none' stroke-linecap='square'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%23f4f3ee'/%3E%3C/svg%3E">
 <style>
@@ -184,6 +184,13 @@ select.fld{appearance:none;-webkit-appearance:none;padding-right:26px;cursor:poi
 .lhd{align-items:baseline;word-break:break-word}.lvl{color:#ffbe4f;text-decoration:underline;border:0;padding:3px 4px;min-height:24px}
 .ldt summary{cursor:pointer;margin-top:4px}.lpy{margin:5px 0 0;color:#c2cad6;white-space:pre-wrap;word-break:break-all;max-height:220px;overflow:auto}.lem2{padding:36px 14px;font:12px var(--fm)}
 .ecl.warn{color:#ffaaa5}
+.gng{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.gnc{padding:10px;border:1px solid #ffffff21;border-radius:8px;background:#08080a;display:flex;flex-direction:column;gap:7px;&.sel{border-color:#f5a623;box-shadow:0 0 0 1px #f5a623}&.wc{border-color:#f5a62366;background:#14110b}}
+.gnp{aspect-ratio:16/9;background:#000;border:1px solid #ffffff12;border-radius:6px;overflow:hidden;& img{width:100%;height:100%;object-fit:contain;display:block}}
+.gnt{font:11.5px/1.45 var(--fu);color:#c0c0cc;max-height:92px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin:0}
+.gnm{min-height:68px;resize:vertical;font-size:12px;line-height:1.5}
+.gbd{padding:1px 6px;border-radius:6px;border:1px solid #ffffff21;background:#17171d;color:#c0c0cc;font:700 11px var(--fm);&.wc{border-color:#f5a62380;background:#f5a62324;color:#ffbe4f}}
+.gns{font:11.5px var(--fm);padding:6px 9px;border-radius:6px;border:1px solid #ffffff21;background:#08080a;color:#c0c0cc;&.ok{border-color:#30d15873;background:#30d15824;color:#91eea7}&.warn{border-color:#f5a62380;background:#f5a62324;color:#ffbe4f}&.err{border-color:#ff453a7a;background:#ff453a26;color:#ffaaa5}}
 .ts{position:fixed;top:calc(var(--bh) + 46px);left:calc((100vw - var(--dw))/2);transform:translateX(-50%);z-index:80;gap:5px;max-width:min(460px,calc(100vw - var(--dw) - 32px));
   &.sp{left:16px;transform:none;align-items:flex-start;max-width:260px}
   &.player-active{top:auto;bottom:18px;left:auto;right:calc(var(--dw) + 14px);transform:none;flex-direction:row-reverse;flex-wrap:nowrap;align-items:center;max-width:min(680px,calc(100vw - var(--dw) - 340px))}
@@ -230,16 +237,16 @@ const AT_RE = /@([^\s，。；：、！？]*)$/, DEL_RE = /@Image_已刪除_\d+(
 const MIME_OK = ["image/jpeg", "image/png", "image/gif", "image/webp", "image/x-icon", "image/vnd.microsoft.icon"];
 const STATUS_OK = new Set(["completed", "queued", "in_progress", "failed", "submitting", "downloading", "detached"]);
 const RATES = [0.25, 0.5, 1, 1.5, 2, 4], PRESETS = [5, 8, 10, 12, 15, 30];
-const K = { tok: "muse_video_api_token", base: "muse_video_base_url", prefs: "muse_video_prefs", draft: "muse_video_draft", chips: "muse_video_custom_chips", meta: "muse_video_lib_meta" };
+const K = { tok: "muse_video_api_token", base: "muse_video_base_url", prefs: "muse_video_prefs", draft: "muse_video_draft", chips: "muse_video_custom_chips", meta: "muse_video_lib_meta", taste: "muse_video_taste" };
 const RATIOS = "16:9,1280,720,28,16|9:16,720,1280,12,21|21:9,1680,720,34,14|4:3,960,720,22,17|3:4,720,960,16,21|1:1,720,720,18,18"
  .split("|").map((s) => { const [value, w, h, wireW, wireH] = s.split(","); return { value, w: +w, h: +h, wireW: +wireW, wireH: +wireH }; });
-const CAT_LBL = { camera: "運鏡", light: "光影", audio: "音效", pacing: "節奏", short: "短片/負向" };
+const CAT_LBL = { camera: "運鏡", light: "光影", audio: "音效", pacing: "節奏", short: "短片/正向" };
 const CHIPS = {
  camera: "低角度慢速推進 (slow push-in)|360° 環繞運鏡 (orbit)|手持微晃紀實 (handheld)|一鏡到底跟拍 (oner)|航拍俯衝轉平視 (drone reveal)|希區柯克變焦 (dolly zoom)",
  light: "黃昏金色逆光 (rim light)|雨夜霓虹反射 (neon rain)|柔光窗邊側照|高反差電影暗調|薄霧體積光束|35mm 菲林微粒",
  audio: "細雨敲打玻璃聲|低沉環境嗡鳴|清脆腳步回音|遠處城市車流聲|微風吹過樹葉聲|克制大提琴長音",
  pacing: "120fps 慢動作細節|緩慢呼吸感節奏|突然靜止定格感|緊湊快速剪接感|自然實時速度",
- short: "[0-3s] 強視覺勾子開場|[3-8s] 中景情緒推進|[8-15s] 高潮轉折收尾|[15-30s] 慢速遠景留白|避免：畫面閃爍、變形面孔、水印、亂碼字幕、多餘手指"
+ short: "[0-3s] 強視覺勾子開場|[3-8s] 中景情緒推進|[8-15s] 高潮轉折收尾|[15-30s] 慢速遠景留白|畫面穩定清晰，自然肢體細節|純環境音，無配樂無螢幕字幕|主角對白：「……」"
 };
 Object.keys(CHIPS).forEach((k) => (CHIPS[k] = CHIPS[k].split("|")));
 const TEMPLATES = [
@@ -377,7 +384,8 @@ const S = {
  libCtrl: null, libBusy: false, loadCancel: false, libSel: {}, failedBatch: [],
  meta: { stars: {}, notes: {}, downloaded: {} }, posters: {}, batchCtrl: null,
  logs: [], logTrunc: false, logDirty: false, logErrOnly: false, logExp: false, unreadErr: false,
- lbIdx: -1, atTa: null, atIdx: 0, atList: [], atQ: ""
+ lbIdx: -1, atTa: null, atIdx: 0, atList: [], atQ: "",
+ taste: { picks: [], notes: [] }, genieModel: "muse-ember-1.1", genieImgModel: "muse-image-2.0", genieProps: [], genieSel: 0, genieBusy: false
 };
 const refPool = new Map(); let poolB = 0, idbWarn = false, idbP = null, idbD = null;
 let ambTimer = null, tickTimer = null, rafScrub = null, vfc = null, layoutRaf = 0;
@@ -494,6 +502,8 @@ const loadStored = () => {
  else if (cc && typeof cc === "object") Object.keys(S.chips).forEach((k) => Array.isArray(cc[k]) && (S.chips[k] = cl(cc[k])));
  const lm = ls.j(K.meta), ob = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
  if (lm && typeof lm === "object") S.meta = { stars: ob(lm.stars), notes: ob(lm.notes), downloaded: ob(lm.downloaded) };
+ const ts = ls.j(K.taste);
+ if (ts && typeof ts === "object") S.taste = { picks: Array.isArray(ts.picks) ? ts.picks.slice(0, 12) : [], notes: Array.isArray(ts.notes) ? ts.notes.slice(0, 12) : [] };
  const d = ls.j(K.draft);
  if (d?.prompt && typeof d.prompt === "string" && d.prompt.trim()) {
  E.prompt.value = d.prompt;
@@ -1332,6 +1342,7 @@ const root = D({ id: "appRoot", c: "app f fc b0" },
   D("f fa g4",
   B("bxs bg", "↶ 復原", restoreUndo, { id: "undoBtn", disabled: true, t: "復原上一步劇本／參考圖改動" }),
   B("bxs bg", "⤢ 展開", () => { E.promptExpandTa.value = E.prompt.value; E.expandCount.textContent = `${E.prompt.value.length} / ${MAX_LEN}`; E.expandCount.classList.toggle("warn", E.prompt.value.length >= MAX_LEN); fillTB(E.expandTagBar, E.promptExpandTa.value); rMir(E.expandBackdrop, E.promptExpandTa.value); openDlg(E.promptExpandModal, E.promptExpandTa); }, { id: "expandPromptBtn", "aria-haspopup": "dialog", t: "展開大編輯器" }),
+  B("bxs ba", "✦ 神燈", () => openGenie(), { id: "genieBtn", "aria-haspopup": "dialog", t: "只掟圖或模糊一句，讀心出 3 方向＋$0.01 首幀關鍵幀" }),
   D("rel",
   B("bxs", "靈感範本 ▾", (e) => { e.stopPropagation(); const o = E.templateMenu.hidden; E.templateMenu.hidden = !o; E.templateBtn.setAttribute("aria-expanded", String(o)); if (o) E.templateMenu.querySelector("button")?.focus(); }, { id: "templateBtn", "aria-expanded": "false", "aria-controls": "templateMenu", "aria-haspopup": "menu" }),
   D({ id: "templateMenu", c: "tmn abs b2 bd2 r2", role: "menu", hidden: true, onkeydown: (e) => { const it = qa('button[role="menuitem"]', E.templateMenu), i = it.indexOf(document.activeElement); if (["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key) && it.length) { e.preventDefault(); it[e.key === "Home" ? 0 : e.key === "End" ? it.length - 1 : (i + (e.key === "ArrowDown" ? 1 : -1) + it.length) % it.length].focus(); } else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); E.templateMenu.hidden = true; E.templateBtn.setAttribute("aria-expanded", "false"); E.templateBtn.focus(); } } })))),
@@ -1400,10 +1411,10 @@ const authM = M("authModal", "authModalTitle", "API 連線設定", [
 ], [
  B("bdn bsm", "清除並忘記 Key", async () => {
  if (!(await askConfirm("清除並忘記 API Key", "確定清除 API Key、自訂代理位址、片庫暫存同日誌紀錄？", "徹底清除"))) return;
- Object.assign(S, { token: "", remember: false, verified: false, verifySig: null, baseUrl: DEFAULT_BASE_URL, ack: false, lib: [], libLoaded: false, libCursor: null, libMore: false, libSel: {}, posters: {}, logs: [], logTrunc: false, logDirty: true });
+ Object.assign(S, { token: "", remember: false, verified: false, verifySig: null, baseUrl: DEFAULT_BASE_URL, ack: false, lib: [], libLoaded: false, libCursor: null, libMore: false, libSel: {}, posters: {}, logs: [], logTrunc: false, logDirty: true, taste: { picks: [], notes: [] }, genieProps: [], genieSel: 0 });
  E.tokenInput.value = ""; E.rememberCheck.checked = false; E.baseInput.value = DEFAULT_BASE_URL; if (draftTimer) { clearTimeout(draftTimer); draftTimer = null; }
- const [r1, r2, r3] = [ls.d(K.tok), ls.d(K.base), ls.d(K.draft)]; await Promise.all([idb(idbD, "refs", "clr"), idb(idbP, "posters", "clr")]);
- uAuth(); rLib(); closeDlg(E.authModal); const bad = !r1.ok || !r2.ok || !r3.ok;
+ const [r1, r2, r3, r4] = [ls.d(K.tok), ls.d(K.base), ls.d(K.draft), ls.d(K.taste)]; await Promise.all([idb(idbD, "refs", "clr"), idb(idbP, "posters", "clr")]);
+ uAuth(); rLib(); uGenieTaste(); closeDlg(E.authModal); const bad = !r1.ok || !r2.ok || !r3.ok || !r4.ok;
  toast(bad ? "記憶體已清，但瀏覽器阻擋清除本地儲存" : "已徹底清除 API Key 同暫存", bad ? "warn" : "ok");
  }, { id: "forgetTokenBtn" }),
  D("mfr f g8", B("", "驗證連線", testConn, { id: "testConnBtn" }), B("ba", "儲存並關閉", saveAuthM, { id: "saveAuthBtn" }))
@@ -1417,6 +1428,138 @@ const expM = M("promptExpandModal", "promptExpandTitle", ["展開劇本編輯器
  D({ id: "expandTagBar", c: "tgb f fw g4 fa", "aria-live": "polite" })
 ], [SP("fht s12 i2", "改動即時同步到控制台並自動存草稿；打 @ 可選參考圖。"), D("mfr f g8", B("ba", "完成返回", () => closeDlg(E.promptExpandModal)))], "mlg");
 const kbdM = M("shortcutsModal", "shortcutsTitle", "鍵盤快捷鍵", D({ id: "kbdList", c: "f fc g6" }), D("mfr f g8", B("ba", "明白", () => closeDlg(E.shortcutsModal))));
+const G_DIR_SCHEMA = { type: "json_schema", json_schema: { name: "genie_directions", strict: true, schema: { type: "object", additionalProperties: false, required: ["proposals"], properties: { proposals: { type: "array", items: { type: "object", additionalProperties: false, required: ["kind", "title", "rationale", "ratio", "duration", "shot_prompt", "keyframe_prompt", "sound_note"], properties: { kind: { type: "string", enum: ["aligned", "wildcard"] }, title: { type: "string" }, rationale: { type: "string" }, ratio: { type: "string", enum: ["16:9", "9:16", "21:9", "4:3", "3:4", "1:1"] }, duration: { type: "integer" }, shot_prompt: { type: "string" }, keyframe_prompt: { type: "string" }, sound_note: { type: "string" } } } } } } } };
+const G_PATCH_SCHEMA = { type: "json_schema", json_schema: { name: "genie_patch", strict: true, schema: { type: "object", additionalProperties: false, required: ["rationale", "ratio", "duration", "shot_prompt", "keyframe_prompt", "sound_note"], properties: { rationale: { type: "string" }, ratio: { type: "string", enum: ["16:9", "9:16", "21:9", "4:3", "3:4", "1:1"] }, duration: { type: "integer" }, shot_prompt: { type: "string" }, keyframe_prompt: { type: "string" }, sound_note: { type: "string" } } } } };
+const G_SYS = "You are a concise cinema director for Meta muse-video-2.0. Return ONLY valid JSON matching the schema. Write shot_prompt in Traditional Chinese (HK natural tone) as a 50-90 word POSITIVE director shot-list: [Setting/Lighting] + [Characters & Actions] + [\"Dialogue\" if any] + [Camera movement] + [Sound cues]. NEVER include negative-prompt lists or words like 避免/不要/avoid/do not/negative prompt; describe clean stability positively (e.g., 畫面穩定清晰、純環境音、無配樂無螢幕文字). Keep keyframe_prompt as a concise English visual still prompt leaving room for motion, zero text overlays. When reference images exist, bind characters as Name from @Image1 etc. Produce exactly 3 proposals: #1 kind='aligned', #2 kind='aligned' (distinct mood/lens), #3 kind='wildcard' (unexpected counter-intuitive yet cinematic twist).";
+const sniffMime = (b64) => b64.startsWith("iVBOR") ? "image/png" : b64.startsWith("/9j/") ? "image/jpeg" : b64.startsWith("R0lGOD") ? "image/gif" : "image/webp";
+const parseJsonTxt = (raw) => JSON.parse(String(raw || "{}").trim().replace(/^```(?:json)?\s*|\s*```$/g, ""));
+const setGStat = (tx, cls = "") => { E.genieStat.hidden = !tx; E.genieStat.className = `gns ${cls}`.trim(); E.genieStat.textContent = tx || ""; };
+const uGenieTaste = () => { const n = S.taste.picks.length; E.genieTasteMeta.textContent = `本地品味記憶：${n} 筆`; E.genieClearTasteBtn.hidden = !n; };
+const openGenie = () => { uGenieTaste(); E.genieModelSel.value = S.genieModel; rGenieCards(); openDlg(E.genieModal, E.genieIdea); };
+const probeGenieModels = async () => {
+ const bv = authOk(); if (!bv) return; setGStat("偵測模型中（GET /v1/models，零費用）…"); E.genieProbeBtn.disabled = true;
+ try {
+  const r = await api("/models"), b = await rJson(r); addLog(r.ok ? "ok" : "err", `${hTag(bv)}GET /models → HTTP ${r.status}`, { count: Array.isArray(b?.data) ? b.data.length : 0 });
+  if (!r.ok) throw new Error(fmtErr(r.status, b));
+  const ids = (Array.isArray(b?.data) ? b.data : []).map((m) => String(m.id || m.name || "")).filter(Boolean);
+  const vid = ids.filter((x) => /video/i.test(x)), img = ids.filter((x) => /image/i.test(x)), chat = ids.filter((x) => !/video|image/i.test(x));
+  if (img.length) S.genieImgModel = img[0];
+  if (chat.length) {
+   const cur = E.genieModelSel.value, opts = [...new Set(["muse-ember-1.1", "muse-spark-1.3", ...chat])].filter((x) => chat.includes(x) || !chat.length);
+   E.genieModelSel.replaceChildren(...opts.map((m) => opt(m, m, m === cur)));
+   S.genieModel = E.genieModelSel.value = opts.includes(cur) ? cur : opts[0];
+  }
+  setGStat(`共 ${ids.length} 模型｜影片 ${vid.length}｜生圖 ${img.length}（${S.genieImgModel}）｜推理 ${chat.length}（${S.genieModel}）`, vid.length && img.length && chat.length ? "ok" : "warn");
+ } catch (e) { setGStat(`偵測失敗：${e?.message || e}`, "err"); }
+ finally { E.genieProbeBtn.disabled = false; }
+};
+const runGenieBrain = async () => {
+ if (S.genieBusy) return; const bv = authOk(); if (!bv) return;
+ const idea = E.genieIdea.value.trim(), facts = E.genieFacts.value.trim().slice(0, 8000);
+ if (!idea && !facts && !S.images.length) return setGStat("請先輸入一句模糊感覺、硬事實小卡，或加入分鏡參考圖。", "warn");
+ const tasteSum = S.taste.picks.slice(0, 6).map((x) => `${x.kind}:${x.ratio}/${x.duration}s ${x.title}`).join(" | ");
+ const uParts = [{ type: "text", text: `User fuzzy idea: ${idea || "(infer purely from attached reference image(s))"}\nHard facts card (optional): ${facts || "(none)"}\nCurrent ref count: ${S.images.length}\nRecent local taste picks (avoid blindly repeating): ${tasteSum || "(none)"}\nReturn 3 proposals: 2 aligned + 1 wildcard.` }];
+ const refs = S.images.slice(0, 4);
+ refs.forEach((im) => uParts.push({ type: "image_url", image_url: { url: im.thumbUrl || im.dataUrl } }));
+ const model = E.genieModelSel.value || S.genieModel; S.genieModel = model;
+ const body = { model, messages: [{ role: "system", content: G_SYS }, { role: "user", content: uParts }], response_format: G_DIR_SCHEMA };
+ addLog("req", `${hTag(bv)}POST /chat/completions（${model} · ${refs.length} 張參考圖）`, { model, refs: refs.length, ideaLen: idea.length, factsLen: facts.length, schema: "genie_directions" });
+ S.genieBusy = true; E.genieBrainBtn.disabled = true; setGStat(`讀心推理中（${model}）…`);
+ try {
+  const r = await api("/chat/completions", { method: "POST", body }), b = await rJson(r);
+  addLog(r.ok ? "ok" : "err", `${hTag(bv)}POST /chat/completions → HTTP ${r.status}`, b);
+  if (!r.ok) throw new Error(fmtErr(r.status, b));
+  const parsed = parseJsonTxt(b?.choices?.[0]?.message?.content);
+  const props = Array.isArray(parsed?.proposals) ? parsed.proposals.slice(0, 3) : [];
+  if (!props.length) throw new Error("模型未回傳提案陣列");
+  S.genieProps = props.map((p, i) => ({ kind: i === 2 ? "wildcard" : p.kind === "wildcard" ? "wildcard" : "aligned", title: String(p.title || `方向 ${i + 1}`), rationale: String(p.rationale || ""), ratio: getR(p.ratio).value, duration: Math.min(30, Math.max(4, parseInt(p.duration, 10) || 10)), shot_prompt: String(p.shot_prompt || ""), keyframe_prompt: String(p.keyframe_prompt || ""), sound_note: String(p.sound_note || ""), kfDU: null, kfMime: "", kfSz: 0, kfStat: "" }));
+  S.genieSel = 0; rGenieCards(); setGStat("已生成 3 個方向（2 穩陣 + 1 叛逆野卡）。可先生首幀（~$0.01/張）肉眼揀選，或直接採用入台。", "ok");
+ } catch (e) { setGStat(`讀心失敗：${e?.message || e}`, "err"); }
+ finally { S.genieBusy = false; E.genieBrainBtn.disabled = false; }
+};
+const genGenieKf = async (idxs, confirmed) => {
+ if (!idxs.length || S.genieBusy) return; const bv = authOk(); if (!bv) return;
+ if (!confirmed) {
+  const prevFoc = retFoc;
+  const ok = await askConfirm("生成關鍵幀首幀", `將呼叫 ${idxs.length} 次 POST /images/generations（${S.genieImgModel}，約 $${(idxs.length * 0.01).toFixed(2)} USD）。確定繼續？`, `生成 ${idxs.length} 張`);
+  openDlg(E.genieModal, E.genieGenAllImgsBtn); retFoc = prevFoc;
+  if (!ok) return;
+ }
+ S.genieBusy = true; E.genieGenAllImgsBtn.disabled = true; setGStat(`生成首幀關鍵幀中（${idxs.length} 張 · ${S.genieImgModel}）…`);
+ await Promise.all(idxs.map(async (i) => {
+  const p = S.genieProps[i]; if (!p) return; const ro = getR(p.ratio);
+  p.kfStat = "生圖中…"; rGenieCards();
+  try {
+   const body = { model: S.genieImgModel, prompt: p.keyframe_prompt || p.shot_prompt, size: `${ro.w}x${ro.h}`, n: 1, response_format: "b64_json" };
+   const r = await api("/images/generations", { method: "POST", body }), b = await rJson(r);
+   const b64 = b?.data?.[0]?.b64_json || "";
+   addLog(r.ok ? "ok" : "err", `${hTag(bv)}POST /images/generations (${ro.w}×${ro.h}) → HTTP ${r.status}`, { model: S.genieImgModel, b64Len: b64.length, error: b?.error });
+   if (!r.ok) throw new Error(fmtErr(r.status, b));
+   if (!b64) throw new Error("回應缺少 b64_json");
+   const mime = sniffMime(b64); p.kfDU = `data:${mime};base64,${b64}`; p.kfMime = mime; p.kfSz = Math.floor(b64.length * 0.75); p.kfStat = "就緒";
+  } catch (e) { p.kfStat = `失敗：${e?.message || e}`; }
+  rGenieCards();
+ }));
+ S.genieBusy = false; E.genieGenAllImgsBtn.disabled = false; setGStat("首幀生成完成，點選心水方向並「採用入台」。", "ok");
+};
+const patchGenieSel = async () => {
+ const p = S.genieProps[S.genieSel], note = E.geniePatchInput.value.trim();
+ if (!p || !note || S.genieBusy) return; const bv = authOk(); if (!bv) return;
+ const body = { model: E.genieModelSel.value || S.genieModel, messages: [{ role: "system", content: "You patch a single muse-video-2.0 director proposal JSON. Modify ONLY fields relevant to the user's tweak; preserve unchanged elements. Return ONLY valid JSON matching the schema, positive phrasing only (no 避免/不要/avoid/do not)." }, { role: "user", content: `Current proposal JSON:\n${JSON.stringify({ rationale: p.rationale, ratio: p.ratio, duration: p.duration, shot_prompt: p.shot_prompt, keyframe_prompt: p.keyframe_prompt, sound_note: p.sound_note })}\nUser tweak: ${note}` }], response_format: G_PATCH_SCHEMA };
+ S.genieBusy = true; E.geniePatchBtn.disabled = true; setGStat(`局部微調方向 ${["A", "B", "C"][S.genieSel]} 中…`);
+ try {
+  const r = await api("/chat/completions", { method: "POST", body }), b = await rJson(r);
+  addLog(r.ok ? "ok" : "err", `${hTag(bv)}POST /chat/completions (patch) → HTTP ${r.status}`, b);
+  if (!r.ok) throw new Error(fmtErr(r.status, b));
+  const np = parseJsonTxt(b?.choices?.[0]?.message?.content);
+  Object.assign(p, { rationale: String(np.rationale || p.rationale), ratio: getR(np.ratio || p.ratio).value, duration: Math.min(30, Math.max(4, parseInt(np.duration, 10) || p.duration)), shot_prompt: String(np.shot_prompt || p.shot_prompt), keyframe_prompt: String(np.keyframe_prompt || p.keyframe_prompt), sound_note: String(np.sound_note || p.sound_note) });
+  E.geniePatchInput.value = ""; rGenieCards(); setGStat(`已局部微調方向 ${["A", "B", "C"][S.genieSel]}，可按「採用入台」。`, "ok");
+ } catch (e) { setGStat(`微調失敗：${e?.message || e}`, "err"); }
+ finally { S.genieBusy = false; E.geniePatchBtn.disabled = false; }
+};
+const applyGenieProp = async (i) => {
+ const p = S.genieProps[i]; if (!p) return; pushUndo(`套用神燈「${p.title}」`);
+ let shot = String(p.shot_prompt || "").slice(0, MAX_LEN);
+ if (p.kfDU) {
+  if (S.images.length >= MAX_IMG || totB() + p.kfSz > MAX_TOT_B) toast("參考圖已滿或超過 120 MB，僅套用劇本與規格", "warn");
+  else {
+   const ext = p.kfMime.split("/")[1] || "webp", m = await mkThumb(p.kfDU);
+   S.images.push({ id: ++imgSeq, name: `genie-${["A", "B", "C"][i]}.${ext}`, type: p.kfMime, size: p.kfSz, dataUrl: p.kfDU, ...m });
+   const tag = `@Image${S.images.length}`;
+   if (!shot.includes(tag)) shot = `以 ${tag} 為首幀起始畫面。${shot}`.slice(0, MAX_LEN);
+  }
+ }
+ E.prompt.value = shot; setRatio(p.ratio); setDur(p.duration); syncRef(); onPrIn();
+ S.taste.picks = [{ ts: Date.now(), kind: p.kind, title: p.title, ratio: p.ratio, duration: p.duration }, ...S.taste.picks].slice(0, 12);
+ ls.s(K.taste, JSON.stringify(S.taste)); uGenieTaste(); closeDlg(E.genieModal);
+ toast(`已採用神燈「${p.title}」（按「開拍生成影片」先會扣算圖額度）`, "ok", { actionLabel: "復原", onAction: restoreUndo });
+};
+function rGenieCards() {
+ const has = S.genieProps.length > 0; E.genieGenAllImgsBtn.hidden = !has; E.geniePatchRow.hidden = !has;
+ E.genieCards.replaceChildren(...(has ? S.genieProps.map((p, i) => D({ c: `gnc${S.genieSel === i ? " sel" : ""}${p.kind === "wildcard" ? " wc" : ""}`, onclick: () => { S.genieSel = i; qa(".gnc", E.genieCards).forEach((el, k) => el.classList.toggle("sel", k === i)); } },
+  D("f fa fb g6", SP(`gbd${p.kind === "wildcard" ? " wc" : ""}`, p.kind === "wildcard" ? `⚡ 野卡 ${["A", "B", "C"][i]}` : `穩陣 ${["A", "B", "C"][i]}`), SP("fm i3", `${p.ratio} · ${p.duration}s`)),
+  h("strong", "s12", p.title),
+  SP("s11 i2", p.rationale),
+  D("gnp f fa fj", p.kfDU ? h("img", { src: p.kfDU, alt: p.title }) : SP("fm i3 tac", p.kfStat || "尚未生首幀（~$0.01）")),
+  h("p", "gnt", p.shot_prompt),
+  D("f g6 fw", B("bxs", p.kfDU ? "重生首幀 (~$0.01)" : "生首幀 (~$0.01)", (e) => { e.stopPropagation(); genGenieKf([i]); }), B("bxs ba", "採用入台", (e) => { e.stopPropagation(); applyGenieProp(i); }))))
+ : [D("lem tac r2 b1 i2 f fc fa g8", { s: { gridColumn: "1/-1", padding: "22px 14px" } }, h("strong", null, "未產生導演提案"), SP(null, "講一句感覺或直接讀取參考圖，一次睇齊 2 穩陣 + 1 叛逆野卡方向（正向 50–90 字鏡頭單，零負向詞地雷）。"))]));
+}
+const genieM = M("genieModal", "genieModalTitle", "✦ 神燈直覺導演（單一 Key 三引擎）", [
+ D("f fa fb g8 fw",
+  D("f fa g6 fw", L("genieModelSel", "推理模型"), h("select", { id: "genieModelSel", c: "fld", onchange: (e) => (S.genieModel = e.target.value) }, opt("muse-ember-1.1", "muse-ember-1.1", true), opt("muse-spark-1.3", "muse-spark-1.3")),
+   B("bxs", "偵測模型（零費用）", probeGenieModels, { id: "genieProbeBtn" })),
+  D("f fa g6", SP({ id: "genieTasteMeta", c: "fm i3" }, "本地品味記憶：0 筆"), B("bxs bg", "清除記憶", () => { S.taste = { picks: [], notes: [] }; ls.d(K.taste); uGenieTaste(); toast("已清除本地品味記憶"); }, { id: "genieClearTasteBtn", hidden: true }))),
+ h("textarea", { id: "genieIdea", c: "fld gnm w1", maxLength: 2000, placeholder: "隨口講一句感覺（例如：凌晨三點旺角落完雨，孤獨但最後有少少希望），或留空直接讀取現有分鏡參考圖…" }),
+ h("details", "adv bd r1 b0", h("summary", null, "硬事實小卡（選填：角色名 / 服裝 / 對白 / 連戲，或載入 .md）"),
+  D("f fc g6",
+   D("f fa fb g6 fw", SP("s11 i3", "只放硬事實（免接 Notion OAuth / CORS），視覺風格交俾分鏡參考圖。"), h("label", "btn bxs fs0", "載入 .md/.txt", h("input", { id: "genieMdFile", type: "file", accept: ".md,.txt,text/markdown,text/plain", hidden: true, onchange: (e) => { const f = e.target.files?.[0]; if (!f) return; const fr = new FileReader(); fr.onload = () => { E.genieFacts.value = String(fr.result || "").slice(0, 8000); toast(`已載入 ${f.name}`, "ok"); }; fr.readAsText(f); e.target.value = ""; } }))),
+   h("textarea", { id: "genieFacts", c: "fld gnm w1", maxLength: 8000, placeholder: "例如：主角叫 Mina（綁定 @Image1），軍綠色乾濕褸；對白：「好耐冇見。」" }))),
+ D("f fa g8 fw", B("ba", "✦ 讀心出 3 方向（2 穩陣 + 1 野卡）", runGenieBrain, { id: "genieBrainBtn" }), B("bsm", "一次生 3 張首幀 (~$0.03)", () => genGenieKf([0, 1, 2]), { id: "genieGenAllImgsBtn", hidden: true })),
+ D({ id: "genieStat", c: "gns", hidden: true, role: "status" }),
+ D({ id: "genieCards", c: "gng" }),
+ D({ id: "geniePatchRow", c: "f g6 fw", hidden: true }, L("geniePatchInput", "局部微調"), h("input", { id: "geniePatchInput", c: "fld f1 fgr", type: "text", maxLength: 300, placeholder: "唔啱 feel？講一句局部微調已選中方向（例如：再慢少少、轉 9:16、加多啲雨聲）", onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); patchGenieSel(); } } }), B("bsm", "微調選定方向", patchGenieSel, { id: "geniePatchBtn" }))
+], [SP("fht s12 i2", "提示：推理與生圖用同一把 LLM_ Key；「採用入台」只填入劇本與首幀，唔會自動扣影片算圖額度。"), D("mfr f g8", B("", "關閉", () => closeDlg(E.genieModal)))], "mlg");
 const conD = D({ id: "consoleBackdrop", c: "db f", hidden: true, onclick: (e) => e.target === E.consoleBackdrop && closeDlg(E.consoleBackdrop) },
  h("aside", { c: "dr b1 f fc", role: "dialog", "aria-modal": "true", "aria-labelledby": "consoleTitle" },
  D("dh b2 f fa fb g8", D("dt f fa", SP({ r: "consoleLed", c: "led", ah: "true" }), SP({ id: "consoleTitle" }, "API 請求日誌 · 已脫敏")), B("bg bis f", "×", () => closeDlg(E.consoleBackdrop), { id: "closeConsoleBtn", al: "關閉日誌抽屜" })),
@@ -1431,7 +1574,7 @@ const conD = D({ id: "consoleBackdrop", c: "db f", hidden: true, onclick: (e) =>
   B("bxs bg", "清除", () => { S.logs = []; S.logTrunc = S.unreadErr = false; E.consoleErrDot.hidden = true; rLogs(true); }, { id: "clearLogBtn" }))),
   D("f fa fb g6 fw", L("logSearchInput", "搜尋日誌"), h("input", { id: "logSearchInput", c: "fld dsr w1", type: "text", placeholder: "搜尋端點、狀態碼或影片 ID…", oninput: () => { clearTimeout(logTimer); logTimer = setTimeout(() => rLogs(false), 150); } }))),
  D({ id: "logBody", c: "dby f1 f fc g6" }, D("lem2 tac i2", "（未有訊號紀錄 · 憑證與簽名參數會自動遮蔽）"))));
-document.body.append(root, D({ id: "srAlert", c: "sr", role: "alert", "aria-live": "assertive" }), D({ id: "atPopup", c: "atp b2 bd2 r1", hidden: true, role: "listbox", al: "參考圖快速插入" }), authM, confM, lbM, expM, kbdM, conD, D({ id: "toastStack", c: "ts f fc fa pe0", "aria-live": "polite" }));
+document.body.append(root, D({ id: "srAlert", c: "sr", role: "alert", "aria-live": "assertive" }), D({ id: "atPopup", c: "atp b2 bd2 r1", hidden: true, role: "listbox", al: "參考圖快速插入" }), authM, confM, lbM, expM, kbdM, genieM, conD, D({ id: "toastStack", c: "ts f fc fa pe0", "aria-live": "polite" }));
 const ambCtx = E.ambientCanvas.getContext("2d");
 if (window.ResizeObserver) new ResizeObserver(schedLay).observe(E.stageViewport);
 on(mm, "change", (e) => { redMotion = e.matches; if (redMotion) clearAmb(); });
