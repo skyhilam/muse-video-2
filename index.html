@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <!-- Deploy Note: For HTTP hosting, set response headers: Content-Security-Policy (include frame-ancestors 'none'), X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oZPtYFzAdFhaNXg9EVo8QqA3TX+II3F75INGAoDGi58='; style-src 'sha256-H65Tdk0d2o1b+yyqhzQnKERvaLGHBMEDAyU9QdwprC0='; img-src 'self' data: blob: https://meta.ai https://*.meta.ai https://fbcdn.net https://*.fbcdn.net https://fbsbx.com https://*.fbsbx.com; media-src 'self' blob:; connect-src https://api.meta.ai https://*.meta.ai http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lIlWCGcfdC2BM2MGn2lAIht2eps/iVzko4n6veypan4='; style-src 'sha256-H65Tdk0d2o1b+yyqhzQnKERvaLGHBMEDAyU9QdwprC0='; img-src 'self' data: blob: https://meta.ai https://*.meta.ai https://fbcdn.net https://*.fbcdn.net https://fbsbx.com https://*.fbsbx.com; media-src 'self' blob:; connect-src https://api.meta.ai https://*.meta.ai http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'none'; form-action 'none';">
 <title>MUSE VIDEO 2.0 · 電影導演工作台</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2308080a'/%3E%3Cpath d='M7 12V7h5M20 7h5v5M25 20v5h-5M12 25H7v-5' stroke='%23f5a623' stroke-width='2.4' fill='none' stroke-linecap='square'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%23f4f3ee'/%3E%3C/svg%3E">
 <style>
@@ -303,7 +303,7 @@ const IC = {
   function redact(s) {
     s = String(s ?? "");
     const tok = (typeof S !== "undefined" ? S : state).token;
-    for (const raw of [tok, E.tokenInput.value]) {
+    for (const raw of [tok, E.tokenInput.value, E.genieKeyInput?.value]) {
       const t = (raw || "").trim(); if (!t) continue;
       s = s.split(t).join("[REDACTED]");
       try { const e1 = encodeURIComponent(t); s = s.split(e1).join("[REDACTED]").split(encodeURIComponent(e1)).join("[REDACTED]"); } catch {}
@@ -590,6 +590,7 @@ const fmtErr = (st, b) => {
  const e = b?.error, p = [`HTTP ${st}`];
  if (e) { if (e.code) p.push(String(e.code)); if (e.message) p.push(String(e.message)); if (e.param) p.push(`欄位：${e.param}`); } else if (b?._raw) p.push(String(b._raw).slice(0, 300));
  if (st === 401) p.push("（API Key 無效或已過期）"); if (st === 429) p.push("（請求過頻，請稍後再試）");
+ if (st === 403 && e?.code === "client_attestation_denied") p.push("（呢條係 Muse Code 訂閱 Key，Meta 限制只可喺官方 Muse Code 用戶端使用；請到 dev.meta.ai 建立 Pay-as-you-go API Key，或喺「✦ 神燈」的「推理大腦設定」改填獨立 PAYG Key／本機 Ollama。）");
  return p.join(" · ");
 };
 function dlBlob(id, sig) {
@@ -1395,7 +1396,7 @@ const root = D({ id: "appRoot", c: "app f fc b0" },
 const authM = M("authModal", "authModalTitle", "API 連線設定", [
  h("ol", "spl s12 i2",
  h("li", null, "打開 ", h("a", { href: "https://dev.meta.ai", target: "_blank", rel: "noopener noreferrer", referrerpolicy: "no-referrer" }, "dev.meta.ai"), " 登入並進入 ", h("strong", null, "Model API → API keys")),
- h("li", null, "建立 API Key（以 ", h("code", null, "LLM_"), " 開頭）；收費、免費／試用額度及是否要綁信用卡，請以 ", h("strong", null, "dev.meta.ai 帳戶 Billing 頁面"), "顯示為準（生成影片會即時消耗額度）"),
+ h("li", null, "建立 Pay-as-you-go API Key（以 ", h("code", null, "LLM_"), " 開頭；註：Muse Code 月費訂閱 Key 受用戶端驗證限制，只限官方 Muse Code 使用）；收費、免費／試用額度及是否要綁信用卡，請以 ", h("strong", null, "dev.meta.ai 帳戶 Billing 頁面"), "顯示為準（生成影片會即時消耗額度）"),
  h("li", null, "貼入下方後撳「", h("strong", null, "驗證連線"), "」，通過後再撳「", h("strong", null, "儲存並關閉"), "」")),
  D(null, h("label", { htmlFor: "tokenInput", c: "flb dbk s12" }, "API Key"),
  D("frw f g6 fa", h("input", { id: "tokenInput", c: "fld f1", type: "password", placeholder: "LLM_…", autocomplete: "off", spellcheck: false }),
@@ -1411,8 +1412,8 @@ const authM = M("authModal", "authModalTitle", "API 連線設定", [
 ], [
  B("bdn bsm", "清除並忘記 Key", async () => {
  if (!(await askConfirm("清除並忘記 API Key", "確定清除 API Key、自訂代理位址、片庫暫存同日誌紀錄？", "徹底清除"))) return;
- Object.assign(S, { token: "", remember: false, verified: false, verifySig: null, baseUrl: DEFAULT_BASE_URL, ack: false, lib: [], libLoaded: false, libCursor: null, libMore: false, libSel: {}, posters: {}, logs: [], logTrunc: false, logDirty: true, taste: { picks: [], notes: [] }, genieProps: [], genieSel: 0 });
- E.tokenInput.value = ""; E.rememberCheck.checked = false; E.baseInput.value = DEFAULT_BASE_URL; if (draftTimer) { clearTimeout(draftTimer); draftTimer = null; }
+ Object.assign(S, { token: "", remember: false, verified: false, verifySig: null, baseUrl: DEFAULT_BASE_URL, ack: false, lib: [], libLoaded: false, libCursor: null, libMore: false, libSel: {}, posters: {}, logs: [], logTrunc: false, logDirty: true, taste: { picks: [], notes: [] }, genieProps: [], genieSel: 0, genieAckOrigin: "" });
+ E.tokenInput.value = ""; E.rememberCheck.checked = false; E.baseInput.value = DEFAULT_BASE_URL; E.genieBaseInput.value = ""; E.genieKeyInput.value = ""; if (draftTimer) { clearTimeout(draftTimer); draftTimer = null; }
  const [r1, r2, r3, r4] = [ls.d(K.tok), ls.d(K.base), ls.d(K.draft), ls.d(K.taste)]; await Promise.all([idb(idbD, "refs", "clr"), idb(idbP, "posters", "clr")]);
  uAuth(); rLib(); uGenieTaste(); closeDlg(E.authModal); const bad = !r1.ok || !r2.ok || !r3.ok || !r4.ok;
  toast(bad ? "記憶體已清，但瀏覽器阻擋清除本地儲存" : "已徹底清除 API Key 同暫存", bad ? "warn" : "ok");
@@ -1436,10 +1437,37 @@ const parseJsonTxt = (raw) => JSON.parse(String(raw || "{}").trim().replace(/^``
 const setGStat = (tx, cls = "") => { E.genieStat.hidden = !tx; E.genieStat.className = `gns ${cls}`.trim(); E.genieStat.textContent = tx || ""; };
 const uGenieTaste = () => { const n = S.taste.picks.length; E.genieTasteMeta.textContent = `本地品味記憶：${n} 筆`; E.genieClearTasteBtn.hidden = !n; };
 const openGenie = () => { uGenieTaste(); E.genieModelSel.value = S.genieModel; rGenieCards(); openDlg(E.genieModal, E.genieIdea); };
+const genieApi = async (path, o = {}) => {
+ const customB = E.genieBaseInput.value.trim(), rawB = customB || S.baseUrl, v = validateBaseUrl(rawB);
+ if (!v.ok) throw new Error(v.reason);
+ const tok = E.genieKeyInput.value.trim() || (customB ? "" : S.token.trim());
+ if (!tok && !v.isLoopback) throw new Error("請輸入 Pay-as-you-go API Key（非本機位址唔容許空 Key）。");
+ if (v.requiresAck && tok && !((v.url === S.baseUrl && S.ack) || S.genieAckOrigin === v.origin)) {
+  const prevFoc = retFoc;
+  const ok = await askConfirm("確認傳送推理 Key", `即將將 API Key 傳送到非官方／本機位址：${v.origin}。確定繼續？`, "確認傳送");
+  openDlg(E.genieModal, E.genieBrainBtn); retFoc = prevFoc;
+  if (!ok) throw new Error("已取消連線");
+  S.genieAckOrigin = v.origin;
+ }
+ const headers = { ...(tok ? { Authorization: `Bearer ${tok}` } : {}), ...(o.body ? { "Content-Type": "application/json" } : {}) };
+ const res = await fetch(v.url + path, { method: o.method || "GET", headers, body: o.body ? JSON.stringify(o.body) : undefined, credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" });
+ return { res, v };
+};
+const postGenieChat = async (body, label) => {
+ let { res, v } = await genieApi("/chat/completions", { method: "POST", body }), b = await rJson(res);
+ if (!res.ok && (res.status === 400 || res.status === 422) && body.response_format?.type === "json_schema" && v.isLoopback) {
+  addLog("poll", `${hTag(v)}${label}：本機伺服器唔支援 json_schema，改試 json_object`);
+  ({ res, v } = await genieApi("/chat/completions", { method: "POST", body: { ...body, response_format: { type: "json_object" } } }));
+  b = await rJson(res);
+ }
+ addLog(res.ok ? "ok" : "err", `${hTag(v)}${label} → HTTP ${res.status}`, b);
+ if (!res.ok) throw new Error(fmtErr(res.status, b));
+ return b;
+};
 const probeGenieModels = async () => {
- const bv = authOk(); if (!bv) return; setGStat("偵測模型中（GET /v1/models，零費用）…"); E.genieProbeBtn.disabled = true;
+ setGStat("偵測模型中（GET /v1/models，零費用）…"); E.genieProbeBtn.disabled = true;
  try {
-  const r = await api("/models"), b = await rJson(r); addLog(r.ok ? "ok" : "err", `${hTag(bv)}GET /models → HTTP ${r.status}`, { count: Array.isArray(b?.data) ? b.data.length : 0 });
+  const { res: r, v } = await genieApi("/models"), b = await rJson(r); addLog(r.ok ? "ok" : "err", `${hTag(v)}GET /models → HTTP ${r.status}`, { count: Array.isArray(b?.data) ? b.data.length : 0 });
   if (!r.ok) throw new Error(fmtErr(r.status, b));
   const ids = (Array.isArray(b?.data) ? b.data : []).map((m) => String(m.id || m.name || "")).filter(Boolean);
   const vid = ids.filter((x) => /video/i.test(x)), img = ids.filter((x) => /image/i.test(x)), chat = ids.filter((x) => !/video|image/i.test(x));
@@ -1449,12 +1477,12 @@ const probeGenieModels = async () => {
    E.genieModelSel.replaceChildren(...opts.map((m) => opt(m, m, m === cur)));
    S.genieModel = E.genieModelSel.value = opts.includes(cur) ? cur : opts[0];
   }
-  setGStat(`共 ${ids.length} 模型｜影片 ${vid.length}｜生圖 ${img.length}（${S.genieImgModel}）｜推理 ${chat.length}（${S.genieModel}）`, vid.length && img.length && chat.length ? "ok" : "warn");
+  setGStat(`共 ${ids.length} 模型｜影片 ${vid.length}｜生圖 ${img.length}（${S.genieImgModel}）｜推理 ${chat.length}（${S.genieModel}）`, vid.length && img.length && chat.length ? "ok" : chat.length ? "warn" : "err");
  } catch (e) { setGStat(`偵測失敗：${e?.message || e}`, "err"); }
  finally { E.genieProbeBtn.disabled = false; }
 };
 const runGenieBrain = async () => {
- if (S.genieBusy) return; const bv = authOk(); if (!bv) return;
+ if (S.genieBusy) return;
  const idea = E.genieIdea.value.trim(), facts = E.genieFacts.value.trim().slice(0, 8000);
  if (!idea && !facts && !S.images.length) return setGStat("請先輸入一句模糊感覺、硬事實小卡，或加入分鏡參考圖。", "warn");
  const tasteSum = S.taste.picks.slice(0, 6).map((x) => `${x.kind}:${x.ratio}/${x.duration}s ${x.title}`).join(" | ");
@@ -1463,12 +1491,10 @@ const runGenieBrain = async () => {
  refs.forEach((im) => uParts.push({ type: "image_url", image_url: { url: im.thumbUrl || im.dataUrl } }));
  const model = E.genieModelSel.value || S.genieModel; S.genieModel = model;
  const body = { model, messages: [{ role: "system", content: G_SYS }, { role: "user", content: uParts }], response_format: G_DIR_SCHEMA };
- addLog("req", `${hTag(bv)}POST /chat/completions（${model} · ${refs.length} 張參考圖）`, { model, refs: refs.length, ideaLen: idea.length, factsLen: facts.length, schema: "genie_directions" });
+ addLog("req", `POST /chat/completions（${model} · ${refs.length} 張參考圖）`, { model, refs: refs.length, ideaLen: idea.length, factsLen: facts.length, schema: "genie_directions" });
  S.genieBusy = true; E.genieBrainBtn.disabled = true; setGStat(`讀心推理中（${model}）…`);
  try {
-  const r = await api("/chat/completions", { method: "POST", body }), b = await rJson(r);
-  addLog(r.ok ? "ok" : "err", `${hTag(bv)}POST /chat/completions → HTTP ${r.status}`, b);
-  if (!r.ok) throw new Error(fmtErr(r.status, b));
+  const b = await postGenieChat(body, "POST /chat/completions");
   const parsed = parseJsonTxt(b?.choices?.[0]?.message?.content);
   const props = Array.isArray(parsed?.proposals) ? parsed.proposals.slice(0, 3) : [];
   if (!props.length) throw new Error("模型未回傳提案陣列");
@@ -1476,6 +1502,12 @@ const runGenieBrain = async () => {
   S.genieSel = 0; rGenieCards(); setGStat("已生成 3 個方向（2 穩陣 + 1 叛逆野卡）。可先生首幀（~$0.01/張）肉眼揀選，或直接採用入台。", "ok");
  } catch (e) { setGStat(`讀心失敗：${e?.message || e}`, "err"); }
  finally { S.genieBusy = false; E.genieBrainBtn.disabled = false; }
+};
+const directGenieKf = () => {
+ if (S.genieBusy) return; const idea = E.genieIdea.value.trim(), facts = E.genieFacts.value.trim().slice(0, 8000);
+ if (!idea && !facts) return setGStat("免推理直生首幀需要至少輸入一句畫面描述。", "warn");
+ S.genieProps = [{ kind: "aligned", title: "直出首幀預覽", rationale: "跳過 chat/completions，直呼 muse-image-2.0（~$0.01）", ratio: S.ratio, duration: S.duration, shot_prompt: idea || facts, keyframe_prompt: idea || facts, sound_note: "", kfDU: null, kfMime: "", kfSz: 0, kfStat: "" }];
+ S.genieSel = 0; rGenieCards(); genGenieKf([0]);
 };
 const genGenieKf = async (idxs, confirmed) => {
  if (!idxs.length || S.genieBusy) return; const bv = authOk(); if (!bv) return;
@@ -1504,13 +1536,11 @@ const genGenieKf = async (idxs, confirmed) => {
 };
 const patchGenieSel = async () => {
  const p = S.genieProps[S.genieSel], note = E.geniePatchInput.value.trim();
- if (!p || !note || S.genieBusy) return; const bv = authOk(); if (!bv) return;
+ if (!p || !note || S.genieBusy) return;
  const body = { model: E.genieModelSel.value || S.genieModel, messages: [{ role: "system", content: "You patch a single muse-video-2.0 director proposal JSON. Modify ONLY fields relevant to the user's tweak; preserve unchanged elements. Return ONLY valid JSON matching the schema, positive phrasing only (no 避免/不要/avoid/do not)." }, { role: "user", content: `Current proposal JSON:\n${JSON.stringify({ rationale: p.rationale, ratio: p.ratio, duration: p.duration, shot_prompt: p.shot_prompt, keyframe_prompt: p.keyframe_prompt, sound_note: p.sound_note })}\nUser tweak: ${note}` }], response_format: G_PATCH_SCHEMA };
  S.genieBusy = true; E.geniePatchBtn.disabled = true; setGStat(`局部微調方向 ${["A", "B", "C"][S.genieSel]} 中…`);
  try {
-  const r = await api("/chat/completions", { method: "POST", body }), b = await rJson(r);
-  addLog(r.ok ? "ok" : "err", `${hTag(bv)}POST /chat/completions (patch) → HTTP ${r.status}`, b);
-  if (!r.ok) throw new Error(fmtErr(r.status, b));
+  const b = await postGenieChat(body, "POST /chat/completions (patch)");
   const np = parseJsonTxt(b?.choices?.[0]?.message?.content);
   Object.assign(p, { rationale: String(np.rationale || p.rationale), ratio: getR(np.ratio || p.ratio).value, duration: Math.min(30, Math.max(4, parseInt(np.duration, 10) || p.duration)), shot_prompt: String(np.shot_prompt || p.shot_prompt), keyframe_prompt: String(np.keyframe_prompt || p.keyframe_prompt), sound_note: String(np.sound_note || p.sound_note) });
   E.geniePatchInput.value = ""; rGenieCards(); setGStat(`已局部微調方向 ${["A", "B", "C"][S.genieSel]}，可按「採用入台」。`, "ok");
@@ -1551,11 +1581,15 @@ const genieM = M("genieModal", "genieModalTitle", "✦ 神燈直覺導演（單�
    B("bxs", "偵測模型（零費用）", probeGenieModels, { id: "genieProbeBtn" })),
   D("f fa g6", SP({ id: "genieTasteMeta", c: "fm i3" }, "本地品味記憶：0 筆"), B("bxs bg", "清除記憶", () => { S.taste = { picks: [], notes: [] }; ls.d(K.taste); uGenieTaste(); toast("已清除本地品味記憶"); }, { id: "genieClearTasteBtn", hidden: true }))),
  h("textarea", { id: "genieIdea", c: "fld gnm w1", maxLength: 2000, placeholder: "隨口講一句感覺（例如：凌晨三點旺角落完雨，孤獨但最後有少少希望），或留空直接讀取現有分鏡參考圖…" }),
+ h("details", "adv bd r1 b0", h("summary", null, "推理大腦設定（選填：預設沿用上方 Meta Key；若遇 Muse Code 訂閱限制可改填獨立 PAYG Key 或本機 Ollama）"),
+  D("f fc g6",
+   L("genieBaseInput", "獨立推理 API 網址"), h("input", { id: "genieBaseInput", c: "fld mono w1", type: "url", placeholder: "留空沿用主設定，或填 http://127.0.0.1:11434/v1 (Ollama)", spellcheck: false }),
+   L("genieKeyInput", "獨立推理 API Key"), h("input", { id: "genieKeyInput", c: "fld mono w1", type: "password", placeholder: "選填：獨立 PAYG Key（本機 Ollama 可留空；僅存記憶體）", autocomplete: "off", spellcheck: false }))),
  h("details", "adv bd r1 b0", h("summary", null, "硬事實小卡（選填：角色名 / 服裝 / 對白 / 連戲，或載入 .md）"),
   D("f fc g6",
    D("f fa fb g6 fw", SP("s11 i3", "只放硬事實（免接 Notion OAuth / CORS），視覺風格交俾分鏡參考圖。"), h("label", "btn bxs fs0", "載入 .md/.txt", h("input", { id: "genieMdFile", type: "file", accept: ".md,.txt,text/markdown,text/plain", hidden: true, onchange: (e) => { const f = e.target.files?.[0]; if (!f) return; const fr = new FileReader(); fr.onload = () => { E.genieFacts.value = String(fr.result || "").slice(0, 8000); toast(`已載入 ${f.name}`, "ok"); }; fr.readAsText(f); e.target.value = ""; } }))),
    h("textarea", { id: "genieFacts", c: "fld gnm w1", maxLength: 8000, placeholder: "例如：主角叫 Mina（綁定 @Image1），軍綠色乾濕褸；對白：「好耐冇見。」" }))),
- D("f fa g8 fw", B("ba", "✦ 讀心出 3 方向（2 穩陣 + 1 野卡）", runGenieBrain, { id: "genieBrainBtn" }), B("bsm", "一次生 3 張首幀 (~$0.03)", () => genGenieKf([0, 1, 2]), { id: "genieGenAllImgsBtn", hidden: true })),
+ D("f fa g8 fw", B("ba", "✦ 讀心出 3 方向（2 穩陣 + 1 野卡）", runGenieBrain, { id: "genieBrainBtn" }), B("bsm", "免推理直生首幀 (~$0.01)", directGenieKf, { id: "genieDirectKfBtn" }), B("bsm", "一次生 3 張首幀 (~$0.03)", () => genGenieKf([0, 1, 2]), { id: "genieGenAllImgsBtn", hidden: true })),
  D({ id: "genieStat", c: "gns", hidden: true, role: "status" }),
  D({ id: "genieCards", c: "gng" }),
  D({ id: "geniePatchRow", c: "f g6 fw", hidden: true }, L("geniePatchInput", "局部微調"), h("input", { id: "geniePatchInput", c: "fld f1 fgr", type: "text", maxLength: 300, placeholder: "唔啱 feel？講一句局部微調已選中方向（例如：再慢少少、轉 9:16、加多啲雨聲）", onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); patchGenieSel(); } } }), B("bsm", "微調選定方向", patchGenieSel, { id: "geniePatchBtn" }))

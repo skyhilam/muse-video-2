@@ -182,6 +182,7 @@ export default {
 - **預設不持久化憑證**：未勾選「喺呢部瀏覽器記住」時，API Key 僅存於目前分頁記憶體；按「清除並忘記 Key」會同步清除 `localStorage` 與 IndexedDB 快取。
 - **日誌脫敏**：內建 API 請求日誌抽屜會在記錄與截斷前自動遮蔽已知 token、常見密鑰前綴、JSON 敏感欄位及雲端簽名參數。
 - **費用提醒**：生成影片會即時消耗你的 Meta Model API 帳戶額度，收費與試用政策請以 `dev.meta.ai` 帳戶 Billing 頁面為準。
+- **Muse Code 訂閱 Key 限制**：Meta 規定 **Muse Code 月費訂閱 Key 僅供官方 Muse Code 用戶端使用**，於第三方網頁會回傳 `HTTP 403 client_attestation_denied`。請使用 `dev.meta.ai` 的 **Pay-as-you-go API Key**，或於「✦ 神燈 → 推理大腦設定」改填獨立 PAYG Key 或本機 Ollama（`http://127.0.0.1:11434/v1`，免金鑰；支援 `json_schema` 自動降級 `json_object`）。
 
 ### 公開發佈安全自檢清單
 - 切勿將真實 `LLM_` API Key、`.env` 或個人測試日誌提交至 Git 儲存庫。
