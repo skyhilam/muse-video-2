@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <!-- Deploy Note: For HTTP hosting, set response headers: Content-Security-Policy (include frame-ancestors 'none'), X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lIlWCGcfdC2BM2MGn2lAIht2eps/iVzko4n6veypan4='; style-src 'sha256-H65Tdk0d2o1b+yyqhzQnKERvaLGHBMEDAyU9QdwprC0='; img-src 'self' data: blob: https://meta.ai https://*.meta.ai https://fbcdn.net https://*.fbcdn.net https://fbsbx.com https://*.fbsbx.com; media-src 'self' blob:; connect-src https://api.meta.ai https://*.meta.ai http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qYaTDwJm/qz0y93IVN8U8JSijBWamrbDX3+fs+Sa6uI='; style-src 'sha256-xGZemWn1QSbbEkr36puovAkyrG4M9GXTDnZfGpqEAsk='; img-src 'self' data: blob: https://meta.ai https://*.meta.ai https://fbcdn.net https://*.fbcdn.net https://fbsbx.com https://*.fbsbx.com; media-src 'self' blob:; connect-src https://api.meta.ai https://*.meta.ai http://127.0.0.1:* http://localhost:*; object-src 'none'; base-uri 'none'; form-action 'none';">
 <title>MUSE VIDEO 2.0 · 電影導演工作台</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2308080a'/%3E%3Cpath d='M7 12V7h5M20 7h5v5M25 20v5h-5M12 25H7v-5' stroke='%23f5a623' stroke-width='2.4' fill='none' stroke-linecap='square'/%3E%3Crect x='13' y='13' width='6' height='6' rx='1' fill='%23f4f3ee'/%3E%3C/svg%3E">
 <style>
@@ -208,19 +208,44 @@ select.fld{appearance:none;-webkit-appearance:none;padding-right:26px;cursor:poi
   .top{grid-template-columns:auto 1fr auto;padding:0 10px;gap:6px}.brs,.htl{display:none}.brn{font-size:12px;letter-spacing:.06em}.sgb{padding:0 9px;font-size:11.5px}.shd{padding:4px 10px}.vl{padding:12px}
   #prompt,.pbd,#promptExpandTa,#expandBackdrop,.fld,.sle,.fps{font-size:16px}.sle{width:42px}.fps{height:36px}:is(.ccr .fld,.rni,.dsr){min-height:36px}
 }
+.mtb{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:2px}
+.mt{min-height:26px;padding:0 4px;font-size:11px;font-weight:600;border:1px solid transparent;border-radius:6px;color:#c0c0cc;white-space:nowrap;&:hover{color:#f4f3ee}&.active{background:#22222b;color:#f4f3ee;border-color:#ffffff38}&.has .mtk{color:#ffbe4f}}
+.mtk{font:10px var(--fm);color:#9a9aaa;margin-left:3px}
+.mct{gap:5px;flex-wrap:wrap}
+.madd{padding:8px;border:1px solid #ffffff21;border-radius:6px;background:#08080a;gap:6px}
+.madd-row{gap:5px;flex-wrap:wrap}
+.mpk{max-height:148px;overflow-y:auto;padding:5px;border:1px solid #ffffff21;border-radius:6px;background:#08080a;gap:4px}
+.mpki{padding:5px 8px;text-align:left;width:100%;border:1px solid #ffffff12;border-radius:6px;background:#101014;&:hover{border-color:#ffffff5c;background:#17171d}}
+.vcard{width:136px}.acard{width:148px}.pcard{width:100%}
+.mcard-hd{height:64px;background:#050507;border:0;width:100%;cursor:zoom-in;overflow:hidden;& img{width:100%;height:100%;object-fit:cover;display:block}}
+.mcard-nm{font-size:10.5px;line-height:1.25;padding:3px 5px;color:#c0c0cc}
+.spb{padding:1px 5px;border-radius:4px;font:10.5px/1.3 var(--fm);border:1px solid #ffffff21;background:#17171d;color:#c0c0cc;&.ok{border-color:#30d15873;background:#30d15824;color:#91eea7}&.warn{border-color:#f5a62380;background:#f5a62324;color:#ffbe4f}&.err{border-color:#ff453a7a;background:#ff453a26;color:#ffaaa5}}
+.upb{padding:1px 5px;border-radius:4px;font:10.5px/1.3 var(--fm);border:1px solid #ffffff21;background:#101014;color:#9a9aaa;&.ok{border-color:#30d15873;background:#30d15824;color:#91eea7}&.busy{border-color:#f5a62380;background:#f5a62324;color:#ffbe4f}}
+.aplay{min-width:28px;min-height:28px;border:1px solid #ffffff21;border-radius:6px;background:#17171d;color:#d8b4fe;font-size:12px;&:hover{border-color:#a855f780;background:#a855f724}&[aria-pressed="true"]{border-color:#a855f780;background:#a855f733;color:#f3e8ff}}
+.mdbd{padding:1px 7px;border-radius:6px;border:1px solid #38bdf880;background:#38bdf824;color:#7dd3fc;font:700 11px var(--fm);&.prv{border-color:#30d15873;background:#30d15824;color:#91eea7}&.ref{border-color:#f5a62380;background:#f5a62324;color:#ffbe4f}}
+.pbd mark.hv{background:#38bdf847}.pbd mark.ha{background:#a855f747}
+.ssub .htgv{color:#7dd3fc;font-family:var(--fm);font-weight:600}.ssub .htga{color:#d8b4fe;font-family:var(--fm);font-weight:600}
+.tgc.okv{color:#7dd3fc;background:#38bdf824;border-color:#38bdf880}.tgc.oka{color:#d8b4fe;background:#a855f724;border-color:#a855f780}.tgc.okp{color:#91eea7;background:#30d15824;border-color:#30d15873}
+.rtb.vid{color:#7dd3fc;&:hover{background:#38bdf824}}.rtb.aud{color:#d8b4fe;&:hover{background:#a855f724}}.rtb.prv{color:#91eea7;&:hover{background:#30d15824}}
+.ctg.vid{color:#7dd3fc;border-color:#38bdf880}.ctg.aud{color:#d8b4fe;border-color:#a855f780}.ctg.prv{color:#91eea7;border-color:#30d15873}
+.lbs video{max-width:100%;max-height:60vh;display:block;background:#000}.lbs audio{width:100%;max-width:520px;margin:20px}
+.ffbox{padding:8px 10px;border:1px solid #f5a62380;border-radius:6px;background:#08080a;gap:6px}
+.ffcmd{margin:0;padding:6px 8px;border-radius:4px;background:#101014;color:#ffbe4f;font:11px/1.45 var(--fm);overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+.mri.vid{border-color:#38bdf880}.mri.aud{border-color:#a855f780}.mri.prv{border-color:#30d15873}
+.mctx{padding:6px 9px;border:1px solid #38bdf880;border-radius:6px;background:#38bdf814;color:#bae6fd;font:11px var(--fm)}
 @media(max-width:560px){
   .top{display:flex;align-items:center;justify-content:space-between;padding:0 8px;gap:6px}
   .brd,.sgb svg,.atf,#shortcutsBtn,.rkd,#pasteHintKey,.blh{display:none}.ats{display:inline}
   .sgb{padding:0 8px;font-size:11.5px;min-height:36px}.ap{padding:0 10px;min-height:36px;font-size:11.5px}
   .shd,.hdr{gap:6px;flex-wrap:wrap}.ht{min-height:36px;padding:0 8px;font-size:11px}
   #rollBtn{justify-content:center}.scr{flex-wrap:wrap;gap:6px}#scrubTrack{flex:1 0 100%;order:-1}.fps{padding:0 22px 0 8px}
-  .ref-card{width:112px}.rst.gm{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.rib{height:70px}.dps{grid-template-columns:repeat(3,1fr)}.tkc{width:196px}.trm{width:36px}
-  :is(.btn,.bsm,.bxs,.bi,.bis,.toast-x,.sbt,.rmb,.ref-rm,.rtb,.dir-chip-edit,.dir-chip-del,.lvl,.fps){min-height:36px;min-width:36px}:is(.ct,.dc,.dur-preset,.fp){min-height:36px}
+  .ref-card{width:112px}.vcard,.acard{width:152px}.mt{min-height:36px;padding:0 2px}.rst.gm{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.rib{height:70px}.dps{grid-template-columns:repeat(3,1fr)}.tkc{width:196px}.trm{width:36px}
+  :is(.btn,.bsm,.bxs,.bi,.bis,.toast-x,.sbt,.rmb,.ref-rm,.rtb,.dir-chip-edit,.dir-chip-del,.lvl,.fps,.aplay,.mpki){min-height:36px;min-width:36px}:is(.ct,.dc,.dur-preset,.fp){min-height:36px}
 }
 @media(hover:none),(pointer:coarse){
   #shortcutsBtn,.rkd,#pasteHintKey{display:none}#rollBtn{justify-content:center}
-  .ref-card{width:112px}.rst.gm{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.rib{height:72px}.tkc{width:204px}.trm{opacity:1;width:44px}
-  :is(.btn,.bsm,.bxs,.bi,.bis,.ht,.sgb,.ap,.ct,.dc,.dir-chip-edit,.dir-chip-del,.dur-preset,.fp,.sbt,.toast-x,.rmb,.ref-rm,.rtb,.lvl,.fps){min-height:44px;min-width:44px}
+  .ref-card{width:112px}.vcard,.acard{width:164px}.rst.gm{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.rib{height:72px}.tkc{width:204px}.trm{opacity:1;width:44px}
+  :is(.btn,.bsm,.bxs,.bi,.bis,.ht,.sgb,.ap,.ct,.dc,.dir-chip-edit,.dir-chip-del,.dur-preset,.fp,.sbt,.toast-x,.rmb,.ref-rm,.rtb,.lvl,.fps,.mt,.aplay,.mpki){min-height:44px;min-width:44px}
 }
 </style>
 </head>
@@ -232,28 +257,85 @@ const DEFAULT_BASE_URL = "https://api.meta.ai/v1";
 const OFFICIAL_ORIGIN = "https://api.meta.ai";
 const ALLOWED_EXTERNAL_HOSTS = ["meta.ai", "fbcdn.net", "fbsbx.com"];
 const MODEL = "muse-video-2.0", MAX_IMG = 20, MAX_IMG_B = 5e7, MAX_TOT_B = 1.2e8, POOL_B = 2e8, UNDO_B = 6e7;
+const MAX_VID = 5, MAX_AUD = 5, MAX_AUD_TOT_B = 128 * 1024 * 1024;
+const MIN_VID_SEC = 4, MAX_IN_VID_SEC = 30, VID_TOL_MIN = 3.9, VID_TOL_MAX = 30.5;
+const VALID_720P = new Set([
+  '1280x720', '720x1280', '1680x720', '960x720', '720x960', '720x720',
+]);
+const VID_MIME_OK = ['video/mp4', 'video/quicktime'];
+const VID_EXT_RE = /\.(?:mp4|mov)$/i;
+const AUD_MIME_OK = [
+  'audio/wav', 'audio/x-wav', 'audio/wave', 'audio/mpeg', 'audio/mp3',
+  'audio/ogg', 'audio/flac', 'audio/x-flac', 'audio/mp4', 'audio/x-m4a', 'audio/aac',
+];
+const AUD_EXT_RE = /\.(?:wav|mp3|ogg|flac|m4a)$/i;
+const MAX_MOOV_BYTES = 16 * 1024 * 1024;
+const REMOTE_ID_RE = /^[A-Za-z0-9_-]{3,160}$/;
 const MAX_LEN = 32000, MAX_LOGS = 350, MAX_LOG_PAY = 12000, POLL_MS = 15000, MAX_WAIT = 12e5, RET_DAYS = 30;
-const AT_RE = /@([^\s，。；：、！？]*)$/, DEL_RE = /@Image_已刪除_\d+(?:_\d+)?/, TAG_SPLIT = /(@Image_已刪除_\d+(?:_\d+)?|@Image\d+)/g;
+const AT_RE = /@([^\s，。；：、！？]*)$/;
+const DEL_RE = /@(?:Image|Video|Audio)_已刪除_\d+(?:_\d+)?/;
+const TAG_SPLIT = /(@(?:Image|Video|Audio)_已刪除_\d+(?:_\d+)?|@(?:Image|Video|Audio)\d+)/g;
 const MIME_OK = ["image/jpeg", "image/png", "image/gif", "image/webp", "image/x-icon", "image/vnd.microsoft.icon"];
 const STATUS_OK = new Set(["completed", "queued", "in_progress", "failed", "submitting", "downloading", "detached"]);
 const RATES = [0.25, 0.5, 1, 1.5, 2, 4], PRESETS = [5, 8, 10, 12, 15, 30];
 const K = { tok: "muse_video_api_token", base: "muse_video_base_url", prefs: "muse_video_prefs", draft: "muse_video_draft", chips: "muse_video_custom_chips", meta: "muse_video_lib_meta", taste: "muse_video_taste" };
 const RATIOS = "16:9,1280,720,28,16|9:16,720,1280,12,21|21:9,1680,720,34,14|4:3,960,720,22,17|3:4,720,960,16,21|1:1,720,720,18,18"
  .split("|").map((s) => { const [value, w, h, wireW, wireH] = s.split(","); return { value, w: +w, h: +h, wireW: +wireW, wireH: +wireH }; });
-const CAT_LBL = { camera: "運鏡", light: "光影", audio: "音效", pacing: "節奏", short: "短片/正向" };
+const CAT_LBL = {
+  camera: "運鏡", light: "光影", audio: "音效", pacing: "節奏", short: "短片/正向", edit: '剪輯/參考',
+};
 const CHIPS = {
  camera: "低角度慢速推進 (slow push-in)|360° 環繞運鏡 (orbit)|手持微晃紀實 (handheld)|一鏡到底跟拍 (oner)|航拍俯衝轉平視 (drone reveal)|希區柯克變焦 (dolly zoom)",
  light: "黃昏金色逆光 (rim light)|雨夜霓虹反射 (neon rain)|柔光窗邊側照|高反差電影暗調|薄霧體積光束|35mm 菲林微粒",
  audio: "細雨敲打玻璃聲|低沉環境嗡鳴|清脆腳步回音|遠處城市車流聲|微風吹過樹葉聲|克制大提琴長音",
  pacing: "120fps 慢動作細節|緩慢呼吸感節奏|突然靜止定格感|緊湊快速剪接感|自然實時速度",
- short: "[0-3s] 強視覺勾子開場|[3-8s] 中景情緒推進|[8-15s] 高潮轉折收尾|[15-30s] 慢速遠景留白|畫面穩定清晰，自然肢體細節|純環境音，無配樂無螢幕字幕|主角對白：「……」"
+ short: "[0-3s] 強視覺勾子開場|[3-8s] 中景情緒推進|[8-15s] 高潮轉折收尾|[15-30s] 慢速遠景留白|畫面穩定清晰，自然肢體細節|純環境音，無配樂無螢幕字幕|主角對白：「……」",
+ edit: [
+   '@Video1 係輸入影片，保留原本運鏡與節奏',
+   '將 @Video1 整體轉換為指定視覺風格',
+   '喺 @Video1 加入 @Image1 嘅主體，保持光影自然融合',
+   '移除 @Video1 畫面中指定雜物，保留背景結構完整',
+   '無縫承接 the previous video 嘅最後一格動作與光影',
+   '使用 @Audio1 嘅人聲聲線朗讀對白',
+   '沿用 @Audio1 嘅配樂旋律與節奏氛圍',
+ ].join('|'),
 };
 Object.keys(CHIPS).forEach((k) => (CHIPS[k] = CHIPS[k].split("|")));
 const TEMPLATES = [
  ["霓虹雨夜角色回眸", "16:9 · 10 秒 · 適合 @Image1", "16:9", 10, "@Image1 嘅角色企喺潮濕嘅香港霓虹街角，慢慢轉身望向鏡頭，低角度慢速推進，地面水窪倒映琥珀同青藍色招牌燈光。35mm 菲林質感，淺景深。音效：細雨持續落下、遠處電車駛過嘅低沉聲響。"],
  ["直式爆款 Hook 短片", "9:16 · 8 秒 · Reels / TikTok", "9:16", 8, "[0-3s] @Image1 喺暗色磨砂桌面突然被暖金光束掃亮，微距急速拉近；[3-8s] 鏡頭平穩環繞 180 度展示細節質感，底部預留字幕安全空間。音效：清脆金屬輕響同乾淨室內環境聲。"],
  ["晨霧山脊史詩航拍", "21:9 · 15 秒 · 超寬景", "21:9", 15, "清晨第一道金色陽光穿透層疊雲海，鏡頭由山谷低空航拍緩慢抬升，掠過覆滿薄霧嘅松林與蜿蜒石徑。體積光束灑落，大氣通透。音效：高空微風呼嘯、遠處偶有鳥鳴與克制嘅低音大提琴長音。"],
- ["雙角咖啡店對話鏡", "16:9 · 12 秒 · 雙圖 @Image1 @Image2", "16:9", 12, "黃昏斜照嘅木質咖啡店內，@Image1 同 @Image2 坐喺窗邊對視微笑，熱咖啡蒸氣緩慢上升，鏡頭由側面中景輕微橫移推近。柔光窗邊側照，自然手持呼吸感。音效：輕柔杯碟碰撞聲、低音量爵士環境音樂與窗外細微車流。"]
+ ["雙角咖啡店對話鏡", "16:9 · 12 秒 · 雙圖 @Image1 @Image2", "16:9", 12, "黃昏斜照嘅木質咖啡店內，@Image1 同 @Image2 坐喺窗邊對視微笑，熱咖啡蒸氣緩慢上升，鏡頭由側面中景輕微橫移推近。柔光窗邊側照，自然手持呼吸感。音效：輕柔杯碟碰撞聲、低音量爵士環境音樂與窗外細微車流。"],
+ [
+   '影片編輯：場景重塑 (@Video1)', '16:9 · 10 秒 · 需配對 @Video1', '16:9', 10,
+   '@Video1 係輸入影片。保留原本嘅運鏡軌跡、人物位置同動作節奏，'
+   + '將整個場景環境重塑為雨夜霓虹港式街道，水面與玻璃自然反射招牌燈光。'
+   + '35mm 菲林質感。音效：保留自然環境聲並加入細雨聲。',
+ ],
+ [
+   '影片編輯：物件加入與合成 (@Video1 + @Image1)', '16:9 · 10 秒 · 需配對 @Video1 @Image1',
+   '16:9', 10,
+   '基於 @Video1 嘅原本畫面同運鏡，喺前景自然加入 @Image1 嘅主體，'
+   + '光影方向、景深同地面投影與原片完全融合，原本其餘人物與背景保持連貫。'
+   + '畫面穩定清晰。音效：同步環境音。',
+ ],
+ [
+   '影片編輯：視覺風格轉譯 (@Video1)', '16:9 · 8 秒 · 需配對 @Video1', '16:9', 8,
+   '將 @Video1 整體轉譯為手繪水彩電影動畫風格，保留每一下攝影機推進與角色神態動作，'
+   + '筆觸細膩通透，紙紋光影自然流動。畫面穩定清晰。音效：沿用自然環境氛圍音。',
+ ],
+ [
+   '原生續拍：無縫承接下鏡 (Prev)', '16:9 · 8 秒 · 需設定 previous_video', '16:9', 8,
+   '無縫承接 the previous video 嘅最後一格構圖與光影，主角順著原本動作轉身推開木門步入晨光街道，'
+   + '攝影機平穩跟拍拉遠。畫面穩定清晰，動作連貫自然。音效：門軸輕響與柔和戶外晨風。',
+ ],
+ [
+   '參考生片：角色＋人聲鎖定 (@Image1 + @Audio1)', '9:16 · 10 秒 · 需配對 @Image1 @Audio1',
+   '9:16', 10,
+   '@Image1 嘅角色喺柔光窗邊中景望向鏡頭，以 @Audio1 嘅人聲聲線同語氣自然說出對白：'
+   + '「好耐冇見，最近點呀？」鏡頭極緩慢推進，表情細膩自然，底部預留字幕安全空間。'
+   + '音效：清晰人聲與柔和室內環境音。',
+ ],
 ];
 const LIB_FILTERS = "completed:可下載|all:全部|expiring:快到期 ≤7日|expired:已過期|starred:收藏 ★|active:進行中|failed:失敗".split("|").map((x) => x.split(":"));
 const KBDS = [
@@ -272,7 +354,10 @@ const IC = {
  fsx: "pM8 3v3a2 2 0 01-2 2H3m18 0h-3a2 2 0 01-2-2V3m0 18v-3a2 2 0 012-2h3M3 16h3a2 2 0 012 2v3",
  snap: "pM23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z|c12,13,4",
  img: "r3,3,18,18,2|c8.5,8.5,1.5|pM21 15l-5-5L5 21", dl: "pM12 3v12M7 10l5 5 5-5M4 19h16",
- ref: "pM23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0114.8-3.4L23 10M1 14l4.7 4.4A9 9 0 0020.5 15"
+ ref: "pM23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0114.8-3.4L23 10M1 14l4.7 4.4A9 9 0 0020.5 15",
+ vid: 'r2,4,20,16,2|fM10 9l5 3-5 3V9z',
+ aud: 'pM4 10v4M8 7v10M12 4v16M16 8v8M20 11v2',
+ cont: 'pM5 12h12M13 7l5 5-5 5M4 6v12',
 };
 // Security & validation functions (verbatim-extractable by regression harness)
   function isLoopbackHost(h) {
@@ -318,6 +403,31 @@ const IC = {
       .replace(/((\\*["'])(?:authorization|x-api-key|api[-_]?key|access[-_]?token|refresh[-_]?token|client[-_]?secret|cookie)\2\s*[:=]\s*(\\*["']))(?!(?:Bearer|Basic)(?:\s|%20|\+|\\u0020)+\[REDACTED\]|\[REDACTED\])(?:\\(?!["'])|[^"'\\])+(?=\3)/gi, "$1[REDACTED]")
       .replace(/(\b(?:authorization|x-api-key|api[-_]?key|access[-_]?token|refresh[-_]?token|client[-_]?secret|cookie)\s*[:=]\s*)(?!(?:Bearer|Basic)(?:\s|%20|\+|\\u0020)+\[REDACTED\]|\[REDACTED\])[^\s"',\\}&;]+/gi, "$1[REDACTED]")
       .replace(/((?:[?&]|%3F|%26|%253F|%2526|\\u0026|\\u003f)(?:token|sig|signature|key|access_token|Key-Pair-Id|policy|se|sp|sv|sr|st|ss|srt|ske|skv|skoid|sktid|X-Amz-[A-Za-z0-9\-]+|X-Goog-[A-Za-z0-9\-]+)(?:=|%3D|%253D|\\u003d))(?:(?!%26|%2526|\\u0026)[^&\s"'\\])+/gi, "$1[REDACTED]");
+  }
+  function validateMediaUrl(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return { ok: false, reason: '請輸入公開 https:// 媒體網址。' };
+    let u;
+    try { u = new URL(s); } catch {
+      return { ok: false, reason: '媒體網址格式唔啱，請輸入完整 https:// 網址。' };
+    }
+    if (u.protocol !== 'https:') {
+      return { ok: false, reason: '媒體網址必須使用 https://（拒絕 http:// 或其他協定）。' };
+    }
+    if (u.username || u.password) {
+      return { ok: false, reason: '媒體網址唔准夾帶帳號或密碼。' };
+    }
+    const host = u.hostname.toLowerCase();
+    if (isLoopbackHost(host) || host === '::1' || host === '[::1]') {
+      return { ok: false, reason: 'Meta 伺服器無法存取本機網址（localhost / 127.0.0.1 / ::1）。' };
+    }
+    return { ok: true, url: u.href };
+  }
+  function validateRemoteId(raw) {
+    const s = String(raw || '').trim();
+    return REMOTE_ID_RE.test(s)
+      ? { ok: true, id: s }
+      : { ok: false, reason: 'ID 格式須為 3–160 個英數字、底線或連字號。' };
   }
 const E = {}, qa = (s, r = document) => [...r.querySelectorAll(s)], on = (el, ev, fn, o) => el?.addEventListener(ev, fn, o);
 const PMAP = { al: "aria-label", ap: "aria-pressed", ah: "aria-hidden", t: "title" };
@@ -377,6 +487,9 @@ const S = {
  ratio: "16:9", duration: 10, fps: 24, volume: 100, muted: false, stay: false, refGrid: false, syncTags: true, ambient: false,
  guides: { thirds: false, safe: false, social: false, cross: false },
  images: [], refVer: 0, delSeq: 0, chipCat: "camera",
+ refTab: 'image', videos: [], audios: [], prevVideo: null, lbKind: 'image',
+ vidAddOpen: false, audAddOpen: false, prevAddOpen: false,
+ vidPickOpen: false, prevPickOpen: false,
  chips: Object.fromEntries(Object.keys(CAT_LBL).map((k) => [k, []])),
  undo: [], pending: null, takes: [], activeId: null, takeSeq: 0, submitting: false, submitSeq: 0,
  loop: true, rateIdx: 2, abIn: null, abOut: null,
@@ -390,7 +503,8 @@ const S = {
 const refPool = new Map(); let poolB = 0, idbWarn = false, idbP = null, idbD = null;
 let ambTimer = null, tickTimer = null, rafScrub = null, vfc = null, layoutRaf = 0;
 let revTimer = null, draftTimer = null, logTimer = null, dlg = null, retFoc = null, cfRes = null;
-let imgSeq = 0, undoSeq = 0, logSeq = 0;
+let imgSeq = 0, undoSeq = 0, logSeq = 0, vidSeq = 0, audSeq = 0;
+let audPlayer = null, audPlayId = null;
 const dlMap = new Map(), mm = window.matchMedia?.("(prefers-reduced-motion: reduce)");
 let redMotion = !!mm?.matches;
 const poolPut = (im) => {
@@ -450,6 +564,353 @@ const sleep = (ms, sig) => new Promise((res, rej) => {
  sig?.addEventListener("abort", onA, { once: true });
 });
 const totB = () => S.images.reduce((s, i) => s + (i.size || 0), 0);
+const allInVideos = () => [...S.videos, ...(S.prevVideo ? [S.prevVideo] : [])];
+const sumAudB = () => S.audios.reduce((s, a) => s + (a.size || 0), 0);
+const sumVidSec = () => allInVideos().reduce((s, v) => (
+  s + (typeof v.duration === 'number' && isFinite(v.duration) && v.duration > 0 ? v.duration : 0)
+), 0);
+const getModeLabel = () => {
+  const hv = S.videos.length > 0;
+  const hp = !!S.prevVideo;
+  const hi = S.images.length > 0;
+  const ha = S.audios.length > 0;
+  if (hp && hv) return { text: '續拍＋編輯', cls: '' };
+  if (hp) return { text: '原生續拍', cls: 'prv' };
+  if (hv) return { text: '影片編輯', cls: '' };
+  if (hi || ha) return { text: '參考生片', cls: 'ref' };
+  return { text: '文生片', cls: 'ref' };
+};
+const isBlobInUse = (url) => {
+  if (!url) return false;
+  if (S.prevVideo?.blobUrl === url) return true;
+  if (S.videos.some((v) => v.blobUrl === url)) return true;
+  if (S.audios.some((a) => a.blobUrl === url)) return true;
+  if (S.takes.some((t) => (
+    t.blobUrl === url
+    || t.prevVideo?.blobUrl === url
+    || t.vidRefs?.some((v) => v.blobUrl === url)
+    || t.audRefs?.some((a) => a.blobUrl === url)
+  ))) return true;
+  return S.undo.some((u) => (
+    u.prevVideo?.blobUrl === url
+    || u.videos?.some((v) => v.blobUrl === url)
+    || u.audios?.some((a) => a.blobUrl === url)
+  ));
+};
+const stopAudPrev = () => {
+  if (audPlayer) {
+    try { audPlayer.pause(); audPlayer.removeAttribute('src'); audPlayer.load(); } catch {}
+  }
+  audPlayId = null;
+};
+const maybeRevokeBlob = (item) => {
+  if (!item?.ownsBlobUrl || !item.blobUrl || isBlobInUse(item.blobUrl)) return;
+  if (audPlayer && audPlayer.src === item.blobUrl) stopAudPrev();
+  try { URL.revokeObjectURL(item.blobUrl); } catch {}
+};
+const togAudPrev = (a) => {
+  if (!a?.blobUrl) {
+    return toast('只支援預聽本機音訊檔案（外部連結受安全政策限制）。', 'warn');
+  }
+  if (!audPlayer) {
+    audPlayer = new Audio();
+    on(audPlayer, 'ended', () => { audPlayId = null; rAuds(); });
+    on(audPlayer, 'error', () => {
+      audPlayId = null;
+      rAuds();
+      toast('音訊預聽失敗，檔案格式可能不受瀏覽器支援。', 'err');
+    });
+  }
+  if (audPlayId === a.id && !audPlayer.paused) {
+    stopAudPrev();
+    return rAuds();
+  }
+  stopAudPrev();
+  audPlayer.src = a.blobUrl;
+  audPlayId = a.id;
+  audPlayer.play().catch?.(() => {
+    audPlayId = null;
+    rAuds();
+    toast('無法播放此音訊檔案', 'err');
+  });
+  rAuds();
+};
+const shellQuote = (s) => `'${String(s || '').replace(/'/g, "'\\''")}'`;
+const readBoxHdr = async (file, off) => {
+  if (off + 8 > file.size) return null;
+  const buf = await file.slice(off, Math.min(file.size, off + 16)).arrayBuffer();
+  const dv = new DataView(buf);
+  let size = dv.getUint32(0, false);
+  const type = String.fromCharCode(
+    dv.getUint8(4), dv.getUint8(5), dv.getUint8(6), dv.getUint8(7),
+  );
+  let hdr = 8;
+  if (size === 1) {
+    if (buf.byteLength < 16) return null;
+    size = Number(dv.getBigUint64(8, false));
+    hdr = 16;
+  } else if (size === 0) {
+    size = file.size - off;
+  }
+  if (!isFinite(size) || size < hdr) return null;
+  return { size, hdr, type };
+};
+const walkIsoBoxes = (dv, start, end, fn) => {
+  let pos = start;
+  while (pos + 8 <= end) {
+    let size = dv.getUint32(pos, false);
+    const type = String.fromCharCode(
+      dv.getUint8(pos + 4), dv.getUint8(pos + 5), dv.getUint8(pos + 6), dv.getUint8(pos + 7),
+    );
+    let hdr = 8;
+    if (size === 1) {
+      if (pos + 16 > end) break;
+      size = Number(dv.getBigUint64(pos + 8, false));
+      hdr = 16;
+    } else if (size === 0) {
+      size = end - pos;
+    }
+    if (!isFinite(size) || size < hdr || pos + size > end) break;
+    fn(type, pos + hdr, pos + size);
+    pos += size;
+  }
+};
+const parseMp4Meta = async (file) => {
+  const empty = { fps: null, rotated: null, rotDeg: null };
+  try {
+    let off = 0;
+    let steps = 0;
+    while (off + 8 <= file.size && steps < 512) {
+      steps += 1;
+      const box = await readBoxHdr(file, off);
+      if (!box) break;
+      if (box.type === 'moov') {
+        const paySz = box.size - box.hdr;
+        if (paySz <= 0 || paySz > MAX_MOOV_BYTES || off + box.size > file.size) return empty;
+        const buf = await file.slice(off + box.hdr, off + box.size).arrayBuffer();
+        const dv = new DataView(buf);
+        let found = null;
+        walkIsoBoxes(dv, 0, dv.byteLength, (t1, s1, e1) => {
+          if (found || t1 !== 'trak') return;
+          let handler = '';
+          let rotDeg = 0;
+          let hasTkhd = false;
+          let timescale = 0;
+          let totalSamples = 0;
+          let totalDelta = 0;
+          walkIsoBoxes(dv, s1, e1, (t2, s2, e2) => {
+            if (t2 === 'tkhd' && e2 - s2 >= 60) {
+              const ver = dv.getUint8(s2);
+              const mOff = s2 + (ver === 1 ? 52 : 40);
+              if (mOff + 20 <= e2) {
+                hasTkhd = true;
+                const a = dv.getInt32(mOff, false) / 65536;
+                const b = dv.getInt32(mOff + 4, false) / 65536;
+                if (a !== 0 || b !== 0) {
+                  const deg = Math.round((Math.atan2(b, a) * 180) / Math.PI);
+                  rotDeg = ((deg % 360) + 360) % 360;
+                }
+              }
+            } else if (t2 === 'mdia') {
+              walkIsoBoxes(dv, s2, e2, (t3, s3, e3) => {
+                if (t3 === 'hdlr' && e3 - s3 >= 12) {
+                  handler = String.fromCharCode(
+                    dv.getUint8(s3 + 8), dv.getUint8(s3 + 9),
+                    dv.getUint8(s3 + 10), dv.getUint8(s3 + 11),
+                  );
+                } else if (t3 === 'mdhd' && e3 - s3 >= 16) {
+                  const ver = dv.getUint8(s3);
+                  const tsOff = s3 + (ver === 1 ? 20 : 12);
+                  if (tsOff + 4 <= e3) timescale = dv.getUint32(tsOff, false);
+                } else if (t3 === 'minf') {
+                  walkIsoBoxes(dv, s3, e3, (t4, s4, e4) => {
+                    if (t4 !== 'stbl') return;
+                    walkIsoBoxes(dv, s4, e4, (t5, s5, e5) => {
+                      if (t5 !== 'stts' || e5 - s5 < 8) return;
+                      const cnt = Math.min(
+                        dv.getUint32(s5 + 4, false),
+                        Math.floor((e5 - s5 - 8) / 8),
+                      );
+                      for (let i = 0; i < cnt; i += 1) {
+                        const sc = dv.getUint32(s5 + 8 + i * 8, false);
+                        const sd = dv.getUint32(s5 + 12 + i * 8, false);
+                        totalSamples += sc;
+                        totalDelta += sc * sd;
+                      }
+                    });
+                  });
+                }
+              });
+            }
+          });
+          if (handler === 'vide') {
+            const fps = timescale > 0 && totalSamples > 0 && totalDelta > 0
+              ? Math.round(((timescale * totalSamples) / totalDelta) * 100) / 100
+              : null;
+            found = {
+              fps,
+              rotated: hasTkhd ? rotDeg !== 0 : null,
+              rotDeg: hasTkhd ? rotDeg : null,
+            };
+          }
+        });
+        return found || empty;
+      }
+      off += box.size;
+    }
+    return empty;
+  } catch {
+    return empty;
+  }
+};
+const probeVideoFile = async (file) => {
+  const blobUrl = URL.createObjectURL(file);
+  const mp4P = parseMp4Meta(file);
+  const domMeta = await new Promise((res) => {
+    const v = h('video', { muted: true, playsInline: true, preload: 'auto', src: blobUrl });
+    let done = false;
+    let w = 0;
+    let hh = 0;
+    let duration = null;
+    let thumbUrl = null;
+    let tm = null;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clearTimeout(tm);
+      try { v.pause(); v.removeAttribute('src'); v.load(); } catch {}
+      res({ w, h: hh, duration, thumbUrl });
+    };
+    const grab = () => {
+      if (v.videoWidth > 0 && v.videoHeight > 0) {
+        try {
+          const cw = 240;
+          const ch = Math.max(90, Math.round(cw * (v.videoHeight / v.videoWidth)));
+          const c = h('canvas', { width: cw, height: ch });
+          c.getContext('2d').drawImage(v, 0, 0, cw, ch);
+          thumbUrl = c.toDataURL('image/jpeg', 0.74);
+        } catch {}
+      }
+      finish();
+    };
+    on(v, 'loadedmetadata', () => {
+      w = v.videoWidth || 0;
+      hh = v.videoHeight || 0;
+      duration = isFinite(v.duration) && v.duration > 0 ? v.duration : null;
+      try {
+        v.currentTime = Math.min(0.2, (duration || 1) * 0.1);
+      } catch {
+        grab();
+      }
+    }, { once: true });
+    on(v, 'seeked', grab, { once: true });
+    on(v, 'error', finish, { once: true });
+    tm = setTimeout(grab, 3500);
+  });
+  const mp4 = await mp4P;
+  return { blobUrl, ...domMeta, ...mp4 };
+};
+const probeAudioFile = async (file) => {
+  const blobUrl = URL.createObjectURL(file);
+  const duration = await new Promise((res) => {
+    const a = h('audio', { preload: 'metadata', src: blobUrl });
+    let done = false;
+    let tm = null;
+    const finish = (d) => {
+      if (done) return;
+      done = true;
+      clearTimeout(tm);
+      try { a.pause(); a.removeAttribute('src'); a.load(); } catch {}
+      res(d);
+    };
+    on(a, 'loadedmetadata', () => {
+      finish(isFinite(a.duration) && a.duration > 0 ? a.duration : null);
+    }, { once: true });
+    on(a, 'error', () => finish(null), { once: true });
+    tm = setTimeout(() => finish(null), 3000);
+  });
+  return { blobUrl, duration };
+};
+const getVideoSpecIssues = (v) => {
+  const blockers = [];
+  const warnings = [];
+  if (typeof v.duration === 'number' && isFinite(v.duration) && v.duration > 0) {
+    if (v.duration < VID_TOL_MIN) {
+      blockers.push(`片長 ${v.duration.toFixed(1)}s 短於官方下限 ${MIN_VID_SEC}s`);
+    } else if (v.duration > VID_TOL_MAX) {
+      blockers.push(`片長 ${v.duration.toFixed(1)}s 超過官方上限 ${MAX_IN_VID_SEC}s`);
+    }
+  }
+  if (v.w && v.h && !VALID_720P.has(`${v.w}x${v.h}`)) {
+    warnings.push(`尺寸 ${v.w}×${v.h} 非官方 720p 規格`);
+  }
+  if (typeof v.fps === 'number' && Math.abs(v.fps - 24) > 0.6) {
+    warnings.push(`幀率 ${v.fps}fps（官方要求 24fps）`);
+  }
+  if (v.rotated === true) {
+    warnings.push(`含旋轉中繼資料（${v.rotDeg}°），須烘焙入像素`);
+  }
+  return { blockers, warnings };
+};
+const buildFfmpegCmd = (v) => {
+  const rv = v.w && v.h ? rFromSz(`${v.w}x${v.h}`) : S.ratio;
+  const ro = getR(rv || S.ratio);
+  const inName = v.name || 'input.mp4';
+  const outName = `${inName.replace(/\.[^.]+$/, '') || 'output'}_24fps_720p.mp4`;
+  const vf = `scale=${ro.w}:${ro.h}:force_original_aspect_ratio=decrease,`
+    + `pad=${ro.w}:${ro.h}:(ow-iw)/2:(oh-ih)/2,fps=24,setsar=1`;
+  const trim = typeof v.duration === 'number' && v.duration > VID_TOL_MAX ? ' -t 30' : '';
+  return `ffmpeg -i ${shellQuote(inName)} -vf ${shellQuote(vf)}`
+    + ` -metadata:s:v:0 rotate=0 -c:v libx264 -pix_fmt yuv420p`
+    + ` -c:a aac -movflags +faststart${trim} ${shellQuote(outName)}`;
+};
+const serializeVidDraft = (v) => {
+  if (!v) return null;
+  const isOkFile = v.source === 'file' && v.fileId && v.fileOrigin === S.baseUrl;
+  if (v.source === 'file' && !isOkFile) return null;
+  return {
+    source: v.source === 'file' ? 'file_id' : v.source,
+    name: v.name || '',
+    videoId: v.videoId || '',
+    fileId: v.fileId || '',
+    fileOrigin: v.fileOrigin || S.baseUrl,
+    url: v.url || '',
+    w: v.w || 0,
+    h: v.h || 0,
+    duration: typeof v.duration === 'number' ? v.duration : null,
+    fps: typeof v.fps === 'number' ? v.fps : null,
+    rotated: typeof v.rotated === 'boolean' ? v.rotated : null,
+    rotDeg: typeof v.rotDeg === 'number' ? v.rotDeg : null,
+    thumbUrl: v.thumbUrl || null,
+  };
+};
+const serializeAudDraft = (a) => {
+  if (!a) return null;
+  const isOkFile = a.source === 'file' && a.fileId && a.fileOrigin === S.baseUrl;
+  if (a.source === 'file' && !isOkFile) return null;
+  return {
+    source: a.source === 'file' ? 'file_id' : a.source,
+    name: a.name || '',
+    fileId: a.fileId || '',
+    fileOrigin: a.fileOrigin || S.baseUrl,
+    url: a.url || '',
+    size: a.size || 0,
+    type: a.type || '',
+    duration: typeof a.duration === 'number' ? a.duration : null,
+  };
+};
+const toVidPayload = (v) => (
+  v.source === 'video_id'
+    ? { video_id: v.videoId }
+    : v.source === 'url'
+      ? { video_url: v.url }
+      : { file_id: v.fileId }
+);
+const toAudPayload = (a) => (
+  a.source === 'url' ? { audio_url: a.url } : { file_id: a.fileId }
+);
+const cloneVidItem = (v) => (v ? { ...v, ownsBlobUrl: false, uploading: false } : null);
+const cloneAudItem = (a) => (a ? { ...a, ownsBlobUrl: false, uploading: false } : null);
 const isRun = (t) => ["submitting", "queued", "in_progress", "downloading"].includes(t.status);
 const runCnt = () => S.takes.filter(isRun).length;
 const actT = () => S.takes.find((t) => t.localId === S.activeId) || null;
@@ -469,7 +930,13 @@ const authOk = (quiet) => {
 const savePrefs = () => { if (!ls.s(K.prefs, JSON.stringify({ ratio: S.ratio, duration: S.duration, fps: S.fps, volume: S.volume, muted: S.muted, stayOnCompose: S.stay, refGridMode: S.refGrid, autoSyncTags: S.syncTags, ambientOn: S.ambient, guides: S.guides })).ok) toast("偏好設定未能保存至本機（僅限今次分頁）", "warn"); };
 const flushDraft = () => {
  if (draftTimer) { clearTimeout(draftTimer); draftTimer = null; }
- const r = ls.s(K.draft, JSON.stringify({ prompt: E.prompt.value, ratio: S.ratio, duration: S.duration, ts: Date.now() }));
+ const videos = S.videos.map(serializeVidDraft).filter(Boolean);
+ const audios = S.audios.map(serializeAudDraft).filter(Boolean);
+ const prevVideo = serializeVidDraft(S.prevVideo);
+ const r = ls.s(K.draft, JSON.stringify({
+   prompt: E.prompt.value, ratio: S.ratio, duration: S.duration,
+   videos, audios, prevVideo, ts: Date.now(),
+ }));
  if (idbD) idb(idbD, "refs", "put", "current", S.images.map(({ name, type, size, dataUrl, thumbUrl, w, h: ih }) => ({ name, type, size, dataUrl, thumbUrl, w, h: ih })));
  return r;
 };
@@ -504,11 +971,76 @@ const loadStored = () => {
  if (lm && typeof lm === "object") S.meta = { stars: ob(lm.stars), notes: ob(lm.notes), downloaded: ob(lm.downloaded) };
  const ts = ls.j(K.taste);
  if (ts && typeof ts === "object") S.taste = { picks: Array.isArray(ts.picks) ? ts.picks.slice(0, 12) : [], notes: Array.isArray(ts.notes) ? ts.notes.slice(0, 12) : [] };
+ const restoreVid = (d) => {
+   if (!d || typeof d !== 'object') return null;
+   if (d.source === 'video_id' && validateRemoteId(d.videoId).ok) {
+     return {
+       id: ++vidSeq, source: 'video_id', videoId: String(d.videoId).trim(),
+       fileId: '', fileOrigin: '', url: '', file: null, blobUrl: null, ownsBlobUrl: false,
+       name: d.name || String(d.videoId).trim(), size: 0, type: '', w: d.w || 0, h: d.h || 0,
+       duration: typeof d.duration === 'number' ? d.duration : null,
+       fps: typeof d.fps === 'number' ? d.fps : null,
+       rotated: typeof d.rotated === 'boolean' ? d.rotated : null,
+       rotDeg: typeof d.rotDeg === 'number' ? d.rotDeg : null,
+       thumbUrl: d.thumbUrl || null, uploading: false,
+     };
+   }
+   if (d.source === 'file_id' && validateRemoteId(d.fileId).ok) {
+     return {
+       id: ++vidSeq, source: 'file_id', videoId: '',
+       fileId: String(d.fileId).trim(), fileOrigin: d.fileOrigin || S.baseUrl, url: '', file: null,
+       blobUrl: null, ownsBlobUrl: false, name: d.name || String(d.fileId).trim(), size: 0,
+       type: '', w: d.w || 0, h: d.h || 0,
+       duration: typeof d.duration === 'number' ? d.duration : null,
+       fps: typeof d.fps === 'number' ? d.fps : null,
+       rotated: typeof d.rotated === 'boolean' ? d.rotated : null,
+       rotDeg: typeof d.rotDeg === 'number' ? d.rotDeg : null,
+       thumbUrl: d.thumbUrl || null, uploading: false,
+     };
+   }
+   if (d.source === 'url' && validateMediaUrl(d.url).ok) {
+     return {
+       id: ++vidSeq, source: 'url', videoId: '', fileId: '', fileOrigin: '',
+       url: validateMediaUrl(d.url).url, file: null, blobUrl: null, ownsBlobUrl: false,
+       name: d.name || '外部影片連結', size: 0, type: '', w: d.w || 0, h: d.h || 0,
+       duration: typeof d.duration === 'number' ? d.duration : null,
+       fps: typeof d.fps === 'number' ? d.fps : null,
+       rotated: typeof d.rotated === 'boolean' ? d.rotated : null,
+       rotDeg: typeof d.rotDeg === 'number' ? d.rotDeg : null,
+       thumbUrl: d.thumbUrl || null, uploading: false,
+     };
+   }
+   return null;
+ };
+ const restoreAud = (d) => {
+   if (!d || typeof d !== 'object') return null;
+   if (d.source === 'file_id' && validateRemoteId(d.fileId).ok) {
+     return {
+       id: ++audSeq, source: 'file_id', fileId: String(d.fileId).trim(),
+       fileOrigin: d.fileOrigin || S.baseUrl, url: '', file: null, blobUrl: null,
+       ownsBlobUrl: false, name: d.name || String(d.fileId).trim(), size: d.size || 0,
+       type: d.type || '', duration: typeof d.duration === 'number' ? d.duration : null,
+       uploading: false,
+     };
+   }
+   if (d.source === 'url' && validateMediaUrl(d.url).ok) {
+     return {
+       id: ++audSeq, source: 'url', fileId: '', fileOrigin: '',
+       url: validateMediaUrl(d.url).url, file: null, blobUrl: null, ownsBlobUrl: false,
+       name: d.name || '外部音訊連結', size: d.size || 0, type: d.type || '',
+       duration: typeof d.duration === 'number' ? d.duration : null, uploading: false,
+     };
+   }
+   return null;
+ };
  const d = ls.j(K.draft);
- if (d?.prompt && typeof d.prompt === "string" && d.prompt.trim()) {
- E.prompt.value = d.prompt;
- if (d.ratio) S.ratio = getR(d.ratio).value;
- if (d.duration) S.duration = Math.min(30, Math.max(4, parseInt(d.duration, 10) || 10));
+ if (d && typeof d === "object") {
+   if (typeof d.prompt === "string" && d.prompt.trim()) E.prompt.value = d.prompt;
+   if (d.ratio) S.ratio = getR(d.ratio).value;
+   if (d.duration) S.duration = Math.min(30, Math.max(4, parseInt(d.duration, 10) || 10));
+   if (Array.isArray(d.videos)) S.videos = d.videos.map(restoreVid).filter(Boolean).slice(0, MAX_VID);
+   if (Array.isArray(d.audios)) S.audios = d.audios.map(restoreAud).filter(Boolean).slice(0, MAX_AUD);
+   if (d.prevVideo) S.prevVideo = restoreVid(d.prevVideo);
  }
 };
 function toast(msg, kind = "", o = {}) {
@@ -543,6 +1075,7 @@ function openDlg(el, init) {
 function closeDlg(el, skip) {
  if (!el || el.hidden) return; el.hidden = true;
  if (el === E.authModal) resetRev();
+ if (el === E.lightboxModal) resetLbMedia();
  if (el === E.consoleBackdrop) E.consoleBtn.setAttribute("aria-expanded", "false");
  if (dlg === el) dlg = null;
  if (!dlg) { E.appRoot.removeAttribute("inert"); E.appRoot.removeAttribute("aria-hidden"); if (!skip && retFoc && document.contains(retFoc)) try { retFoc.focus(); } catch {} retFoc = null; }
@@ -581,10 +1114,50 @@ async function api(path, o = {}) {
  const tok = (o.token ?? S.token).trim(), v = validateBaseUrl(o.baseUrl ?? S.baseUrl);
  if (!v.ok) throw new Error(v.reason);
  if (v.requiresAck && !(o.ack ?? S.ack)) throw new Error(`尚未確認傳送 API Key 到非官方／本機代理（${v.origin}），請打開連線設定確認。`);
- const headers = { Authorization: `Bearer ${tok}`, ...(o.body ? { "Content-Type": "application/json" } : {}) };
- try { return await fetch(v.url + path, { method: o.method || "GET", headers, body: o.body ? JSON.stringify(o.body) : undefined, credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", ...(o.signal ? { signal: o.signal } : {}) }); }
+ const isForm = o.formData instanceof FormData;
+ const headers = {
+   Authorization: `Bearer ${tok}`,
+   ...(o.body && !isForm ? { "Content-Type": "application/json" } : {}),
+ };
+ const body = isForm ? o.formData : (o.body ? JSON.stringify(o.body) : undefined);
+ try { return await fetch(v.url + path, { method: o.method || "GET", headers, body, credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", ...(o.signal ? { signal: o.signal } : {}) }); }
  catch (e) { if (e?.name === "AbortError") throw e; const er = new Error(`網絡錯誤或被瀏覽器擋住：${e?.message || e}${location.protocol === "file:" ? "（提示：file:// 可能被 CORS 阻擋，請用 python3 -m http.server 8000 開啟）" : ""}`); er.network = true; throw er; }
 }
+const uploadMediaFile = async (item, signal, bv) => {
+  if (!item || item.source !== 'file') return item?.fileId || null;
+  if (item.fileId && item.fileOrigin === bv.url) return item.fileId;
+  if (!item.file) throw new Error(`找不到本機檔案：${item.name}（請重新選檔）`);
+  const fd = new FormData();
+  fd.append('purpose', 'user_data');
+  fd.append('file', item.file, item.name);
+  const tg = hTag(bv);
+  addLog('req', `${tg}POST /files 上傳 ${item.name}`, {
+    filename: item.name, bytes: item.size, type: item.type, purpose: 'user_data',
+  });
+  let r;
+  try {
+    r = await api('/files', { method: 'POST', formData: fd, signal });
+  } catch (e) {
+    if (e?.name === 'AbortError') throw e;
+    const hint = bv.isOfficial
+      ? ''
+      : '（若使用自訂代理，請確認白名單已開放 /v1/files，詳見 README）';
+    throw new Error(`上傳失敗：${e?.message || e}${hint}`);
+  }
+  const j = await rJson(r);
+  addLog(r.ok ? 'ok' : 'err', `${tg}POST /files → HTTP ${r.status}`, j);
+  if (!r.ok) {
+    const hint = !bv.isOfficial && (r.status === 403 || r.status === 404)
+      ? '（請檢查自訂代理 ALLOWED_PATH_RE 是否已包含 /v1/files，詳見 README）'
+      : '';
+    throw new Error(`上傳檔案失敗（${item.name}）：${fmtErr(r.status, j)}${hint}`);
+  }
+  if (!j?.id) throw new Error(`上傳成功但回應缺少 file id（${item.name}）`);
+  item.fileId = String(j.id);
+  item.fileOrigin = bv.url;
+  saveDraft();
+  return item.fileId;
+};
 const rJson = async (r) => { const t = await r.text(); try { return JSON.parse(t); } catch { return { _raw: redact(t).slice(0, 1200) }; } };
 const fmtErr = (st, b) => {
  const e = b?.error, p = [`HTTP ${st}`];
@@ -645,8 +1218,11 @@ const saveAuthM = () => {
  if (!v.ok) { showPing("err", v.reason); E.advBaseDetails.open = true; return; }
  if (v.requiresAck && !E.customHostAck.checked) { showPing("warn", "用非官方／本機代理前，請先勾選確認風險。"); E.advBaseDetails.open = true; return; }
  const tk = E.tokenInput.value.trim();
+ const urlChanged = v.url !== S.baseUrl;
  S.verified = !!tk && S.verifySig === `${tk}|${v.url}`; S.token = tk; S.remember = E.rememberCheck.checked; S.baseUrl = v.url; S.ack = E.customHostAck.checked;
- const sv2 = saveAuth(); uAuth(); closeDlg(E.authModal);
+ const sv2 = saveAuth(); uAuth();
+ if (urlChanged) { rVids(); rAuds(); rPrev(); }
+ closeDlg(E.authModal);
  toast(!sv2.ok ? `已套用，但未能寫入瀏覽器儲存：${sv2.w.join("；")}` : !S.token ? "已清除 API Key" : !S.verified ? "已套用 API Key（未驗證連線）" : "API 設定已儲存", !sv2.ok || (S.token && !S.verified) ? "warn" : S.token ? "ok" : "");
 };
 async function testConn() {
@@ -699,25 +1275,75 @@ const syncG = () => {
  setP(E.guideCrossBtn, S.guides.cross); E.guideCross.hidden = !S.guides.cross || !E.modeMonitor.hidden; setP(E.ambientBtn, S.ambient);
 };
 const syncUndo = () => { const n = S.undo.length; E.undoBtn.disabled = !n; E.undoBtn.textContent = n ? `↶ 復原 (${n})` : "↶ 復原"; };
+const revokeUndoEntry = (u) => {
+  if (!u) return;
+  (u.videos || []).forEach(maybeRevokeBlob);
+  (u.audios || []).forEach(maybeRevokeBlob);
+  if (u.prevVideo) maybeRevokeBlob(u.prevVideo);
+};
 const pushUndo = (lbl) => {
  const b = totB(), imgs = b <= UNDO_B ? S.images.slice() : null;
- S.undo.push({ id: ++undoSeq, lbl, prompt: E.prompt.value, ratio: S.ratio, duration: S.duration, images: imgs, b: imgs ? b : 0 });
- while (S.undo.length > 1 && (S.undo.length > 20 || S.undo.reduce((s, u) => s + u.b, 0) > UNDO_B)) S.undo.shift();
+ S.undo.push({
+   id: ++undoSeq, lbl, prompt: E.prompt.value, ratio: S.ratio, duration: S.duration,
+   images: imgs, b: imgs ? b : 0,
+   videos: S.videos.map((v) => ({ ...v, uploading: false })),
+   audios: S.audios.map((a) => ({ ...a, uploading: false })),
+   prevVideo: S.prevVideo ? { ...S.prevVideo, uploading: false } : null,
+ });
+ while (S.undo.length > 1 && (S.undo.length > 20 || S.undo.reduce((s, u) => s + u.b, 0) > UNDO_B)) {
+   revokeUndoEntry(S.undo.shift());
+ }
  syncUndo();
 };
 const restoreUndo = () => {
  const s = S.undo.pop(); if (!s) return; qa('[data-sticky="1"]', E.toastStack).forEach((n) => n.remove());
- E.prompt.value = s.prompt; if (s.images) S.images = s.images.slice(); setRatio(s.ratio, true); setDur(s.duration, true);
- rRefs(); onPrIn(); rStby(); uRoll(); syncUndo();
- toast(s.images ? `已復原：${s.lbl}` : `已復原：${s.lbl}（參考圖超 60 MB 預算，僅復原劇本與規格）`, s.images ? "ok" : "warn");
+ const oldV = S.videos.slice();
+ const oldA = S.audios.slice();
+ const oldP = S.prevVideo;
+ E.prompt.value = s.prompt;
+ if (s.images) S.images = s.images.slice();
+ S.videos = (s.videos || []).map((v) => ({ ...v, uploading: false }));
+ S.audios = (s.audios || []).map((a) => ({ ...a, uploading: false }));
+ S.prevVideo = s.prevVideo ? { ...s.prevVideo, uploading: false } : null;
+ oldV.forEach(maybeRevokeBlob);
+ oldA.forEach(maybeRevokeBlob);
+ if (oldP) maybeRevokeBlob(oldP);
+ setRatio(s.ratio, true); setDur(s.duration, true);
+ syncAllMedia(); onPrIn(); syncUndo();
+ toast(s.images ? `已復原：${s.lbl}` : `已復原：${s.lbl}（參考圖超 60 MB 預算，僅復原劇本、影音與規格）`, s.images ? "ok" : "warn");
 };
-const remapTags = (t, fn) => { let ch = 0; return { text: String(t || "").replace(/@Image(\d+)/g, (m, d) => { const r = fn(+d); if (typeof r === "string") { if (r !== m) ch++; return r; } if (typeof r === "number" && r !== +d) { ch++; return `@Image${r}`; } return m; }), ch }; };
-const tagNodes = (txt, cOk, cBad, tag = "span") => String(txt || "").split(TAG_SPLIT).map((p) => DEL_RE.test(p) ? h(tag, cBad, p) : /^@Image\d+$/.test(p) ? h(tag, +p.slice(6) >= 1 && +p.slice(6) <= S.images.length ? cOk : cBad, p) : p);
+const remapTags = (t, prefix, fn) => {
+  let ch = 0;
+  const re = new RegExp(`@${prefix}(\\d+)`, 'g');
+  const text = String(t || '').replace(re, (m, d) => {
+    const r = fn(+d);
+    if (typeof r === 'string') { if (r !== m) ch += 1; return r; }
+    if (typeof r === 'number' && r !== +d) { ch += 1; return `@${prefix}${r}`; }
+    return m;
+  });
+  return { text, ch };
+};
+const tagNodes = (txt, cMap, tag = 'span') => String(txt || '').split(TAG_SPLIT).map((p) => {
+  if (DEL_RE.test(p)) return h(tag, cMap.bad, p);
+  const m = p.match(/^@(Image|Video|Audio)(\d+)$/);
+  if (!m) return p;
+  const n = +m[2];
+  if (m[1] === 'Image') return h(tag, n >= 1 && n <= S.images.length ? cMap.img : cMap.bad, p);
+  if (m[1] === 'Video') return h(tag, n >= 1 && n <= S.videos.length ? cMap.vid : cMap.bad, p);
+  return h(tag, n >= 1 && n <= S.audios.length ? cMap.aud : cMap.bad, p);
+});
 const extTags = (txt) => {
- const sn = new Set(), out = [], push = (tg, n, br) => { if (!sn.has(tg)) { sn.add(tg); out.push({ tg, n, br }); } };
- (String(txt || "").match(new RegExp(DEL_RE.source, "g")) || []).forEach((t) => push(t, -1, true));
- (String(txt || "").match(/@Image\d+/g) || []).forEach((t) => push(t, +t.slice(6), false));
- return out;
+  const sn = new Set();
+  const out = [];
+  const push = (tg, kind, n, br) => {
+    if (!sn.has(tg)) { sn.add(tg); out.push({ tg, kind, n, br }); }
+  };
+  const s = String(txt || '');
+  (s.match(new RegExp(DEL_RE.source, 'g')) || []).forEach((t) => push(t, 'del', -1, true));
+  const re = /@(Image|Video|Audio)(\d+)/g;
+  let m;
+  while ((m = re.exec(s)) !== null) push(m[0], m[1].toLowerCase(), +m[2], false);
+  return out;
 };
 const readDU = (f) => new Promise((r, j) => { const fr = new FileReader(); fr.onload = () => r(String(fr.result)); fr.onerror = () => j(new Error(`讀取失敗：${f.name}`)); fr.readAsDataURL(f); });
 const mkThumb = (u) => new Promise((res) => {
@@ -729,9 +1355,118 @@ const mkThumb = (u) => new Promise((res) => {
  };
  im.onerror = () => res({ w: 0, h: 0, thumbUrl: null }); im.src = u;
 });
-const syncRef = () => { rRefs(); rTagBar(); rHl(); rStby(); uRoll(); saveDraft(); };
-async function addFiles(list) {
- const fs = [...(list || [])]; if (!fs.length) return; const ver = S.refVer; let add = 0;
+const syncRef = () => { rRefs(); syncRefTabs(); rTagBar(); rHl(); rStby(); uRoll(); saveDraft(); };
+const syncAllMedia = () => {
+  rRefs(); rVids(); rAuds(); rPrev(); syncRefTabs(); rTagBar(); rHl(); rStby(); uRoll(); saveDraft();
+};
+const syncRefTabs = () => {
+  const specs = [
+    ['image', '圖', `${S.images.length}/${MAX_IMG}`, S.images.length > 0],
+    ['video', '片', `${S.videos.length}/${MAX_VID}`, S.videos.length > 0],
+    ['audio', '音', `${S.audios.length}/${MAX_AUD}`, S.audios.length > 0],
+    ['prev', '續拍', `${S.prevVideo ? 1 : 0}/1`, !!S.prevVideo],
+  ];
+  specs.forEach(([k, lbl, cnt, has]) => {
+    const bt = E[`refTab-${k}`];
+    if (!bt) return;
+    bt.classList.toggle('active', S.refTab === k);
+    bt.classList.toggle('has', has);
+    bt.setAttribute('aria-selected', String(S.refTab === k));
+    bt.replaceChildren(SP(null, lbl), SP('mtk', cnt));
+  });
+  E.refPaneImage.hidden = S.refTab !== 'image';
+  E.refPaneVideo.hidden = S.refTab !== 'video';
+  E.refPaneAudio.hidden = S.refTab !== 'audio';
+  E.refPanePrev.hidden = S.refTab !== 'prev';
+  const curCnt = S.refTab === 'image'
+    ? `${S.images.length} / ${MAX_IMG}`
+    : S.refTab === 'video'
+      ? `${S.videos.length} / ${MAX_VID}`
+      : S.refTab === 'audio'
+        ? `${S.audios.length} / ${MAX_AUD}`
+        : `${S.prevVideo ? 1 : 0} / 1`;
+  E.refCount.textContent = curCnt;
+  E.clearRefsBtn.hidden = S.refTab === 'image'
+    ? !S.images.length
+    : S.refTab === 'video'
+      ? !S.videos.length
+      : S.refTab === 'audio'
+        ? !S.audios.length
+        : !S.prevVideo;
+  E.refLayoutBtn.hidden = S.refTab !== 'image' || S.images.length <= 3;
+};
+const setRefTab = (tab) => {
+  if (!['image', 'video', 'audio', 'prev'].includes(tab)) return;
+  S.refTab = tab;
+  syncRefTabs();
+};
+const fmtVidSpec = (v) => {
+  const parts = [];
+  if (v.w && v.h) parts.push(`${v.w}×${v.h}`);
+  if (typeof v.duration === 'number' && isFinite(v.duration) && v.duration > 0) {
+    parts.push(`${v.duration.toFixed(1)}s`);
+  }
+  if (typeof v.fps === 'number') parts.push(`${v.fps}fps`);
+  if (v.rotated === true) parts.push(`旋轉 ${v.rotDeg}°`);
+  return parts.length ? parts.join(' · ') : '遠端影片（未檢視本地規格）';
+};
+const lookupJobMeta = (id) => {
+  const tk = findT(id);
+  if (tk) {
+    const r = getR(tk.ratio || S.ratio);
+    return {
+      w: tk.actualW || r.w,
+      h: tk.actualH || r.h,
+      duration: typeof tk.actualDur === 'number' && tk.actualDur > 0
+        ? tk.actualDur
+        : sDur(tk.duration, 0) || null,
+      thumbUrl: tk.posterUrl || S.posters[id] || null,
+    };
+  }
+  const lb = S.lib.find((j) => String(j.id) === String(id));
+  if (!lb) return { w: 0, h: 0, duration: null, thumbUrl: S.posters[id] || null };
+  const sz = String(lb.size || '').match(/(\d+)\s*[x×]\s*(\d+)/i);
+  return {
+    w: sz ? +sz[1] : 0,
+    h: sz ? +sz[2] : 0,
+    duration: lb.seconds ? sDur(lb.seconds, 0) || null : null,
+    thumbUrl: S.posters[id] || safeExternalHttpsUrl(lb.thumbnail_url) || null,
+  };
+};
+const mkUploadBadge = (item, kind) => {
+  if (item.source === 'video_id') return SP('upb ok', 'video_id ✓');
+  if (item.source === 'url') return SP('upb ok', 'HTTPS 連結');
+  if (item.uploading) return SP('upb busy', '上傳中…');
+  if (item.fileId && (item.source === 'file_id' || item.fileOrigin === S.baseUrl)) {
+    return SP('upb ok', 'file_id ✓');
+  }
+  return B('bxs', item.fileId ? '重傳' : '先上傳', (e) => {
+    e.stopPropagation();
+    uploadSingleItem(item, kind);
+  }, { t: '立即呼叫 POST /v1/files 預先上傳換取 file_id' });
+};
+const uploadSingleItem = async (item, kind) => {
+  if (!item || item.uploading || item.source !== 'file') return;
+  const bv = authOk();
+  if (!bv) return;
+  item.uploading = true;
+  if (kind === 'audio') rAuds();
+  else if (kind === 'prev') rPrev();
+  else rVids();
+  try {
+    const id = await uploadMediaFile(item, undefined, bv);
+    toast(`已上傳 ${item.name}（${id}）`, 'ok');
+  } catch (e) {
+    toast(e?.message || String(e), 'err');
+  } finally {
+    item.uploading = false;
+    if (kind === 'audio') rAuds();
+    else if (kind === 'prev') rPrev();
+    else rVids();
+  }
+};
+const addImageFiles = async (fs) => {
+ if (!fs.length) return; const ver = S.refVer; let add = 0;
  for (const f of fs) {
  if (S.images.length >= MAX_IMG) { toast(`已達 ${MAX_IMG} 張參考圖上限`, "warn"); break; }
  const tp = f.type || (/\.ico$/i.test(f.name) ? "image/x-icon" : "");
@@ -746,12 +1481,272 @@ async function addFiles(list) {
  } catch (e) { toast(e?.message || "加入圖片失敗", "err"); }
  }
  if (add) { const had = document.activeElement === E.refEmpty; syncRef(); if (had) E.refStrip.querySelector(".rib")?.focus(); toast(`已加入 ${add} 張參考圖`, "ok"); }
+};
+const addVideoFiles = async (fs, target = 'ref') => {
+  if (!fs.length) return;
+  let add = 0;
+  for (const f of fs) {
+    if (target === 'ref' && S.videos.length >= MAX_VID) {
+      toast(`已達 ${MAX_VID} 段參考影片上限`, 'warn');
+      break;
+    }
+    const okType = VID_MIME_OK.includes(f.type) || VID_EXT_RE.test(f.name || '');
+    if (!okType) { toast(`只支援 MP4 / MOV 影片：${f.name || '檔案'}`, 'err'); continue; }
+    const tp = f.type || (/\.mov$/i.test(f.name || '') ? 'video/quicktime' : 'video/mp4');
+    const meta = await probeVideoFile(f);
+    const item = {
+      id: ++vidSeq, source: 'file', file: f, blobUrl: meta.blobUrl, ownsBlobUrl: true,
+      name: f.name || `video-${vidSeq}.mp4`, size: f.size || 0, type: tp,
+      videoId: '', fileId: '', fileOrigin: '', url: '',
+      w: meta.w, h: meta.h, duration: meta.duration, fps: meta.fps,
+      rotated: meta.rotated, rotDeg: meta.rotDeg, thumbUrl: meta.thumbUrl, uploading: false,
+    };
+    const iss = getVideoSpecIssues(item);
+    if (target === 'prev') {
+      pushUndo('設定續拍影片');
+      const old = S.prevVideo;
+      S.prevVideo = item;
+      if (old) maybeRevokeBlob(old);
+      add += 1;
+      if (iss.blockers.length) toast(`續拍影片阻擋警告：${iss.blockers.join('；')}`, 'err');
+      else if (iss.warnings.length) toast(`續拍影片規格提醒：${iss.warnings.join('；')}`, 'warn');
+      break;
+    }
+    if (S.videos.length >= MAX_VID) { maybeRevokeBlob(item); break; }
+    S.videos.push(item);
+    add += 1;
+    if (iss.blockers.length) toast(`@Video${S.videos.length}：${iss.blockers.join('；')}`, 'err');
+    else if (iss.warnings.length) toast(`@Video${S.videos.length} 提醒：${iss.warnings.join('；')}`, 'warn');
+  }
+  if (add) {
+    syncAllMedia();
+    toast(target === 'prev' ? '已設定續拍影片' : `已加入 ${add} 段參考影片`, 'ok');
+  }
+};
+const addAudioFiles = async (fs) => {
+  if (!fs.length) return;
+  let add = 0;
+  for (const f of fs) {
+    if (S.audios.length >= MAX_AUD) {
+      toast(`已達 ${MAX_AUD} 段參考音訊上限`, 'warn');
+      break;
+    }
+    const okType = AUD_MIME_OK.includes(f.type) || AUD_EXT_RE.test(f.name || '');
+    if (!okType) { toast(`唔支援音訊格式：${f.name || '檔案'}`, 'err'); continue; }
+    if (sumAudB() + (f.size || 0) > MAX_AUD_TOT_B) {
+      toast('參考音訊總大小超過 128 MiB 上限，請壓縮後再加入', 'err');
+      break;
+    }
+    const meta = await probeAudioFile(f);
+    S.audios.push({
+      id: ++audSeq, source: 'file', file: f, blobUrl: meta.blobUrl, ownsBlobUrl: true,
+      name: f.name || `audio-${audSeq}.wav`, size: f.size || 0, type: f.type || 'audio/wav',
+      fileId: '', fileOrigin: '', url: '', duration: meta.duration, uploading: false,
+    });
+    add += 1;
+  }
+  if (add) {
+    syncAllMedia();
+    toast(`已加入 ${add} 段參考音訊`, 'ok');
+  }
+};
+const addVideoByInput = (raw, mode = 'auto', target = 'ref') => {
+  const s = String(raw || '').trim();
+  if (!s) return toast('請輸入 video_id、file_id 或公開 https:// 影片網址', 'warn');
+  if (target === 'ref' && S.videos.length >= MAX_VID) {
+    return toast(`已達 ${MAX_VID} 段參考影片上限`, 'warn');
+  }
+  let src = mode;
+  if (src === 'auto') {
+    src = /^https?:\/\//i.test(s) ? 'url' : (/^file[-_]/i.test(s) ? 'file_id' : 'video_id');
+  }
+  let item = null;
+  if (src === 'url') {
+    const v = validateMediaUrl(s);
+    if (!v.ok) return toast(v.reason, 'err');
+    const nm = v.url.split('/').pop()?.split('?')[0] || '外部影片連結';
+    item = {
+      id: ++vidSeq, source: 'url', url: v.url, videoId: '', fileId: '', fileOrigin: '',
+      file: null, blobUrl: null, ownsBlobUrl: false, name: nm, size: 0, type: '',
+      w: 0, h: 0, duration: null, fps: null, rotated: null, rotDeg: null,
+      thumbUrl: null, uploading: false,
+    };
+  } else {
+    const v = validateRemoteId(s);
+    if (!v.ok) return toast(v.reason, 'err');
+    const meta = src === 'video_id' ? lookupJobMeta(v.id) : { w: 0, h: 0, duration: null, thumbUrl: null };
+    item = {
+      id: ++vidSeq, source: src, videoId: src === 'video_id' ? v.id : '',
+      fileId: src === 'file_id' ? v.id : '', fileOrigin: src === 'file_id' ? S.baseUrl : '',
+      url: '', file: null, blobUrl: null, ownsBlobUrl: false, name: v.id, size: 0, type: '',
+      w: meta.w, h: meta.h, duration: meta.duration, fps: null, rotated: null, rotDeg: null,
+      thumbUrl: meta.thumbUrl, uploading: false,
+    };
+  }
+  if (target === 'prev') {
+    pushUndo('設定續拍影片');
+    const old = S.prevVideo;
+    S.prevVideo = item;
+    if (old) maybeRevokeBlob(old);
+    S.prevAddOpen = false;
+    syncAllMedia();
+    return toast('已設定續拍影片', 'ok');
+  }
+  S.videos.push(item);
+  S.vidAddOpen = false;
+  syncAllMedia();
+  toast(`已加入 @Video${S.videos.length}`, 'ok');
+  return true;
+};
+const addAudioByInput = (raw, mode = 'auto') => {
+  const s = String(raw || '').trim();
+  if (!s) return toast('請輸入 file_id 或公開 https:// 音訊網址', 'warn');
+  if (S.audios.length >= MAX_AUD) return toast(`已達 ${MAX_AUD} 段參考音訊上限`, 'warn');
+  const src = mode === 'auto' ? (/^https?:\/\//i.test(s) ? 'url' : 'file_id') : mode;
+  let item = null;
+  if (src === 'url') {
+    const v = validateMediaUrl(s);
+    if (!v.ok) return toast(v.reason, 'err');
+    const nm = v.url.split('/').pop()?.split('?')[0] || '外部音訊連結';
+    item = {
+      id: ++audSeq, source: 'url', url: v.url, fileId: '', fileOrigin: '',
+      file: null, blobUrl: null, ownsBlobUrl: false, name: nm, size: 0, type: '',
+      duration: null, uploading: false,
+    };
+  } else {
+    const v = validateRemoteId(s);
+    if (!v.ok) return toast(v.reason, 'err');
+    item = {
+      id: ++audSeq, source: 'file_id', fileId: v.id, fileOrigin: S.baseUrl, url: '',
+      file: null, blobUrl: null, ownsBlobUrl: false, name: v.id, size: 0, type: '',
+      duration: null, uploading: false,
+    };
+  }
+  S.audios.push(item);
+  S.audAddOpen = false;
+  syncAllMedia();
+  toast(`已加入 @Audio${S.audios.length}`, 'ok');
+  return true;
+};
+const addVideoByJob = (j, target = 'ref', quiet = false) => {
+  const jid = String(j?.jobId || j?.id || '').trim();
+  if (!validateRemoteId(jid).ok) return toast('無效嘅影片 ID', 'err');
+  if (target === 'ref' && S.videos.length >= MAX_VID) {
+    return toast(`已達 ${MAX_VID} 段參考影片上限`, 'warn');
+  }
+  const meta = lookupJobMeta(jid);
+  const sz = String(j?.size || '').match(/(\d+)\s*[x×]\s*(\d+)/i);
+  const item = {
+    id: ++vidSeq, source: 'video_id', videoId: jid, fileId: '', fileOrigin: '', url: '',
+    file: null, blobUrl: null, ownsBlobUrl: false, name: jid, size: 0, type: '',
+    w: meta.w || (sz ? +sz[1] : 0), h: meta.h || (sz ? +sz[2] : 0),
+    duration: meta.duration ?? (j?.seconds ? sDur(j.seconds, 0) || null : null),
+    fps: 24, rotated: false, rotDeg: 0, thumbUrl: meta.thumbUrl, uploading: false,
+  };
+  if (target === 'prev') {
+    pushUndo('設定續拍影片');
+    const old = S.prevVideo;
+    S.prevVideo = item;
+    if (old) maybeRevokeBlob(old);
+    S.prevPickOpen = false;
+    syncAllMedia();
+    if (!quiet) toast(`已設為原生續拍（${jid}）`, 'ok');
+    return true;
+  }
+  S.videos.push(item);
+  S.vidPickOpen = false;
+  syncAllMedia();
+  if (!quiet) toast(`已加入 @Video${S.videos.length}（${jid}）`, 'ok');
+  return true;
+};
+const useTakeAsPrev = (t) => {
+  if (!t) return;
+  if (t.jobId) {
+    addVideoByJob(t, 'prev', true);
+  } else if (t.blob) {
+    const f = new File([t.blob], `take-${p2(t.num)}.mp4`, { type: t.blob.type || 'video/mp4' });
+    addVideoFiles([f], 'prev');
+  } else {
+    return toast('此鏡頭未有可用影片或 ID', 'warn');
+  }
+  setView('studio');
+  selTake(null);
+  setRefTab('prev');
+  if (!/previous\s+video/i.test(E.prompt.value)) {
+    insAt(E.prompt, '無縫承接 the previous video 嘅最後一格動作與光影，', false);
+  }
+  toast('已設為原生續拍（previous_video）', 'ok');
+};
+const useTakeAsEdit = (t) => {
+  if (!t) return;
+  if (S.videos.length >= MAX_VID) return toast(`已達 ${MAX_VID} 段參考影片上限`, 'warn');
+  if (t.jobId) {
+    addVideoByJob(t, 'ref', true);
+  } else if (t.blob) {
+    const f = new File([t.blob], `take-${p2(t.num)}.mp4`, { type: t.blob.type || 'video/mp4' });
+    addVideoFiles([f], 'ref');
+  } else {
+    return toast('此鏡頭未有可用影片或 ID', 'warn');
+  }
+  setView('studio');
+  selTake(null);
+  setRefTab('video');
+  const tag = `@Video${S.videos.length || 1}`;
+  if (!E.prompt.value.includes(tag)) insAt(E.prompt, tag, true);
+  toast(`已帶入編輯 ${tag}`, 'ok');
+};
+const listSelectableJobs = () => {
+  const seen = new Set();
+  const out = [];
+  S.takes.forEach((t) => {
+    if (t.status === 'completed' && t.jobId && !seen.has(t.jobId)) {
+      seen.add(t.jobId);
+      out.push({ id: t.jobId, label: `鏡 ${p2(t.num)} · ${t.jobId}`, seconds: t.duration, size: t.size });
+    }
+  });
+  S.lib.forEach((j) => {
+    if (j.status === 'completed' && j.id && ttl(j)?.c !== 'expired' && !seen.has(j.id)) {
+      seen.add(j.id);
+      out.push({ id: j.id, label: `片庫 · ${j.id}`, seconds: j.seconds, size: j.size });
+    }
+  });
+  return out;
+};
+const buildJobPicker = (target) => {
+  const items = listSelectableJobs();
+  if (!items.length) {
+    return D('s11 i3 tac', '未有可選嘅已完成鏡頭或片庫影片（可先去片庫載入或直接貼 ID）。');
+  }
+  return items.map((it) => B('!mpki f fa fb g6 s11', [
+    SP('el mono', it.label),
+    SP('fm i3 fs0', [it.size && fmtSz(it.size), it.seconds && `${sDur(it.seconds)}s`].filter(Boolean).join(' · ')),
+  ], () => { addVideoByJob(it, target); }));
+};
+async function addFiles(list) {
+  const fs = [...(list || [])];
+  if (!fs.length) return;
+  const imgs = [];
+  const vids = [];
+  const auds = [];
+  fs.forEach((f) => {
+    const tp = String(f.type || '').toLowerCase();
+    const nm = String(f.name || '');
+    if (tp.startsWith('image/') || /\.ico$/i.test(nm)) imgs.push(f);
+    else if (tp.startsWith('audio/') || /\.(?:wav|mp3|ogg|flac|m4a)$/i.test(nm)) auds.push(f);
+    else if (tp.startsWith('video/') || VID_EXT_RE.test(nm)) vids.push(f);
+    else toast(`唔支援格式：${nm || '檔案'}`, 'err');
+  });
+  if (imgs.length) await addImageFiles(imgs);
+  if (vids.length) await addVideoFiles(vids, S.refTab === 'prev' ? 'prev' : 'ref');
+  if (auds.length) await addAudioFiles(auds);
+  if (!imgs.length && vids.length && !auds.length && S.refTab !== 'prev') setRefTab('video');
+  else if (!imgs.length && !vids.length && auds.length) setRefTab('audio');
 }
 function moveRef(from, to, silent) {
  const len = S.images.length; if (from === to || from < 0 || to < 0 || from >= len || to >= len) return;
  pushUndo("重排參考圖"); const ord = S.images.map((_, i) => i + 1); ord.splice(to, 0, ord.splice(from, 1)[0]);
  const mp = Object.fromEntries(ord.map((o, i) => [o, i + 1])); S.images.splice(to, 0, S.images.splice(from, 1)[0]);
- let ch = 0; if (S.syncTags) { const rw = remapTags(E.prompt.value, (n) => mp[n] || n); if (rw.ch) { E.prompt.value = rw.text; ch = rw.ch; onPrIn(); } }
+ let ch = 0; if (S.syncTags) { const rw = remapTags(E.prompt.value, 'Image', (n) => mp[n] || n); if (rw.ch) { E.prompt.value = rw.text; ch = rw.ch; onPrIn(); } }
  syncRef(); if (!silent) toast(ch ? `已同步更新 ${ch} 個 @Image 引用` : "已調整圖片順序", "ok", { actionLabel: "復原", onAction: restoreUndo });
 }
 function removeRef(idx) {
@@ -759,12 +1754,101 @@ function removeRef(idx) {
  let ch = 0;
  if (S.syncTags) {
  let mk = `@Image_已刪除_${rn}`; if (E.prompt.value.includes(mk)) mk = `${mk}_${++S.delSeq}`;
- const rw = remapTags(E.prompt.value, (n) => (n === rn ? mk : n > rn ? n - 1 : n));
+ const rw = remapTags(E.prompt.value, 'Image', (n) => (n === rn ? mk : n > rn ? n - 1 : n));
  if (rw.ch) { E.prompt.value = rw.text; ch = rw.ch; onPrIn(); }
  } else if ((E.prompt.value.match(/@Image(\d+)/g) || []).some((t) => +t.slice(6) >= rn)) toast("已關「連動 @」：其餘圖片編號會順移，請自行核對劇本引用", "warn");
  syncRef(); if (!S.images.length) E.refEmpty.focus(); else { const cs = qa(".rib", E.refStrip); cs[Math.min(idx, cs.length - 1)]?.focus(); }
  toast(`已移除 @Image${rn}${ch ? `（已更新 ${ch} 處引用）` : ""}`, "", { actionLabel: "復原", onAction: restoreUndo });
 }
+const moveVid = (from, to, silent) => {
+  const len = S.videos.length;
+  if (from === to || from < 0 || to < 0 || from >= len || to >= len) return;
+  pushUndo('重排參考影片');
+  const ord = S.videos.map((_, i) => i + 1);
+  ord.splice(to, 0, ord.splice(from, 1)[0]);
+  const mp = Object.fromEntries(ord.map((o, i) => [o, i + 1]));
+  S.videos.splice(to, 0, S.videos.splice(from, 1)[0]);
+  let ch = 0;
+  if (S.syncTags) {
+    const rw = remapTags(E.prompt.value, 'Video', (n) => mp[n] || n);
+    if (rw.ch) { E.prompt.value = rw.text; ch = rw.ch; onPrIn(); }
+  }
+  syncAllMedia();
+  if (!silent) {
+    toast(ch ? `已同步更新 ${ch} 個 @Video 引用` : '已調整影片順序', 'ok', {
+      actionLabel: '復原', onAction: restoreUndo,
+    });
+  }
+};
+const removeVid = (idx) => {
+  if (idx < 0 || idx >= S.videos.length) return;
+  const rn = idx + 1;
+  pushUndo(`移除 @Video${rn}`);
+  const [rem] = S.videos.splice(idx, 1);
+  maybeRevokeBlob(rem);
+  let ch = 0;
+  if (S.syncTags) {
+    let mk = `@Video_已刪除_${rn}`;
+    if (E.prompt.value.includes(mk)) mk = `${mk}_${++S.delSeq}`;
+    const rw = remapTags(E.prompt.value, 'Video', (n) => (n === rn ? mk : n > rn ? n - 1 : n));
+    if (rw.ch) { E.prompt.value = rw.text; ch = rw.ch; onPrIn(); }
+  } else if ((E.prompt.value.match(/@Video(\d+)/g) || []).some((t) => +t.slice(6) >= rn)) {
+    toast('已關「連動 @」：其餘影片編號會順移，請自行核對劇本引用', 'warn');
+  }
+  syncAllMedia();
+  toast(`已移除 @Video${rn}${ch ? `（已更新 ${ch} 處引用）` : ''}`, '', {
+    actionLabel: '復原', onAction: restoreUndo,
+  });
+};
+const moveAud = (from, to, silent) => {
+  const len = S.audios.length;
+  if (from === to || from < 0 || to < 0 || from >= len || to >= len) return;
+  pushUndo('重排參考音訊');
+  const ord = S.audios.map((_, i) => i + 1);
+  ord.splice(to, 0, ord.splice(from, 1)[0]);
+  const mp = Object.fromEntries(ord.map((o, i) => [o, i + 1]));
+  S.audios.splice(to, 0, S.audios.splice(from, 1)[0]);
+  let ch = 0;
+  if (S.syncTags) {
+    const rw = remapTags(E.prompt.value, 'Audio', (n) => mp[n] || n);
+    if (rw.ch) { E.prompt.value = rw.text; ch = rw.ch; onPrIn(); }
+  }
+  syncAllMedia();
+  if (!silent) {
+    toast(ch ? `已同步更新 ${ch} 個 @Audio 引用` : '已調整音訊順序', 'ok', {
+      actionLabel: '復原', onAction: restoreUndo,
+    });
+  }
+};
+const removeAud = (idx) => {
+  if (idx < 0 || idx >= S.audios.length) return;
+  const rn = idx + 1;
+  pushUndo(`移除 @Audio${rn}`);
+  const [rem] = S.audios.splice(idx, 1);
+  maybeRevokeBlob(rem);
+  let ch = 0;
+  if (S.syncTags) {
+    let mk = `@Audio_已刪除_${rn}`;
+    if (E.prompt.value.includes(mk)) mk = `${mk}_${++S.delSeq}`;
+    const rw = remapTags(E.prompt.value, 'Audio', (n) => (n === rn ? mk : n > rn ? n - 1 : n));
+    if (rw.ch) { E.prompt.value = rw.text; ch = rw.ch; onPrIn(); }
+  } else if ((E.prompt.value.match(/@Audio(\d+)/g) || []).some((t) => +t.slice(6) >= rn)) {
+    toast('已關「連動 @」：其餘音訊編號會順移，請自行核對劇本引用', 'warn');
+  }
+  syncAllMedia();
+  toast(`已移除 @Audio${rn}${ch ? `（已更新 ${ch} 處引用）` : ''}`, '', {
+    actionLabel: '復原', onAction: restoreUndo,
+  });
+};
+const clearPrevVideo = () => {
+  if (!S.prevVideo) return;
+  pushUndo('清除續拍影片');
+  const old = S.prevVideo;
+  S.prevVideo = null;
+  maybeRevokeBlob(old);
+  syncAllMedia();
+  toast('已清除續拍影片', '', { actionLabel: '復原', onAction: restoreUndo });
+};
 function rRefs() {
  const n = S.images.length, tb = totB();
  E.refCount.textContent = `${n} / ${MAX_IMG}`; E.clearRefsBtn.hidden = !n; E.refLayoutBtn.hidden = n <= 3; E.refEmpty.hidden = !!n; E.refStrip.hidden = !n;
@@ -788,13 +1872,173 @@ function rRefs() {
  return card;
  }));
 }
+function rVids() {
+  const n = S.videos.length;
+  E.vidEmpty.hidden = !!n;
+  E.vidStrip.hidden = !n;
+  E.vidAddBox.hidden = !S.vidAddOpen;
+  E.vidPicker.hidden = !S.vidPickOpen;
+  if (S.vidPickOpen) E.vidPicker.replaceChildren(...[buildJobPicker('ref')].flat());
+  const tot = sumVidSec();
+  E.vidTotalNote.hidden = !n && !S.prevVideo;
+  if (!E.vidTotalNote.hidden) {
+    E.vidTotalNote.classList.toggle('warn', tot > VID_TOL_MAX);
+    E.vidTotalNote.textContent = `輸入影片合計 ${tot.toFixed(1)}s / ${MAX_IN_VID_SEC}s（含續拍；輸入秒數同樣計費）`;
+  }
+  E.vidStrip.replaceChildren(...S.videos.map((v, i) => {
+    const iss = getVideoSpecIssues(v);
+    const spCls = iss.blockers.length ? 'err' : iss.warnings.length ? 'warn' : (v.w ? 'ok' : '');
+    const spLbl = iss.blockers.length ? '不合規' : iss.warnings.length ? '需轉檔' : fmtVidSpec(v);
+    return D('bd b0 r1 ov rel f fc fs0 vcard',
+      B('!mcard-hd rel dbk', [
+        v.thumbUrl
+          ? h('img', { src: v.thumbUrl, alt: v.name })
+          : D({ c: 'f fc fa fj w1 fm i3 b1', s: { height: '100%' } }, I('vid', 'ic'), SP('s11', v.source === 'video_id' ? 'ID' : v.source === 'url' ? 'URL' : 'MP4')),
+        iss.blockers.length || iss.warnings.length ? SP('rwd abs r1 fm', iss.blockers.length ? '阻擋!' : '警示!') : null,
+      ], () => openVidLB(i, 'video'), { al: `檢視 @Video${i + 1} ${v.name}` }),
+      B('!ref-rm abs r1 f fa fj', '×', (e) => { e.stopPropagation(); removeVid(i); }, { al: `移除 @Video${i + 1}` }),
+      D('mcard-nm f fc g4',
+        SP('el mono', v.name),
+        D('f fa g4 fw', SP(`spb ${spCls}`, spLbl), mkUploadBadge(v, 'video'))),
+      B('!rtb vid w1 b2 fm tac', `@Video${i + 1}`, () => insAt(E.prompt, `@Video${i + 1}`, true)),
+      D('rmr f',
+        B('!rmb f1 b1 i2', '←', () => moveVid(i, i - 1, true), { disabled: i === 0, al: `向左移 @Video${i + 1}` }),
+        B('!rmb f1 b1 i2', '→', () => moveVid(i, i + 1, true), { disabled: i === n - 1, al: `向右移 @Video${i + 1}` })));
+  }));
+}
+function rAuds() {
+  const n = S.audios.length;
+  const tb = sumAudB();
+  E.audEmpty.hidden = !!n;
+  E.audStrip.hidden = !n;
+  E.audAddBox.hidden = !S.audAddOpen;
+  E.audTotalNote.hidden = !n;
+  if (n) {
+    E.audTotalNote.classList.toggle('warn', tb > MAX_AUD_TOT_B * 0.75);
+    E.audTotalNote.textContent = `總大小 ${fmtB(tb)} / 128 MiB（上限 ${MAX_AUD} 段）`;
+  }
+  E.audStrip.replaceChildren(...S.audios.map((a, i) => {
+    const playing = audPlayId === a.id && audPlayer && !audPlayer.paused;
+    const dur = typeof a.duration === 'number' && isFinite(a.duration) ? `${a.duration.toFixed(1)}s` : '';
+    const meta = [dur, a.size ? fmtB(a.size) : ''].filter(Boolean).join(' · ') || '遠端音訊';
+    return D('bd b0 r1 ov rel f fc fs0 acard',
+      D({ c: 'f fa g4', s: { padding: '6px 36px 2px 6px' } },
+        B('!aplay f fa fj fs0', playing ? '⏸' : '▶', (e) => {
+          e.stopPropagation();
+          togAudPrev(a);
+        }, { ap: String(!!playing), disabled: !a.blobUrl, al: `${playing ? '暫停' : '試聽'} @Audio${i + 1}` }),
+        B('!bg f1 m0 el s11 i2', SP('el dbk', a.name), () => openAudLB(i), { t: '檢視音訊詳情', s: { textAlign: 'left', padding: '2px' } })),
+      B('!ref-rm abs r1 f fa fj', '×', (e) => { e.stopPropagation(); removeAud(i); }, { al: `移除 @Audio${i + 1}` }),
+      D('mcard-nm f fa g4 fw', SP('spb', meta), mkUploadBadge(a, 'audio')),
+      B('!rtb aud w1 b2 fm tac', `@Audio${i + 1}`, () => insAt(E.prompt, `@Audio${i + 1}`, true)),
+      D('rmr f',
+        B('!rmb f1 b1 i2', '←', () => moveAud(i, i - 1, true), { disabled: i === 0, al: `向左移 @Audio${i + 1}` }),
+        B('!rmb f1 b1 i2', '→', () => moveAud(i, i + 1, true), { disabled: i === n - 1, al: `向右移 @Audio${i + 1}` })));
+  }));
+}
+function rPrev() {
+  const p = S.prevVideo;
+  E.prevEmpty.hidden = !!p;
+  E.prevSlot.hidden = !p;
+  E.prevAddBox.hidden = !S.prevAddOpen;
+  E.prevPicker.hidden = !S.prevPickOpen;
+  if (S.prevPickOpen) E.prevPicker.replaceChildren(...[buildJobPicker('prev')].flat());
+  if (!p) { E.prevSlot.replaceChildren(); return; }
+  const iss = getVideoSpecIssues(p);
+  const spCls = iss.blockers.length ? 'err' : iss.warnings.length ? 'warn' : (p.w ? 'ok' : '');
+  E.prevSlot.replaceChildren(D('bd b0 r1 ov rel f fc pcard',
+    D({ c: 'f fa g8', s: { padding: '6px 36px 6px 6px' } },
+      B('!rib r1 ov bd0 fs0', [
+        p.thumbUrl ? h('img', { src: p.thumbUrl, alt: p.name }) : SP({ c: 'f fa fj w1 fm i3 b1', s: { height: '100%' } }, 'PREV'),
+      ], () => openVidLB(-1, 'prev'), { s: { width: '92px', height: '52px' }, al: '檢視續拍影片' }),
+      D('f fc g4 m0 f1',
+        SP('s12 bold el mono', p.name),
+        D('f fa g4 fw', SP(`spb ${spCls}`, iss.blockers.length ? '不合規' : iss.warnings.length ? '需轉檔' : fmtVidSpec(p)), mkUploadBadge(p, 'prev')))),
+    B('!ref-rm abs r1 f fa fj', '×', (e) => { e.stopPropagation(); clearPrevVideo(); }, { al: '清除續拍影片' }),
+    B('!rtb prv w1 b2 fm tac', '+ 插入 the previous video', () => insAt(E.prompt, 'the previous video', true))));
+}
+const resetLbMedia = () => {
+  E.lightboxVideo.hidden = true;
+  try { E.lightboxVideo.pause(); E.lightboxVideo.removeAttribute('src'); E.lightboxVideo.load(); } catch {}
+  E.lightboxAudio.hidden = true;
+  try { E.lightboxAudio.pause(); E.lightboxAudio.removeAttribute('src'); E.lightboxAudio.load(); } catch {}
+  E.lightboxImg.hidden = true;
+  E.lightboxImg.removeAttribute('src');
+  E.lightboxNote.hidden = true;
+  E.lightboxFfBox.hidden = true;
+};
 const openLB = (i) => {
- const im = S.images[i]; if (!im) return; S.lbIdx = i; E.lightboxTitle.textContent = `@Image${i + 1} · ${im.name}`; E.lightboxImg.src = im.dataUrl; E.lightboxImg.alt = im.name;
+ const im = S.images[i]; if (!im) return; S.lbIdx = i; S.lbKind = 'image'; resetLbMedia();
+ E.lightboxTitle.textContent = `@Image${i + 1} · ${im.name}`; E.lightboxImg.hidden = false; E.lightboxImg.src = im.dataUrl; E.lightboxImg.alt = im.name;
+ E.lightboxInsertBtn.textContent = '插入標籤到劇本'; E.lightboxRmBtn.textContent = '移除此圖片';
  const bad = (im.w && (im.w < 16 || im.w > 16384)) || (im.h && (im.h < 16 || im.h > 16384));
  E.lightboxMeta.replaceChildren(...[SP(null, `尺寸：${im.w && im.h ? `${im.w}×${im.h}` : "未知"}`), SP(null, `大小：${fmtB(im.size)}`), SP(null, `格式：${im.type || "未知"}`), bad ? SP("warn", "警示：邊長超出 16–16384px") : null].filter(Boolean));
  openDlg(E.lightboxModal, E.lightboxInsertBtn);
 };
-const rMir = (el, t) => el.replaceChildren(...tagNodes(t, "ho", "hb", "mark"), "\n");
+const openVidLB = (i, kind = 'video') => {
+  const v = kind === 'prev' ? S.prevVideo : S.videos[i];
+  if (!v) return;
+  S.lbIdx = i; S.lbKind = kind; resetLbMedia();
+  const tag = kind === 'prev' ? 'previous_video' : `@Video${i + 1}`;
+  E.lightboxTitle.textContent = `${tag} · ${v.name}`;
+  E.lightboxInsertBtn.textContent = kind === 'prev' ? '插入 the previous video' : `插入 ${tag}`;
+  E.lightboxRmBtn.textContent = kind === 'prev' ? '清除續拍影片' : '移除此影片';
+  if (v.blobUrl) {
+    E.lightboxVideo.hidden = false;
+    E.lightboxVideo.src = v.blobUrl;
+  } else {
+    E.lightboxNote.hidden = false;
+    E.lightboxNote.textContent = '遠端影片受安全政策（media-src blob:）限制，唔會直接於燈箱串流播放。';
+  }
+  const iss = getVideoSpecIssues(v);
+  const srcTxt = v.source === 'video_id'
+    ? `video_id: ${v.videoId}`
+    : v.source === 'file_id'
+      ? `file_id: ${v.fileId}`
+      : v.source === 'url'
+        ? `URL: ${redact(v.url)}`
+        : `本機檔案${v.fileId ? `（${v.fileId}）` : '（待上傳）'}`;
+  E.lightboxMeta.replaceChildren(...[
+    SP(null, `來源：${srcTxt}`),
+    SP(null, `規格：${fmtVidSpec(v)}`),
+    v.size ? SP(null, `大小：${fmtB(v.size)}`) : null,
+    ...iss.blockers.map((x) => SP('warn', `阻擋：${x}`)),
+    ...iss.warnings.map((x) => SP('warn', `提醒：${x}`)),
+  ].filter(Boolean));
+  if (iss.blockers.length || iss.warnings.length) {
+    E.lightboxFfBox.hidden = false;
+    E.lightboxFfCmd.textContent = buildFfmpegCmd(v);
+  }
+  openDlg(E.lightboxModal, E.lightboxInsertBtn);
+};
+const openAudLB = (i) => {
+  const a = S.audios[i];
+  if (!a) return;
+  S.lbIdx = i; S.lbKind = 'audio'; resetLbMedia();
+  E.lightboxTitle.textContent = `@Audio${i + 1} · ${a.name}`;
+  E.lightboxInsertBtn.textContent = `插入 @Audio${i + 1}`;
+  E.lightboxRmBtn.textContent = '移除此音訊';
+  if (a.blobUrl) {
+    E.lightboxAudio.hidden = false;
+    E.lightboxAudio.src = a.blobUrl;
+  } else {
+    E.lightboxNote.hidden = false;
+    E.lightboxNote.textContent = '遠端音訊受安全政策（media-src blob:）限制，唔會直接於燈箱串流播放。';
+  }
+  const srcTxt = a.source === 'file_id'
+    ? `file_id: ${a.fileId}`
+    : a.source === 'url'
+      ? `URL: ${redact(a.url)}`
+      : `本機檔案${a.fileId ? `（${a.fileId}）` : '（待上傳）'}`;
+  E.lightboxMeta.replaceChildren(...[
+    SP(null, `來源：${srcTxt}`),
+    typeof a.duration === 'number' ? SP(null, `片長：${a.duration.toFixed(1)}s`) : null,
+    a.size ? SP(null, `大小：${fmtB(a.size)}`) : null,
+    a.type ? SP(null, `格式：${a.type}`) : null,
+  ].filter(Boolean));
+  openDlg(E.lightboxModal, E.lightboxInsertBtn);
+};
+const rMir = (el, t) => el.replaceChildren(...tagNodes(t, { img: 'ho', vid: 'hv', aud: 'ha', bad: 'hb' }, 'mark'), '\n');
 const rHl = () => { rMir(E.promptBackdrop, E.prompt.value); E.promptBackdrop.scrollTop = E.prompt.scrollTop; if (!E.promptExpandModal.hidden) { rMir(E.expandBackdrop, E.promptExpandTa.value); E.expandBackdrop.scrollTop = E.promptExpandTa.scrollTop; } };
 const insAt = (ta, txt, pad) => {
  const s = ta.selectionStart ?? ta.value.length, e = ta.selectionEnd ?? ta.value.length, b = ta.value.slice(0, s), a = ta.value.slice(e);
@@ -804,24 +2048,62 @@ const insAt = (ta, txt, pad) => {
  if (ta === E.promptExpandTa) E.prompt.value = ta.value; onPrIn();
 };
 const fillTB = (el, txt) => {
- const used = new Set(), ns = extTags(txt).map((t) => { if (!t.br) used.add(t.n); const ok = !t.br && t.n >= 1 && t.n <= S.images.length; return SP(`tgc if fa g4 r1 bd fm ${ok ? "ok" : "mi"}`, t.br ? `${t.tg}（原圖已刪）` : ok ? `${t.tg} ✓` : `${t.tg} 缺少圖片`); });
- for (let i = 1; i <= S.images.length; i++) if (!used.has(i)) ns.push(B("!tgc in if fa g4 r1 bd fm b0 i2", `+ @Image${i}`, () => insAt(!E.promptExpandModal.hidden ? E.promptExpandTa : E.prompt, `@Image${i}`, true)));
+ const activeTa = () => (!E.promptExpandModal.hidden ? E.promptExpandTa : E.prompt);
+ const usedI = new Set();
+ const usedV = new Set();
+ const usedA = new Set();
+ const ns = extTags(txt).map((t) => {
+   if (t.br) return SP('tgc if fa g4 r1 bd fm mi', `${t.tg}（原檔已刪）`);
+   if (t.kind === 'image') {
+     usedI.add(t.n);
+     const ok = t.n >= 1 && t.n <= S.images.length;
+     return SP(`tgc if fa g4 r1 bd fm ${ok ? 'ok' : 'mi'}`, ok ? `${t.tg} ✓` : `${t.tg} 缺少圖片`);
+   }
+   if (t.kind === 'video') {
+     usedV.add(t.n);
+     const ok = t.n >= 1 && t.n <= S.videos.length;
+     return SP(`tgc if fa g4 r1 bd fm ${ok ? 'okv' : 'mi'}`, ok ? `${t.tg} ✓` : `${t.tg} 缺少影片`);
+   }
+   usedA.add(t.n);
+   const ok = t.n >= 1 && t.n <= S.audios.length;
+   return SP(`tgc if fa g4 r1 bd fm ${ok ? 'oka' : 'mi'}`, ok ? `${t.tg} ✓` : `${t.tg} 缺少音訊`);
+ });
+ for (let i = 1; i <= S.images.length; i += 1) {
+   if (!usedI.has(i)) ns.push(B('!tgc in if fa g4 r1 bd fm b0 i2', `+ @Image${i}`, () => insAt(activeTa(), `@Image${i}`, true)));
+ }
+ for (let i = 1; i <= S.videos.length; i += 1) {
+   if (!usedV.has(i)) ns.push(B('!tgc in if fa g4 r1 bd fm b0 i2', `+ @Video${i}`, () => insAt(activeTa(), `@Video${i}`, true)));
+ }
+ for (let i = 1; i <= S.audios.length; i += 1) {
+   if (!usedA.has(i)) ns.push(B('!tgc in if fa g4 r1 bd fm b0 i2', `+ @Audio${i}`, () => insAt(activeTa(), `@Audio${i}`, true)));
+ }
+ if (S.prevVideo) {
+   if (/previous\s+video/i.test(txt)) ns.push(SP('tgc if fa g4 r1 bd fm okp', 'the previous video ✓'));
+   else ns.push(B('!tgc in if fa g4 r1 bd fm b0 i2', '+ the previous video', () => insAt(activeTa(), 'the previous video', true)));
+ }
  el.hidden = !ns.length; el.replaceChildren(...ns);
 };
 const rTagBar = () => { fillTB(E.tagBar, E.prompt.value); if (!E.promptExpandModal.hidden) fillTB(E.expandTagBar, E.promptExpandTa.value); };
 const closeAt = () => { S.atTa?.setAttribute("aria-expanded", "false"); S.atTa?.removeAttribute("aria-activedescendant"); E.atPopup.hidden = true; S.atList = []; S.atTa = null; S.atIdx = 0; S.atQ = ""; };
 const acceptAt = (k) => {
- const m = S.atList[k], ta = S.atTa; if (!m || !ta) return; const p = ta.selectionStart ?? ta.value.length, mt = ta.value.slice(0, p).match(AT_RE), st = p - (mt ? mt[0].length : 0), tg = `@Image${m.i + 1} `;
+ const m = S.atList[k], ta = S.atTa; if (!m || !ta) return; const p = ta.selectionStart ?? ta.value.length, mt = ta.value.slice(0, p).match(AT_RE), st = p - (mt ? mt[0].length : 0), tg = `${m.tag} `;
  if (st + tg.length + (ta.value.length - p) > MAX_LEN) toast("已達 32,000 字上限", "warn");
  ta.value = (ta.value.slice(0, st) + tg + ta.value.slice(p)).slice(0, MAX_LEN); if (ta === E.promptExpandTa) E.prompt.value = ta.value;
  closeAt(); ta.focus(); try { ta.setSelectionRange(st + tg.length, st + tg.length); } catch {} onPrIn();
 };
 const uAt = (ta, keep) => {
- const p = ta.selectionStart; if (p == null || !S.images.length) return closeAt(); const mt = ta.value.slice(0, p).match(AT_RE); if (!mt) return closeAt();
- const q = mt[1].toLowerCase().replace(/^image/, ""); if (!keep && q !== S.atQ) { S.atIdx = 0; S.atQ = q; }
- S.atList = S.images.map((im, i) => ({ im, i })).filter((x) => !q || String(x.i + 1).includes(q) || x.im.name.toLowerCase().includes(q));
+ const p = ta.selectionStart;
+ if (p == null || (!S.images.length && !S.videos.length && !S.audios.length)) return closeAt();
+ const mt = ta.value.slice(0, p).match(AT_RE); if (!mt) return closeAt();
+ const q = mt[1].toLowerCase(); if (!keep && q !== S.atQ) { S.atIdx = 0; S.atQ = q; }
+ const all = [
+   ...S.images.map((im, i) => ({ tag: `@Image${i + 1}`, name: im.name, thumbUrl: im.thumbUrl, badge: 'IMG' })),
+   ...S.videos.map((v, i) => ({ tag: `@Video${i + 1}`, name: v.name, thumbUrl: v.thumbUrl, badge: 'VID' })),
+   ...S.audios.map((a, i) => ({ tag: `@Audio${i + 1}`, name: a.name, thumbUrl: null, badge: 'AUD' })),
+ ];
+ S.atList = all.filter((x) => !q || x.tag.slice(1).toLowerCase().includes(q) || x.name.toLowerCase().includes(q));
  if (!S.atList.length) return closeAt(); S.atTa = ta; S.atIdx = Math.max(0, Math.min(S.atIdx, S.atList.length - 1));
- E.atPopup.replaceChildren(...S.atList.map((x, k) => h("button", { type: "button", id: `atOpt-${k}`, c: `ato w1 f fa g8 r1 s12${k === S.atIdx ? " active" : ""}`, role: "option", "aria-selected": String(k === S.atIdx), onmousedown: (e) => { e.preventDefault(); acceptAt(k); } }, x.im.thumbUrl ? h("img", { src: x.im.thumbUrl, alt: "", c: "r1 bd" }) : null, SP(null, `@Image${x.i + 1} · ${x.im.name}`))));
+ E.atPopup.replaceChildren(...S.atList.map((x, k) => h("button", { type: "button", id: `atOpt-${k}`, c: `ato w1 f fa g8 r1 s12${k === S.atIdx ? " active" : ""}`, role: "option", "aria-selected": String(k === S.atIdx), onmousedown: (e) => { e.preventDefault(); acceptAt(k); } }, x.thumbUrl ? h("img", { src: x.thumbUrl, alt: "", c: "r1 bd" }) : SP('fm i3 s11', x.badge), SP('el', `${x.tag} · ${x.name}`))));
  ta.setAttribute("aria-expanded", "true"); ta.setAttribute("aria-activedescendant", `atOpt-${S.atIdx}`);
  const r = ta.getBoundingClientRect(); Object.assign(E.atPopup.style, { left: `${Math.max(8, Math.min(innerWidth - 290, r.left + 8))}px`, top: `${r.top > 220 ? r.top - Math.min(200, S.atList.length * 36 + 10) - 4 : r.bottom + 4}px` });
  E.atPopup.hidden = false;
@@ -890,16 +2172,61 @@ const uDurUI = () => {
 };
 const setDur = (s, sil) => { S.duration = Math.min(30, Math.max(4, parseInt(s, 10) || 10)); E.durationRange.value = String(S.duration); uDurUI(); if (!sil) { savePrefs(); saveDraft(); } uHud(); uRoll(); };
 const valRoll = () => {
- if (!E.prompt.value.trim()) return "請先輸入鏡頭劇本";
- if (totB() > MAX_TOT_B) return "參考圖總體積超過 120 MB 上限";
- for (const t of extTags(E.prompt.value)) { if (t.br) return `劇本含已刪除參考圖：${t.tg}`; if (t.n < 1 || t.n > S.images.length) return `${t.tg} 冇對應參考圖（現有 ${S.images.length} 張）`; }
- return null;
+  if (!E.prompt.value.trim()) return '請先輸入鏡頭劇本';
+  if (totB() > MAX_TOT_B) return '參考圖總體積超過 120 MB 上限';
+  if (S.videos.length > MAX_VID) return `參考影片超過 ${MAX_VID} 段上限`;
+  if (S.audios.length > MAX_AUD) return `參考音訊超過 ${MAX_AUD} 段上限`;
+  if (sumAudB() > MAX_AUD_TOT_B) return '參考音訊總大小超過 128 MiB 上限';
+  for (const v of allInVideos()) {
+    const iss = getVideoSpecIssues(v);
+    if (iss.blockers.length) return `${v.name}：${iss.blockers[0]}`;
+  }
+  const totSec = sumVidSec();
+  if (totSec > VID_TOL_MAX) {
+    return `輸入影片總長 ${totSec.toFixed(1)}s 超過官方上限 ${MAX_IN_VID_SEC}s（含續拍）`;
+  }
+  for (const t of extTags(E.prompt.value)) {
+    if (t.br) return `劇本含已刪除參考素材：${t.tg}`;
+    if (t.kind === 'image' && (t.n < 1 || t.n > S.images.length)) {
+      return `${t.tg} 冇對應參考圖（現有 ${S.images.length} 張）`;
+    }
+    if (t.kind === 'video' && (t.n < 1 || t.n > S.videos.length)) {
+      return `${t.tg} 冇對應參考影片（現有 ${S.videos.length} 段）`;
+    }
+    if (t.kind === 'audio' && (t.n < 1 || t.n > S.audios.length)) {
+      return `${t.tg} 冇對應參考音訊（現有 ${S.audios.length} 段）`;
+    }
+  }
+  return null;
 };
 const uRoll = () => {
- const ac = runCnt(), pr = E.prompt.value.trim() ? valRoll() : null, v = validateBaseUrl(S.baseUrl);
- E.rollMeta.classList.toggle("err", !!pr);
- E.rollSpec.textContent = pr || `${S.ratio} · ${S.duration}s · ${S.images.length} 張圖${ac ? ` · ${ac} 進行中` : ""}${S.duration >= 20 ? " · 長片較耗額度" : ""}`;
- E.globalLed.className = ac ? "led rc" : S.token.trim() && !v.ok ? "led err" : v.ok && v.isOfficial && S.verified ? "led ok" : S.token.trim() ? "led am" : "led";
+  const ac = runCnt();
+  const pr = E.prompt.value.trim() ? valRoll() : null;
+  const v = validateBaseUrl(S.baseUrl);
+  const mode = getModeLabel();
+  const cnts = [
+    S.images.length ? `圖${S.images.length}` : '',
+    S.videos.length ? `片${S.videos.length}` : '',
+    S.audios.length ? `音${S.audios.length}` : '',
+    S.prevVideo ? '續1' : '',
+  ].filter(Boolean).join(' ') || '0 素材';
+  const totSec = sumVidSec();
+  const inNote = allInVideos().length
+    ? ` · 入片${totSec > 0 ? `${totSec.toFixed(0)}s` : '?'}(計費)`
+    : '';
+  E.rollMeta.classList.toggle('err', !!pr);
+  E.rollSpec.textContent = pr
+    || `${mode.text} · ${S.ratio} · ${S.duration}s · ${cnts}${inNote}`
+      + `${ac ? ` · ${ac} 進行中` : ''}${S.duration >= 20 ? ' · 長片較耗額度' : ''}`;
+  E.globalLed.className = ac
+    ? 'led rc'
+    : S.token.trim() && !v.ok
+      ? 'led err'
+      : v.ok && v.isOfficial && S.verified
+        ? 'led ok'
+        : S.token.trim()
+          ? 'led am'
+          : 'led';
 };
 function uHud() {
  const t = actT(), ro = getR(t?.ratio || S.ratio), sec = sDur(t?.duration || S.duration, S.duration);
@@ -913,23 +2240,67 @@ function uHud() {
  const [c, ld, tx] = !t ? ["stby", "", "待命"] : t.status === "queued" || t.status === "submitting" ? ["queue", "ap2", "排隊中"] : isRun(t) ? ["rec", "rc", t.status === "downloading" ? "下載中" : "算圖中"] : t.status === "completed" ? ["play", "ok", "放映中"] : t.status === "failed" ? ["err", "err", "失敗"] : ["", "", "已暫停"];
  E.tallyChip.className = `tly if fa g6 r1 bd b2 i2 fs0 fm ${c}`.trim(); E.tallyLed.className = `led ${ld}`.trim(); E.tallyText.textContent = tx;
 }
-const rSub = () => { const tx = E.prompt.value.trim(); E.standbySubtitle.classList.toggle("htx", !!tx); if (!tx) E.standbySubtitle.textContent = "劇本預覽會喺度即時顯示…"; else E.standbySubtitle.replaceChildren(...tagNodes(tx, "htg", "hmi")); };
+const rSub = () => {
+  const tx = E.prompt.value.trim();
+  E.standbySubtitle.classList.toggle('htx', !!tx);
+  if (!tx) E.standbySubtitle.textContent = '劇本預覽會喺度即時顯示…';
+  else E.standbySubtitle.replaceChildren(...tagNodes(tx, {
+    img: 'htg', vid: 'htgv', aud: 'htga', bad: 'hmi',
+  }));
+};
 function rStby() {
- E.slateTake.textContent = p2(S.takeSeq + 1); E.standbyRefMeta.textContent = `${S.images.length} / ${MAX_IMG} 張圖`;
+ E.slateTake.textContent = p2(S.takeSeq + 1);
+ const mode = getModeLabel();
+ E.standbyModeBadge.className = `mdbd ${mode.cls}`.trim();
+ E.standbyModeBadge.textContent = mode.text;
+ E.standbyRefMeta.textContent = `圖 ${S.images.length} · 片 ${S.videos.length} · 音 ${S.audios.length}`
+   + (S.prevVideo ? ' · 續' : '');
  const tk = S.token.trim(), v = validateBaseUrl(S.baseUrl);
- if (!S.images.length) {
+ const allItems = [
+   ...S.images.map((im, i) => ({
+     tag: `@Image${i + 1}`, cls: '', name: im.name, thumbUrl: im.thumbUrl,
+     fallback: '無預覽縮圖', onOpen: () => openLB(i),
+   })),
+   ...S.videos.map((vd, i) => ({
+     tag: `@Video${i + 1}`, cls: 'vid', name: vd.name, thumbUrl: vd.thumbUrl,
+     fallback: vd.source === 'video_id' ? 'ID' : 'VIDEO',
+     onOpen: () => openVidLB(i, 'video'),
+   })),
+   ...S.audios.map((au, i) => ({
+     tag: `@Audio${i + 1}`, cls: 'aud', name: au.name, thumbUrl: null,
+     fallback: 'AUDIO', onOpen: () => openAudLB(i),
+   })),
+   ...(S.prevVideo ? [{
+     tag: 'Prev', cls: 'prv', name: S.prevVideo.name, thumbUrl: S.prevVideo.thumbUrl,
+     fallback: 'PREV', onOpen: () => openVidLB(-1, 'prev'),
+   }] : []),
+ ];
+ if (!allItems.length) {
  E.standbyEmpty.hidden = false; E.standbyCollage.hidden = true; E.standbyCollage.replaceChildren();
  const [mk, tt, sh] = !tk || !v.ok ? ["步驟 1 / 2 · 未連線", "先設定 API Key 即可開拍", true] : !S.verified && !v.isOfficial ? ["步驟 2 / 2 · 代理未驗證", "建議先驗證自訂代理再開拍", true] : !S.verified && v.isOfficial && !/^LLM_/.test(tk) ? ["步驟 1 / 2 · 格式有誤", "API Key 格式似有誤，請驗證", true] : !S.verified && v.isOfficial ? ["步驟 2 / 2 · 尚未驗證連線", "建議先驗證 API Key 再開拍", true] : ["步驟 2 / 2 · 觀景窗就緒", "輸入劇本，隨時開拍", false];
  E.standbyMark.textContent = mk; E.standbyTitle.textContent = tt; E.standbyAuthCta.hidden = !sh;
  } else {
- const cap = Math.min(8, S.images.length); E.standbyEmpty.hidden = true; E.standbyCollage.hidden = false; E.standbyCollage.className = `mcol w1 g8 c${Math.min(4, cap)}`;
- E.standbyCollage.replaceChildren(...S.images.slice(0, cap).map((im, i) => B("!cit rel w1 bd2 r1 ov", [im.thumbUrl ? h("img", { src: im.thumbUrl, alt: im.name }) : SP("f fa fj w1 fm i3 b1", "無預覽縮圖"), SP("ctg abs bd2 r1 fm", `@Image${i + 1}`), i === cap - 1 && S.images.length > cap ? D("cmr ins f fa fj", `+${S.images.length - cap}`) : null], () => openLB(i), { al: `檢視 @Image${i + 1}` })));
+ const cap = Math.min(8, allItems.length);
+ E.standbyEmpty.hidden = true; E.standbyCollage.hidden = false;
+ E.standbyCollage.className = `mcol w1 g8 c${Math.min(4, cap)}`;
+ E.standbyCollage.replaceChildren(...allItems.slice(0, cap).map((it, i) => B(
+   '!cit rel w1 bd2 r1 ov',
+   [
+     it.thumbUrl
+       ? h('img', { src: it.thumbUrl, alt: it.name })
+       : SP('f fa fj w1 fm i3 b1', it.fallback),
+     SP(`ctg abs bd2 r1 fm ${it.cls}`.trim(), it.tag),
+     i === cap - 1 && allItems.length > cap ? D('cmr ins f fa fj', `+${allItems.length - cap}`) : null,
+   ],
+   it.onOpen,
+   { al: `檢視 ${it.tag}` },
+ )));
  }
  rSub();
 }
 const rMon = (t) => {
  const er = t.status === "failed", dt = t.status === "detached", st = t.phaseStep ?? 0;
- const lb = { submitting: "提交請求中…", queued: "伺服器排隊中…", in_progress: "AI 算圖生成中…", downloading: "下載成片中…", failed: "生成失敗", detached: "已停止輪詢" };
+ const lb = { submitting: t.uploadStatus || "提交請求中…", queued: "伺服器排隊中…", in_progress: "AI 算圖生成中…", downloading: "下載成片中…", failed: "生成失敗", detached: "已停止輪詢" };
  E.modeMonitor.classList.toggle("ie", er); E.modeMonitor.classList.toggle("id", dt);
  E.monPhaseLabel.textContent = lb[t.status] || "處理中"; E.monKicker.className = `mmk if fa${er ? " err" : dt ? " dt" : ""}`;
  E.monLed.className = `led ${er ? "err" : dt ? "" : t.status === "queued" ? "ap2" : "rc"}`.trim();
@@ -937,8 +2308,24 @@ const rMon = (t) => {
  [...E.monPhases.children].forEach((e, i) => (e.className = `pst f fc g4${er && i === st ? " err" : i < st ? " done" : i === st && isRun(t) ? " active" : ""}`));
  E.monJobIdBtn.hidden = !t.jobId; if (t.jobId) E.monJobIdText.textContent = t.jobId;
  E.monMsg.hidden = !((er && t.error) || dt); if (!E.monMsg.hidden) { E.monMsg.className = `mmg i2${er ? " err" : ""}`; E.monMsg.textContent = er ? t.error : (t.error || "已停止本頁查詢。伺服器仍可能繼續生成及扣費，可隨時重新輪詢。"); }
- E.monRefs.hidden = !t.refs?.length;
- if (t.refs?.length) { const cap = Math.min(8, t.refs.length); E.monRefs.replaceChildren(...[...t.refs.slice(0, cap).map((r, i) => D("mri rel r1 ov bd2 b2 f fa fj", r.thumbUrl ? h("img", { src: r.thumbUrl, alt: `@Image${i + 1}` }) : null, SP(null, `@${i + 1}`))), t.refs.length > cap ? SP("mrm fm i2 r1 bd b2", `+${t.refs.length - cap}`) : null].filter(Boolean)); }
+ const mItems = [
+   ...(t.refs || []).map((r, i) => ({ cls: '', tag: `@${i + 1}`, thumbUrl: r.thumbUrl })),
+   ...(t.vidRefs || []).map((r, i) => ({ cls: 'vid', tag: `V${i + 1}`, thumbUrl: r.thumbUrl })),
+   ...(t.audRefs || []).map((_, i) => ({ cls: 'aud', tag: `A${i + 1}`, thumbUrl: null })),
+   ...(t.prevVideo ? [{ cls: 'prv', tag: 'PREV', thumbUrl: t.prevVideo.thumbUrl }] : []),
+ ];
+ E.monRefs.hidden = !mItems.length;
+ if (mItems.length) {
+   const cap = Math.min(8, mItems.length);
+   E.monRefs.replaceChildren(...[
+     ...mItems.slice(0, cap).map((r) => D(
+       `mri rel r1 ov bd2 b2 f fa fj ${r.cls}`.trim(),
+       r.thumbUrl ? h('img', { src: r.thumbUrl, alt: r.tag }) : null,
+       SP(null, r.tag),
+     )),
+     mItems.length > cap ? SP('mrm fm i2 r1 bd b2', `+${mItems.length - cap}`) : null,
+   ].filter(Boolean));
+ }
  const ac = isRun(t) ? [B("bdn bsm", "停止輪詢", () => stopPoll(t))] : dt && t.jobId ? [B("ba bsm", "重新輪詢", () => resumePoll(t)), B("bsm", "查看日誌", openConsole)] : [B("ba bsm", "重用設定重試", () => { applyTake(t); selTake(null); }), t.jobId ? B("bsm", "再查狀態", () => resumePoll(t)) : null, B("bsm bg", "查看日誌", openConsole)];
  E.monActions.replaceChildren(...ac.filter(Boolean));
  E.monNote.textContent = isRun(t) ? "一般要等 1–4 分鐘。停止輪詢唔會取消伺服器生成或扣費。" : dt && t.jobId ? "工作 ID 已保留喺片場膠卷；停止期間伺服器仍可能繼續生成及扣費。" : "錯誤詳情已記錄於 API 請求日誌。";
@@ -978,28 +2365,123 @@ const ensureTick = () => {
  }, 1000);
 };
 const endSub = (sid) => { if (S.submitSeq === sid) { S.submitting = false; E.rollBtn.disabled = false; uAuth(); } };
+const syncLiveFileCache = (kind, id, fileId, fileOrigin) => {
+  const target = kind === 'prev'
+    ? (S.prevVideo?.id === id ? S.prevVideo : null)
+    : (kind === 'audio' ? S.audios : S.videos).find((x) => x.id === id);
+  if (target) { target.fileId = fileId; target.fileOrigin = fileOrigin; }
+  if (kind === 'audio') rAuds();
+  else if (kind === 'prev') rPrev();
+  else rVids();
+};
 async function startGen() {
  if (S.submitting) return; const bv = authOk(); if (!bv) return;
  const pr = valRoll(); if (pr) { toast(pr, "err"); return E.prompt.focus(); }
- const refs = S.images.slice(), body = { model: MODEL, prompt: E.prompt.value.trim(), duration: S.duration, ratio: S.ratio, resolution: "720p", ...(refs.length ? { reference_images: refs.map((i) => ({ image_url: i.dataUrl })) } : {}) };
- addLog("req", `${hTag(bv)}POST /videos 請求`, { ...body, ...(refs.length ? { reference_images: refs.map((r) => ({ image_url: `[base64 · ${r.name} · ${r.size} bytes]` })) } : {}) });
- const t = mkTake("take", { status: "submitting", phaseStep: 0, prompt: body.prompt, ratio: body.ratio, duration: body.duration, size: `${getR(body.ratio).w}x${getR(body.ratio).h}`, refs: refs.map((r) => ({ name: r.name, thumbUrl: r.thumbUrl, poolKey: poolPut(r) })), controller: new AbortController(), pollEpoch: 1, _polling: true });
- const ep = t.pollEpoch, sid = ++S.submitSeq; S.takes.unshift(t); S.submitting = true; E.rollBtn.disabled = true; E.rollBtnLabel.textContent = "提交鏡頭中…";
+ const warnLines = allInVideos().flatMap((v) => (
+   getVideoSpecIssues(v).warnings.map((w) => `${v.name}：${w}`)
+ ));
+ if (warnLines.length) {
+   const ok = await askConfirm(
+     '影片規格警示',
+     `偵測到以下與官方規格不符項目，伺服器可能會拒絕：\n${warnLines.join('\n')}\n\n`
+       + '建議先用燈箱嘅 ffmpeg 指令轉檔（24fps、720p、無旋轉）。是否仍要提交？',
+     '仍要提交',
+   );
+   if (!ok) return;
+ }
+ const refs = S.images.slice();
+ const snapVids = S.videos.map(cloneVidItem);
+ const snapAuds = S.audios.map(cloneAudItem);
+ const snapPrev = cloneVidItem(S.prevVideo);
+ const promptTxt = E.prompt.value.trim();
+ const t = mkTake('take', {
+   status: 'submitting', phaseStep: 0, uploadStatus: '',
+   prompt: promptTxt, ratio: S.ratio, duration: S.duration,
+   size: `${getR(S.ratio).w}x${getR(S.ratio).h}`,
+   refs: refs.map((r) => ({ name: r.name, thumbUrl: r.thumbUrl, poolKey: poolPut(r) })),
+   vidRefs: snapVids, audRefs: snapAuds, prevVideo: snapPrev,
+   modeLabel: getModeLabel().text,
+   controller: new AbortController(), pollEpoch: 1, _polling: true,
+ });
+ const ep = t.pollEpoch, sid = ++S.submitSeq; S.takes.unshift(t); S.submitting = true;
+ E.rollBtn.disabled = true; E.rollBtnLabel.textContent = '提交鏡頭中…';
  if (!S.stay) selTake(t.localId); else { rFilm(); rStby(); } ensureTick(); uRoll();
  try {
- const r = await api("/videos", { method: "POST", body, signal: t.controller.signal }), j = await rJson(r);
- addLog(r.ok ? "ok" : "err", `${hTag(bv)}POST /videos → HTTP ${r.status}`, j);
- if (t.stopRequested || t.pollEpoch !== ep) { if (j?.id) t.jobId = String(j.id); t._polling = false; t.status = "detached"; endSub(sid); rFilm(); if (S.activeId === t.localId) rStage(); return; }
- if (!r.ok) throw new Error(`建立工作失敗：${fmtErr(r.status, j)}`);
- if (!j.id) throw new Error("回應冇影片 ID");
- Object.assign(t, { jobId: String(j.id), status: sSt(j.status || "queued"), phaseStep: j.status === "in_progress" ? 2 : 1, ...(j.size ? { size: String(j.size) } : {}), ...(j.seconds ? { duration: sDur(j.seconds, t.duration) } : {}), ...(j.created_at ? { createdAt: j.created_at } : {}) });
- endSub(sid); rFilm(); if (S.activeId === t.localId) rStage(); toast(`鏡 ${p2(t.num)} 已提交（${t.jobId}）`, "ok");
- await pollLoop(t, j, ep);
+   for (let i = 0; i < snapVids.length; i += 1) {
+     const sv = snapVids[i];
+     if (sv.source !== 'file' || (sv.fileId && sv.fileOrigin === bv.url)) continue;
+     t.uploadStatus = `上傳參考影片 ${i + 1}/${snapVids.length}…`;
+     if (S.activeId === t.localId) rMon(t);
+     const fid = await uploadMediaFile(sv, t.controller.signal, bv);
+     syncLiveFileCache('video', sv.id, fid, bv.url);
+     if (t.stopRequested || t.pollEpoch !== ep) return;
+   }
+   if (snapPrev && snapPrev.source === 'file' && !(snapPrev.fileId && snapPrev.fileOrigin === bv.url)) {
+     t.uploadStatus = '上傳續拍影片…';
+     if (S.activeId === t.localId) rMon(t);
+     const fid = await uploadMediaFile(snapPrev, t.controller.signal, bv);
+     syncLiveFileCache('prev', snapPrev.id, fid, bv.url);
+     if (t.stopRequested || t.pollEpoch !== ep) return;
+   }
+   for (let i = 0; i < snapAuds.length; i += 1) {
+     const sa = snapAuds[i];
+     if (sa.source !== 'file' || (sa.fileId && sa.fileOrigin === bv.url)) continue;
+     t.uploadStatus = `上傳參考音訊 ${i + 1}/${snapAuds.length}…`;
+     if (S.activeId === t.localId) rMon(t);
+     const fid = await uploadMediaFile(sa, t.controller.signal, bv);
+     syncLiveFileCache('audio', sa.id, fid, bv.url);
+     if (t.stopRequested || t.pollEpoch !== ep) return;
+   }
+   t.uploadStatus = '提交請求中…';
+   if (S.activeId === t.localId) rMon(t);
+   const body = {
+     model: MODEL,
+     prompt: promptTxt,
+     duration: t.duration,
+     ratio: t.ratio,
+     resolution: '720p',
+     ...(refs.length ? { reference_images: refs.map((i) => ({ image_url: i.dataUrl })) } : {}),
+     ...(snapVids.length ? { reference_videos: snapVids.map(toVidPayload) } : {}),
+     ...(snapAuds.length ? { reference_audios: snapAuds.map(toAudPayload) } : {}),
+     ...(snapPrev ? { previous_video: toVidPayload(snapPrev) } : {}),
+   };
+   const logBody = {
+     ...body,
+     ...(refs.length ? {
+       reference_images: refs.map((r) => ({ image_url: `[base64 · ${r.name} · ${r.size} bytes]` })),
+     } : {}),
+   };
+   addLog('req', `${hTag(bv)}POST /videos 請求`, logBody);
+   const r = await api('/videos', { method: 'POST', body, signal: t.controller.signal });
+   const j = await rJson(r);
+   addLog(r.ok ? 'ok' : 'err', `${hTag(bv)}POST /videos → HTTP ${r.status}`, j);
+   if (t.stopRequested || t.pollEpoch !== ep) {
+     if (j?.id) t.jobId = String(j.id);
+     t._polling = false; t.status = 'detached'; endSub(sid); rFilm();
+     if (S.activeId === t.localId) rStage();
+     return;
+   }
+   if (!r.ok) throw new Error(`建立工作失敗：${fmtErr(r.status, j)}`);
+   if (!j.id) throw new Error('回應冇影片 ID');
+   Object.assign(t, {
+     jobId: String(j.id), status: sSt(j.status || 'queued'),
+     phaseStep: j.status === 'in_progress' ? 2 : 1, uploadStatus: '',
+     ...(j.size ? { size: String(j.size) } : {}),
+     ...(j.seconds ? { duration: sDur(j.seconds, t.duration) } : {}),
+     ...(j.created_at ? { createdAt: j.created_at } : {}),
+   });
+   endSub(sid); rFilm(); if (S.activeId === t.localId) rStage();
+   toast(`鏡 ${p2(t.num)} 已提交（${t.jobId}）`, 'ok');
+   await pollLoop(t, j, ep);
  } catch (e) {
- endSub(sid); if (t.pollEpoch !== ep && !t.stopRequested) return; t._polling = false;
- if (t.stopRequested || e?.name === "AbortError") { t.status = "detached"; t.error = "已手動停止輪詢。伺服器仍可能繼續生成及扣費。"; }
- else { t.status = "failed"; t.error = e?.message || String(e); addLog("err", `${hTag(bv)}鏡 ${p2(t.num)} 錯誤：${t.error}`); toast(t.error, "err"); }
- rFilm(); if (S.activeId === t.localId) rStage(); uRoll();
+   endSub(sid); if (t.pollEpoch !== ep && !t.stopRequested) return; t._polling = false;
+   if (t.stopRequested || e?.name === 'AbortError') {
+     t.status = 'detached'; t.error = '已手動停止輪詢。伺服器仍可能繼續生成及扣費。';
+   } else {
+     t.status = 'failed'; t.error = e?.message || String(e);
+     addLog('err', `${hTag(bv)}鏡 ${p2(t.num)} 錯誤：${t.error}`); toast(t.error, 'err');
+   }
+   rFilm(); if (S.activeId === t.localId) rStage(); uRoll();
  }
 }
 async function pollLoop(t, j, ep) {
@@ -1052,13 +2534,43 @@ async function resumePoll(t) {
  }
 }
 const applyTake = (t) => {
- let rr = null, ok = 0, ms = 0;
- if (t.refs?.length) {
- const rb = []; t.refs.forEach((r) => { const p = r.poolKey ? refPool.get(r.poolKey) : null; if (p) { rb.push({ id: ++imgSeq, name: p.name, type: p.type, size: p.size, dataUrl: p.dataUrl, thumbUrl: p.thumbUrl, w: p.w, h: p.h }); ok++; } else ms++; });
- if (rb.length) rr = () => { S.refVer++; S.images = rb; syncRef(); if (ms) toast(`已還原 ${ok} 張參考圖（${ms} 張已由記憶體釋放）`, "warn"); };
- else if (ms) rr = () => toast("注意：此鏡頭原參考圖已釋放，僅還原劇本與規格", "warn");
- }
- reqAct({ label: `鏡 ${p2(t.num)}`, text: t.prompt || "", ratio: t.ratio, duration: t.duration, restoreRefs: rr });
+  let rr = null;
+  let ok = 0;
+  let ms = 0;
+  const rb = [];
+  if (t.refs?.length) {
+    t.refs.forEach((r) => {
+      const p = r.poolKey ? refPool.get(r.poolKey) : null;
+      if (p) {
+        rb.push({
+          id: ++imgSeq, name: p.name, type: p.type, size: p.size,
+          dataUrl: p.dataUrl, thumbUrl: p.thumbUrl, w: p.w, h: p.h,
+        });
+        ok += 1;
+      } else {
+        ms += 1;
+      }
+    });
+  }
+  const hasMedia = rb.length || t.vidRefs?.length || t.audRefs?.length || t.prevVideo;
+  if (hasMedia || ms) {
+    rr = () => {
+      const oldV = S.videos.slice();
+      const oldA = S.audios.slice();
+      const oldP = S.prevVideo;
+      if (rb.length) { S.refVer += 1; S.images = rb; }
+      if (t.vidRefs) S.videos = t.vidRefs.map(cloneVidItem);
+      if (t.audRefs) S.audios = t.audRefs.map(cloneAudItem);
+      if (t.prevVideo !== undefined) S.prevVideo = cloneVidItem(t.prevVideo);
+      oldV.forEach(maybeRevokeBlob);
+      oldA.forEach(maybeRevokeBlob);
+      if (oldP) maybeRevokeBlob(oldP);
+      syncAllMedia();
+      if (ms && rb.length) toast(`已還原 ${ok} 張參考圖（${ms} 張已由記憶體釋放）`, 'warn');
+      else if (ms && !rb.length) toast('注意：此鏡頭原參考圖已釋放，僅還原劇本與規格', 'warn');
+    };
+  }
+  reqAct({ label: `鏡 ${p2(t.num)}`, text: t.prompt || '', ratio: t.ratio, duration: t.duration, restoreRefs: rr });
 };
 const uAb = () => {
  const v = E.playerVideo, d = isFinite(v.duration) && v.duration > 0 ? v.duration : 0, hi = S.abIn !== null && d > 0, ho = S.abOut !== null && d > 0;
@@ -1107,7 +2619,7 @@ const capFrame = (mode) => {
  mkThumb(du).then((m) => {
   if (ver !== S.refVer || S.images.length >= MAX_IMG || totB() + ax > MAX_TOT_B) return;
   S.images.push({ id: ++imgSeq, name: lb, type: "image/png", size: ax, dataUrl: du, thumbUrl: m.thumbUrl, w: c.width, h: c.height });
-  rRefs(); rTagBar(); rHl(); uRoll(); saveDraft();
+  syncRef();
   if (mode === "next") { if (t?.ratio) setRatio(t.ratio); selTake(null); insAt(E.prompt, `@Image${S.images.length}`, true); toast(`已帶入 @Image${S.images.length}，繼續拍下一鏡`, "ok"); }
   else toast(`已擷取為 @Image${S.images.length}`, "ok");
  });
@@ -1164,7 +2676,25 @@ function rLib() {
   D("f g6 fa", h("input", { type: "text", c: "fld rni f1", placeholder: "本機標籤／備註…", al: `${j.id} 備註`, value: S.meta.notes[j.id] || "", onchange: (e) => { const v = e.target.value.trim(); v ? (S.meta.notes[j.id] = v) : delete S.meta.notes[j.id]; saveMeta(); } })),
   j.status === "failed" && j.error?.message ? D("rer s11 bd", `失敗：${j.error.message}`) : null),
   D("rac f fa g6 fw",
-  j.status === "completed" ? [B("bxs", "預覽", (e) => prevLib(j, e.currentTarget)), B("bxs", "下載 MP4", (e) => dlLib(j, e.currentTarget))] : j.status === "queued" || j.status === "in_progress" ? B("bxs", "上台追蹤", () => mountTr(j)) : null,
+  j.status === "completed" ? [
+    B("bxs", "預覽", (e) => prevLib(j, e.currentTarget)),
+    B("bxs", "下載 MP4", (e) => dlLib(j, e.currentTarget)),
+    ti?.c !== 'expired' ? B('bxs', '編輯 @Video', () => {
+      if (!addVideoByJob(j, 'ref', true)) return;
+      setView('studio'); selTake(null); setRefTab('video');
+      const tg = `@Video${S.videos.length}`;
+      if (!E.prompt.value.includes(tg)) insAt(E.prompt, tg, true);
+      toast(`已帶入編輯 ${tg}（${j.id}）`, 'ok');
+    }, { t: '以 video_id 零上傳加入參考影片編輯' }) : null,
+    ti?.c !== 'expired' ? B('bxs', '原生續拍', () => {
+      if (!addVideoByJob(j, 'prev', true)) return;
+      setView('studio'); selTake(null); setRefTab('prev');
+      if (!/previous\s+video/i.test(E.prompt.value)) {
+        insAt(E.prompt, '無縫承接 the previous video 嘅最後一格動作與光影，', false);
+      }
+      toast(`已設為原生續拍（${j.id}）`, 'ok');
+    }, { t: '以 video_id 零上傳設為 previous_video 續拍' }) : null,
+  ] : j.status === "queued" || j.status === "in_progress" ? B("bxs", "上台追蹤", () => mountTr(j)) : null,
   j.prompt ? B("bxs bg", "重用", () => { setView("studio"); selTake(null); reqAct({ label: `片庫 ${j.id}`, text: String(j.prompt), ratio: rFromSz(j.size), duration: j.seconds ? sDur(j.seconds) : null }); }) : null,
   cdn ? h("a", { c: "rcd i2", href: cdn, target: "_blank", rel: "noopener noreferrer", referrerpolicy: "no-referrer" }, "官方連結 ↗") : null));
  return card;
@@ -1276,7 +2806,9 @@ const root = D({ id: "appRoot", c: "app f fc b0" },
   D({ id: "modeStandby", c: "ms ins f fc fb" },
   D("mstp f fa fb g8 rel",
   SP("osd if fa r1 bd fm i2", L("slateSceneInput", "場號"), SP(null, "場"), h("input", { id: "slateSceneInput", c: "sle r1 fm tac", type: "text", value: "01", maxLength: 4, t: "修改場號" }), SP(null, "·"), SP(null, "鏡"), h("strong", { id: "slateTake" }, "01")),
-  SP({ id: "standbyRefMeta", c: "osd if fa r1 bd fm i2" }, "0 / 20 張圖")),
+  D('f fa g6',
+    SP({ id: 'standbyModeBadge', c: 'mdbd ref' }, '文生片'),
+    SP({ id: 'standbyRefMeta', c: 'osd if fa r1 bd fm i2' }, '圖 0 · 片 0 · 音 0'))),
   D("msc f1 mh0 f fc fa fj g10 rel",
   D({ id: "standbyEmpty", c: "mse f fc fa g8 tac" },
   D({ id: "standbyMark", c: "msm fm i3" }, "步驟 1 / 2 · 未連線"), h("h2", { id: "standbyTitle", c: "mst" }, "先設定 API Key 即可開拍"),
@@ -1318,7 +2850,9 @@ const root = D({ id: "appRoot", c: "app f fc b0" },
   B("bsm bis bg", SP({ r: "fsIc", c: "if" }, I("fs")), togFs, { id: "fullscreenBtn", ap: "false", t: "連播控全螢幕 (F)", al: "全螢幕放映" })),
   D("f fa g4 fw",
   B("bsm", [I("snap"), SP(null, "擷取圖")], () => capFrame("ref"), { id: "grabRefBtn", t: "擷取目前影格加做參考圖" }),
-  B("bsm", "續拍", () => capFrame("next"), { id: "grabNextBtn", t: "擷取影格並返去構圖頁續拍下一鏡" }),
+  B("bsm", "定格續拍", () => capFrame("next"), { id: "grabNextBtn", t: "擷取單張 PNG 影格作為參考圖續拍下一鏡" }),
+  B('bsm', [I('cont'), SP(null, '原生續拍')], () => useTakeAsPrev(actT()), { id: 'nativeContBtn', t: '以目前影片設為 previous_video 原生尾幀續拍' }),
+  B('bsm', [I('vid'), SP(null, '編輯 @Video')], () => useTakeAsEdit(actT()), { id: 'editVidBtn', t: '將目前影片加入 reference_videos 進行編輯' }),
   B("bsm", [I("img"), SP(null, "PNG")], () => capFrame("png"), { id: "grabPngBtn", t: "下載目前影格 PNG", al: "下載定格 PNG" }),
   B("bsm", "重用", () => { const t = actT(); if (t) applyTake(t); }, { id: "reuseTakeBtn", t: "載入此鏡頭劇本、畫幅、片長同參考圖" }),
   B("bsm", [I("dl"), SP(null, "下載 MP4")], () => { const t = actT(); if (!t?.blob) return; triggerDl(t.blob, `${t.jobId || "muse-video"}.mp4`); if (t.jobId) { S.meta.downloaded[t.jobId] = true; saveMeta(); } toast("已開始下載 MP4", "ok"); }, { id: "downloadTakeBtn" }))))),
@@ -1328,16 +2862,149 @@ const root = D({ id: "appRoot", c: "app f fc b0" },
  h("aside", { c: "dk b1 f fc mh0", al: "導演控制台" },
   D("dks f1 f fc",
   h("section", { id: "refSection", c: "dsec f fc" },
-  D("f fa fb g6 fw", D("stt i2 f fa g6", SP(null, "分鏡參考圖"), SP({ id: "refCount", c: "sct fm tn i3" }, "0 / 20")),
+  D("f fa fb g6 fw", D("stt i2 f fa g6", SP(null, "多模態素材"), SP({ id: "refCount", c: "sct fm tn i3" }, "0 / 20")),
   D("f fa g4",
-  h("label", { c: "ckl i2 if fa g4", t: "拖曳或刪圖時同步更新劇本入面嘅 @Image 編號" }, h("input", { id: "autoSyncTagsCheck", type: "checkbox", checked: true, onchange: (e) => { S.syncTags = e.target.checked; savePrefs(); } }), SP(null, "連動 @")),
+  h("label", { c: "ckl i2 if fa g4", t: "拖曳或刪檔時同步更新劇本入面嘅 @Image / @Video / @Audio 編號" }, h("input", { id: "autoSyncTagsCheck", type: "checkbox", checked: true, onchange: (e) => { S.syncTags = e.target.checked; savePrefs(); } }), SP(null, "連動 @")),
   B("bxs bg", "網格", () => { S.refGrid = !S.refGrid; savePrefs(); rRefs(); }, { id: "refLayoutBtn", hidden: true, ap: "false" }),
-  B("bxs bg", "清空", async () => { if (!S.images.length || (S.images.length > 1 && !(await askConfirm("清空參考圖", `確定清空全部 ${S.images.length} 張參考圖？（可隨時按「復原」）`, "清空")))) return; pushUndo("清空參考圖"); S.refVer++; S.images = []; syncRef(); E.refEmpty.focus(); toast("已清空全部參考圖", "", { actionLabel: "復原", onAction: restoreUndo }); }, { id: "clearRefsBtn", hidden: true }),
-  B("bxs", "+ 新增", () => E.fileInput.click(), { id: "addRefBtn" }))),
-  h("input", { id: "fileInput", type: "file", accept: MIME_OK.join(",") + ",.ico", multiple: true, hidden: true, onchange: () => { addFiles(E.fileInput.files); E.fileInput.value = ""; } }),
-  B("!rem w1 r1 b0 i2 tac", ["撳呢度選圖或拖放入嚟", SP({ id: "pasteHintKey" }, "（支援 ⌘V 貼上）"), h("br"), SP("s11 i3", "加圖後用 ", h("code", null, "@Image1"), " 指定角色 · 每張 ≤ 50 MB")], () => E.fileInput.click(), { id: "refEmpty" }),
-  D({ id: "refStrip", c: "rst f g8", hidden: true }),
-  D({ id: "refTotalNote", c: "rtn fm i3", hidden: true, "aria-live": "polite" })),
+  B("bxs bg", "清空", async () => {
+    if (S.refTab === 'image') {
+      if (!S.images.length || (S.images.length > 1 && !(await askConfirm('清空參考圖', `確定清空全部 ${S.images.length} 張參考圖？（可隨時按「復原」）`, '清空')))) return;
+      pushUndo('清空參考圖'); S.refVer += 1; S.images = []; syncAllMedia(); E.refEmpty.focus();
+      toast('已清空全部參考圖', '', { actionLabel: '復原', onAction: restoreUndo });
+    } else if (S.refTab === 'video') {
+      if (!S.videos.length || (S.videos.length > 1 && !(await askConfirm('清空參考影片', `確定清空全部 ${S.videos.length} 段參考影片？（可隨時按「復原」）`, '清空')))) return;
+      pushUndo('清空參考影片'); const old = S.videos.slice(); S.videos = []; old.forEach(maybeRevokeBlob); syncAllMedia();
+      toast('已清空全部參考影片', '', { actionLabel: '復原', onAction: restoreUndo });
+    } else if (S.refTab === 'audio') {
+      if (!S.audios.length || (S.audios.length > 1 && !(await askConfirm('清空參考音訊', `確定清空全部 ${S.audios.length} 段參考音訊？（可隨時按「復原」）`, '清空')))) return;
+      pushUndo('清空參考音訊'); const old = S.audios.slice(); S.audios = []; old.forEach(maybeRevokeBlob); syncAllMedia();
+      toast('已清空全部參考音訊', '', { actionLabel: '復原', onAction: restoreUndo });
+    } else {
+      clearPrevVideo();
+    }
+  }, { id: "clearRefsBtn", hidden: true }),
+  B("bxs", "+ 新增", () => {
+    if (S.refTab === 'video') E.vidFileInput.click();
+    else if (S.refTab === 'audio') E.audFileInput.click();
+    else if (S.refTab === 'prev') E.prevFileInput.click();
+    else E.fileInput.click();
+  }, { id: "addRefBtn" }))),
+  D({ id: 'refTabBar', c: 'mtb b0 bd r1', role: 'tablist', al: '素材類型分頁' },
+    [
+      ['image', '圖', `0/${MAX_IMG}`],
+      ['video', '片', `0/${MAX_VID}`],
+      ['audio', '音', `0/${MAX_AUD}`],
+      ['prev', '續拍', '0/1'],
+    ].map(([k, lb, cnt], idx) => B(
+      `!mt if fa fj${idx === 0 ? ' active' : ''}`,
+      [SP(null, lb), SP('mtk', cnt)],
+      () => setRefTab(k),
+      { id: `refTab-${k}`, role: 'tab', 'aria-selected': String(idx === 0) },
+    ))),
+  h("input", { id: "fileInput", type: "file", accept: MIME_OK.join(",") + ",.ico", multiple: true, hidden: true, onchange: () => { addImageFiles([...E.fileInput.files]); E.fileInput.value = ""; } }),
+  h('input', { id: 'vidFileInput', type: 'file', accept: 'video/mp4,video/quicktime,.mp4,.mov', multiple: true, hidden: true, onchange: () => { addVideoFiles([...E.vidFileInput.files], 'ref'); E.vidFileInput.value = ''; } }),
+  h('input', { id: 'audFileInput', type: 'file', accept: 'audio/wav,audio/mpeg,audio/ogg,audio/flac,audio/mp4,audio/x-m4a,.wav,.mp3,.ogg,.flac,.m4a', multiple: true, hidden: true, onchange: () => { addAudioFiles([...E.audFileInput.files]); E.audFileInput.value = ''; } }),
+  h('input', { id: 'prevFileInput', type: 'file', accept: 'video/mp4,video/quicktime,.mp4,.mov', hidden: true, onchange: () => { addVideoFiles([...E.prevFileInput.files], 'prev'); E.prevFileInput.value = ''; } }),
+  D({ id: 'refPaneImage', c: 'f fc g6' },
+    B("!rem w1 r1 b0 i2 tac", ["撳呢度選圖或拖放入嚟", SP({ id: "pasteHintKey" }, "（支援 ⌘V 貼上）"), h("br"), SP("s11 i3", "加圖後用 ", h("code", null, "@Image1"), " 指定角色 · 每張 ≤ 50 MB")], () => E.fileInput.click(), { id: "refEmpty" }),
+    D({ id: "refStrip", c: "rst f g8", hidden: true }),
+    D({ id: "refTotalNote", c: "rtn fm i3", hidden: true, "aria-live": "polite" })),
+  D({ id: 'refPaneVideo', c: 'f fc g6', hidden: true },
+    D('mct f fa',
+      B('bxs', '選本機 MP4/MOV', () => E.vidFileInput.click(), { id: 'addVidFileBtn' }),
+      B('bxs', '從鏡頭/片庫選', () => { S.vidPickOpen = !S.vidPickOpen; S.vidAddOpen = false; rVids(); }, { id: 'toggleVidPickBtn' }),
+      B('bxs', '貼 ID / URL', () => { S.vidAddOpen = !S.vidAddOpen; S.vidPickOpen = false; rVids(); }, { id: 'toggleVidAddBtn' })),
+    D({ id: 'vidPicker', c: 'mpk f fc', hidden: true }),
+    D({ id: 'vidAddBox', c: 'madd f fc', hidden: true },
+      D('madd-row f fa',
+        L('vidAddMode', '來源類型'),
+        h('select', { id: 'vidAddMode', c: 'fld' },
+          opt('auto', '自動辨識', true), opt('video_id', 'video_id'),
+          opt('file_id', 'file_id'), opt('url', 'https:// URL')),
+        L('vidAddInput', '輸入影片來源'),
+        h('input', {
+          id: 'vidAddInput', c: 'fld f1 mono', type: 'text',
+          placeholder: 'video_... / file-... / https://...mp4',
+          autocomplete: 'off', spellcheck: false,
+          onkeydown: (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              if (addVideoByInput(E.vidAddInput.value, E.vidAddMode.value, 'ref')) E.vidAddInput.value = '';
+            }
+          },
+        }),
+        B('bxs ba', '加入', () => {
+          if (addVideoByInput(E.vidAddInput.value, E.vidAddMode.value, 'ref')) E.vidAddInput.value = '';
+        }, { id: 'vidAddSubmitBtn' }))),
+    B('!rem w1 r1 b0 i2 tac', [
+      '加入參考影片作編輯／運鏡轉譯（', h('code', null, '@Video1'), '）', h('br'),
+      SP('s11 i3', 'MP4/MOV · 24fps · 720p · 無旋轉 · 4–30s · 最多 5 段'),
+    ], () => E.vidFileInput.click(), { id: 'vidEmpty' }),
+    D({ id: 'vidStrip', c: 'rst f g8', hidden: true }),
+    D({ id: 'vidTotalNote', c: 'rtn fm i3', hidden: true, 'aria-live': 'polite' })),
+  D({ id: 'refPaneAudio', c: 'f fc g6', hidden: true },
+    D('mct f fa',
+      B('bxs', '選本機音訊', () => E.audFileInput.click(), { id: 'addAudFileBtn' }),
+      B('bxs', '貼 file_id / URL', () => { S.audAddOpen = !S.audAddOpen; rAuds(); }, { id: 'toggleAudAddBtn' })),
+    D({ id: 'audAddBox', c: 'madd f fc', hidden: true },
+      D('madd-row f fa',
+        L('audAddMode', '來源類型'),
+        h('select', { id: 'audAddMode', c: 'fld' },
+          opt('auto', '自動辨識', true), opt('file_id', 'file_id'), opt('url', 'https:// URL')),
+        L('audAddInput', '輸入音訊來源'),
+        h('input', {
+          id: 'audAddInput', c: 'fld f1 mono', type: 'text',
+          placeholder: 'file-... / https://...wav',
+          autocomplete: 'off', spellcheck: false,
+          onkeydown: (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              if (addAudioByInput(E.audAddInput.value, E.audAddMode.value)) E.audAddInput.value = '';
+            }
+          },
+        }),
+        B('bxs ba', '加入', () => {
+          if (addAudioByInput(E.audAddInput.value, E.audAddMode.value)) E.audAddInput.value = '';
+        }, { id: 'audAddSubmitBtn' }))),
+    B('!rem w1 r1 b0 i2 tac', [
+      '加入參考人聲／配樂（', h('code', null, '@Audio1'), '）', h('br'),
+      SP('s11 i3', '建議 WAV / MP3（支援 OGG / FLAC / M4A）· ≤ 5 段 · 總計 ≤ 128 MiB'),
+    ], () => E.audFileInput.click(), { id: 'audEmpty' }),
+    D({ id: 'audStrip', c: 'rst f g8', hidden: true }),
+    D({ id: 'audTotalNote', c: 'rtn fm i3', hidden: true, 'aria-live': 'polite' })),
+  D({ id: 'refPanePrev', c: 'f fc g6', hidden: true },
+    D('mct f fa',
+      B('bxs', '從鏡頭/片庫選', () => { S.prevPickOpen = !S.prevPickOpen; S.prevAddOpen = false; rPrev(); }, { id: 'togglePrevPickBtn' }),
+      B('bxs', '選本機 MP4/MOV', () => E.prevFileInput.click(), { id: 'addPrevFileBtn' }),
+      B('bxs', '貼 ID / URL', () => { S.prevAddOpen = !S.prevAddOpen; S.prevPickOpen = false; rPrev(); }, { id: 'togglePrevAddBtn' })),
+    D({ id: 'prevPicker', c: 'mpk f fc', hidden: true }),
+    D({ id: 'prevAddBox', c: 'madd f fc', hidden: true },
+      D('madd-row f fa',
+        L('prevAddMode', '來源類型'),
+        h('select', { id: 'prevAddMode', c: 'fld' },
+          opt('auto', '自動辨識', true), opt('video_id', 'video_id'),
+          opt('file_id', 'file_id'), opt('url', 'https:// URL')),
+        L('prevAddInput', '輸入續拍影片來源'),
+        h('input', {
+          id: 'prevAddInput', c: 'fld f1 mono', type: 'text',
+          placeholder: 'video_... / file-... / https://...mp4',
+          autocomplete: 'off', spellcheck: false,
+          onkeydown: (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              if (addVideoByInput(E.prevAddInput.value, E.prevAddMode.value, 'prev')) E.prevAddInput.value = '';
+            }
+          },
+        }),
+        B('bxs ba', '設定', () => {
+          if (addVideoByInput(E.prevAddInput.value, E.prevAddMode.value, 'prev')) E.prevAddInput.value = '';
+        }, { id: 'prevAddSubmitBtn' }))),
+    B('!rem w1 r1 b0 i2 tac', [
+      '設定原生續拍影片（', h('code', null, 'previous_video'), '）', h('br'),
+      SP('s11 i3', '由尾幀無縫續拍 · 劇本請寫 the previous video'),
+    ], () => { S.prevPickOpen = true; rPrev(); }, { id: 'prevEmpty' }),
+    D({ id: 'prevSlot', hidden: true }),
+    SP('s11 i3', '提示：與 @VideoN 合計上限 30s；輸入影片秒數同樣計費。'))),
   h("section", "dsec f fc",
   D("f fa fb g6 fw", D("stt i2 f fa g6", h("label", { htmlFor: "prompt" }, "鏡頭劇本"), SP({ id: "promptCount", c: "sct fm tn i3" }, "0 / 32000")),
   D("f fa g4",
@@ -1413,17 +3080,48 @@ const authM = M("authModal", "authModalTitle", "API 連線設定", [
  B("bdn bsm", "清除並忘記 Key", async () => {
  if (!(await askConfirm("清除並忘記 API Key", "確定清除 API Key、自訂代理位址、片庫暫存同日誌紀錄？", "徹底清除"))) return;
  Object.assign(S, { token: "", remember: false, verified: false, verifySig: null, baseUrl: DEFAULT_BASE_URL, ack: false, lib: [], libLoaded: false, libCursor: null, libMore: false, libSel: {}, posters: {}, logs: [], logTrunc: false, logDirty: true, taste: { picks: [], notes: [] }, genieProps: [], genieSel: 0, genieAckOrigin: "" });
+ const oldV = S.videos.slice(), oldA = S.audios.slice(), oldP = S.prevVideo;
+ S.videos = []; S.audios = []; S.prevVideo = null; S.refTab = 'image';
+ oldV.forEach(maybeRevokeBlob); oldA.forEach(maybeRevokeBlob); if (oldP) maybeRevokeBlob(oldP);
  E.tokenInput.value = ""; E.rememberCheck.checked = false; E.baseInput.value = DEFAULT_BASE_URL; E.genieBaseInput.value = ""; E.genieKeyInput.value = ""; if (draftTimer) { clearTimeout(draftTimer); draftTimer = null; }
  const [r1, r2, r3, r4] = [ls.d(K.tok), ls.d(K.base), ls.d(K.draft), ls.d(K.taste)]; await Promise.all([idb(idbD, "refs", "clr"), idb(idbP, "posters", "clr")]);
- uAuth(); rLib(); uGenieTaste(); closeDlg(E.authModal); const bad = !r1.ok || !r2.ok || !r3.ok || !r4.ok;
+ uAuth(); syncAllMedia(); rLib(); uGenieTaste(); closeDlg(E.authModal); const bad = !r1.ok || !r2.ok || !r3.ok || !r4.ok;
  toast(bad ? "記憶體已清，但瀏覽器阻擋清除本地儲存" : "已徹底清除 API Key 同暫存", bad ? "warn" : "ok");
  }, { id: "forgetTokenBtn" }),
  D("mfr f g8", B("", "驗證連線", testConn, { id: "testConnBtn" }), B("ba", "儲存並關閉", saveAuthM, { id: "saveAuthBtn" }))
 ]);
 const confM = M("confirmModal", "confirmTitle", "請確認操作", h("p", { id: "confirmBody", c: "fht s12 i2" }),
  D("mfr f g8", B("", "取消", () => finishConfirm(false), { id: "confirmNoBtn" }), B("ba", "確認", () => finishConfirm(true), { id: "confirmYesBtn" })), "ms2");
-const lbM = M("lightboxModal", "lightboxTitle", "@Image1", [D("lbs bd r1 f fa fj ov", h("img", { id: "lightboxImg", alt: "" })), D({ id: "lightboxMeta", c: "lbm f fw g12 i2" })],
- [B("bdn", "移除此圖片", () => { const i = S.lbIdx; closeDlg(E.lightboxModal, true); if (i >= 0) removeRef(i); }, { id: "lightboxRmBtn" }), D("mfr f g8", B("ba", "插入標籤到劇本", () => { const i = S.lbIdx; closeDlg(E.lightboxModal); if (i >= 0) insAt(E.prompt, `@Image${i + 1}`, true); }, { id: "lightboxInsertBtn" }))], "mlg");
+const lbM = M("lightboxModal", "lightboxTitle", "@Image1", [
+  D("lbs bd r1 f fa fj ov",
+    h("img", { id: "lightboxImg", alt: "" }),
+    h('video', { id: 'lightboxVideo', controls: true, playsInline: true, preload: 'metadata', hidden: true }),
+    h('audio', { id: 'lightboxAudio', controls: true, preload: 'metadata', hidden: true }),
+    SP({ id: 'lightboxNote', c: 's12 i2 tac', hidden: true, s: { padding: '24px' } })),
+  D({ id: "lightboxMeta", c: "lbm f fw g12 i2" }),
+  D({ id: 'lightboxFfBox', c: 'ffbox f fc', hidden: true },
+    D('f fa fb g6',
+      SP('s11 bold', '建議轉檔指令（24fps · 720p · 移除旋轉）'),
+      B('bxs', '複製轉檔指令', () => copyTxt(E.lightboxFfCmd.textContent, 'ffmpeg 指令'), { id: 'copyFfmpegBtn' })),
+    h('pre', { id: 'lightboxFfCmd', c: 'ffcmd' })),
+],
+ [B("bdn", "移除此圖片", () => {
+   const i = S.lbIdx;
+   const k = S.lbKind;
+   closeDlg(E.lightboxModal, true);
+   if (k === 'prev') clearPrevVideo();
+   else if (k === 'video' && i >= 0) removeVid(i);
+   else if (k === 'audio' && i >= 0) removeAud(i);
+   else if (i >= 0) removeRef(i);
+ }, { id: "lightboxRmBtn" }), D("mfr f g8", B("ba", "插入標籤到劇本", () => {
+   const i = S.lbIdx;
+   const k = S.lbKind;
+   closeDlg(E.lightboxModal);
+   if (k === 'prev') insAt(E.prompt, 'the previous video', true);
+   else if (k === 'video' && i >= 0) insAt(E.prompt, `@Video${i + 1}`, true);
+   else if (k === 'audio' && i >= 0) insAt(E.prompt, `@Audio${i + 1}`, true);
+   else if (i >= 0) insAt(E.prompt, `@Image${i + 1}`, true);
+ }, { id: "lightboxInsertBtn" }))], "mlg");
 const expM = M("promptExpandModal", "promptExpandTitle", ["展開劇本編輯器 · ", SP({ id: "expandCount", c: "ecl mono i2" }, "0 / 32000")], [
  D("pes exs rel r1 bd b0 ov", D({ id: "expandBackdrop", c: "pbd ins ov pe0", ah: "true" }), L("promptExpandTa", "展開劇本內容"), h("textarea", { id: "promptExpandTa", c: "rel dbk", maxLength: 32000, "aria-controls": "atPopup", "aria-expanded": "false", placeholder: "喺度暢快撰寫長篇分鏡、時間碼段落同音效描述…" })),
  D({ id: "expandTagBar", c: "tgb f fw g4 fa", "aria-live": "polite" })
@@ -1431,12 +3129,24 @@ const expM = M("promptExpandModal", "promptExpandTitle", ["展開劇本編輯器
 const kbdM = M("shortcutsModal", "shortcutsTitle", "鍵盤快捷鍵", D({ id: "kbdList", c: "f fc g6" }), D("mfr f g8", B("ba", "明白", () => closeDlg(E.shortcutsModal))));
 const G_DIR_SCHEMA = { type: "json_schema", json_schema: { name: "genie_directions", strict: true, schema: { type: "object", additionalProperties: false, required: ["proposals"], properties: { proposals: { type: "array", items: { type: "object", additionalProperties: false, required: ["kind", "title", "rationale", "ratio", "duration", "shot_prompt", "keyframe_prompt", "sound_note"], properties: { kind: { type: "string", enum: ["aligned", "wildcard"] }, title: { type: "string" }, rationale: { type: "string" }, ratio: { type: "string", enum: ["16:9", "9:16", "21:9", "4:3", "3:4", "1:1"] }, duration: { type: "integer" }, shot_prompt: { type: "string" }, keyframe_prompt: { type: "string" }, sound_note: { type: "string" } } } } } } } };
 const G_PATCH_SCHEMA = { type: "json_schema", json_schema: { name: "genie_patch", strict: true, schema: { type: "object", additionalProperties: false, required: ["rationale", "ratio", "duration", "shot_prompt", "keyframe_prompt", "sound_note"], properties: { rationale: { type: "string" }, ratio: { type: "string", enum: ["16:9", "9:16", "21:9", "4:3", "3:4", "1:1"] }, duration: { type: "integer" }, shot_prompt: { type: "string" }, keyframe_prompt: { type: "string" }, sound_note: { type: "string" } } } } };
-const G_SYS = "You are a concise cinema director for Meta muse-video-2.0. Return ONLY valid JSON matching the schema. Write shot_prompt in Traditional Chinese (HK natural tone) as a 50-90 word POSITIVE director shot-list: [Setting/Lighting] + [Characters & Actions] + [\"Dialogue\" if any] + [Camera movement] + [Sound cues]. NEVER include negative-prompt lists or words like 避免/不要/avoid/do not/negative prompt; describe clean stability positively (e.g., 畫面穩定清晰、純環境音、無配樂無螢幕文字). Keep keyframe_prompt as a concise English visual still prompt leaving room for motion, zero text overlays. When reference images exist, bind characters as Name from @Image1 etc. Produce exactly 3 proposals: #1 kind='aligned', #2 kind='aligned' (distinct mood/lens), #3 kind='wildcard' (unexpected counter-intuitive yet cinematic twist).";
+const G_SYS = "You are a concise cinema director for Meta muse-video-2.0. Return ONLY valid JSON matching the schema. Write shot_prompt in Traditional Chinese (HK natural tone) as a 50-90 word POSITIVE director shot-list: [Setting/Lighting] + [Characters & Actions] + [\"Dialogue\" if any] + [Camera movement] + [Sound cues]. NEVER include negative-prompt lists or words like 避免/不要/avoid/do not/negative prompt; describe clean stability positively (e.g., 畫面穩定清晰、純環境音、無配樂無螢幕文字). Keep keyframe_prompt as a concise English visual still prompt leaving room for motion, zero text overlays. When reference images exist, bind characters as Name from @Image1 etc. When reference videos exist, keep exact @Video1/@Video2 tags and specify what to edit vs preserve. When reference audios exist, keep exact @Audio1/@Audio2 tags for voice or music. When previous_video is set, refer to it explicitly as \"the previous video\" and describe only what happens next. Produce exactly 3 proposals: #1 kind='aligned', #2 kind='aligned' (distinct mood/lens), #3 kind='wildcard' (unexpected counter-intuitive yet cinematic twist).";
 const sniffMime = (b64) => b64.startsWith("iVBOR") ? "image/png" : b64.startsWith("/9j/") ? "image/jpeg" : b64.startsWith("R0lGOD") ? "image/gif" : "image/webp";
 const parseJsonTxt = (raw) => JSON.parse(String(raw || "{}").trim().replace(/^```(?:json)?\s*|\s*```$/g, ""));
 const setGStat = (tx, cls = "") => { E.genieStat.hidden = !tx; E.genieStat.className = `gns ${cls}`.trim(); E.genieStat.textContent = tx || ""; };
 const uGenieTaste = () => { const n = S.taste.picks.length; E.genieTasteMeta.textContent = `本地品味記憶：${n} 筆`; E.genieClearTasteBtn.hidden = !n; };
-const openGenie = () => { uGenieTaste(); E.genieModelSel.value = S.genieModel; rGenieCards(); openDlg(E.genieModal, E.genieIdea); };
+const uGenieCtx = () => {
+  const parts = [];
+  if (S.images.length) parts.push(`@Image1–${S.images.length}`);
+  if (S.videos.length) parts.push(`@Video1–${S.videos.length}`);
+  if (S.audios.length) parts.push(`@Audio1–${S.audios.length}`);
+  if (S.prevVideo) parts.push('previous_video');
+  E.genieMediaCtx.hidden = !parts.length;
+  if (parts.length) {
+    E.genieMediaCtx.textContent = `已偵測素材：${parts.join(' · ')}`
+      + (allInVideos().length ? '（輸入影片秒數同樣計費）' : '');
+  }
+};
+const openGenie = () => { uGenieTaste(); uGenieCtx(); E.genieModelSel.value = S.genieModel; rGenieCards(); openDlg(E.genieModal, E.genieIdea); };
 const genieApi = async (path, o = {}) => {
  const customB = E.genieBaseInput.value.trim(), rawB = customB || S.baseUrl, v = validateBaseUrl(rawB);
  if (!v.ok) throw new Error(v.reason);
@@ -1484,9 +3194,16 @@ const probeGenieModels = async () => {
 const runGenieBrain = async () => {
  if (S.genieBusy) return;
  const idea = E.genieIdea.value.trim(), facts = E.genieFacts.value.trim().slice(0, 8000);
- if (!idea && !facts && !S.images.length) return setGStat("請先輸入一句模糊感覺、硬事實小卡，或加入分鏡參考圖。", "warn");
+ const hasAnyMedia = S.images.length || S.videos.length || S.audios.length || S.prevVideo;
+ if (!idea && !facts && !hasAnyMedia) return setGStat("請先輸入一句模糊感覺、硬事實小卡，或加入圖片／影片／音訊／續拍素材。", "warn");
  const tasteSum = S.taste.picks.slice(0, 6).map((x) => `${x.kind}:${x.ratio}/${x.duration}s ${x.title}`).join(" | ");
- const uParts = [{ type: "text", text: `User fuzzy idea: ${idea || "(infer purely from attached reference image(s))"}\nHard facts card (optional): ${facts || "(none)"}\nCurrent ref count: ${S.images.length}\nRecent local taste picks (avoid blindly repeating): ${tasteSum || "(none)"}\nReturn 3 proposals: 2 aligned + 1 wildcard.` }];
+ const mediaLines = [
+   `Current ref images: ${S.images.length}`,
+   S.videos.length ? `Reference videos (@Video1..@Video${S.videos.length}): ${S.videos.map((v, i) => `@Video${i + 1}=${v.name} (${fmtVidSpec(v)})`).join('; ')}` : '',
+   S.audios.length ? `Reference audios (@Audio1..@Audio${S.audios.length}): ${S.audios.map((a, i) => `@Audio${i + 1}=${a.name}`).join('; ')}` : '',
+   S.prevVideo ? `previous_video is SET (${S.prevVideo.name}); refer to it as "the previous video" and describe only what happens next.` : '',
+ ].filter(Boolean).join('\n');
+ const uParts = [{ type: "text", text: `User fuzzy idea: ${idea || "(infer purely from attached reference media)"}\nHard facts card (optional): ${facts || "(none)"}\n${mediaLines}\nRecent local taste picks (avoid blindly repeating): ${tasteSum || "(none)"}\nReturn 3 proposals: 2 aligned + 1 wildcard.` }];
  const refs = S.images.slice(0, 4);
  refs.forEach((im) => uParts.push({ type: "image_url", image_url: { url: im.thumbUrl || im.dataUrl } }));
  const model = E.genieModelSel.value || S.genieModel; S.genieModel = model;
@@ -1580,6 +3297,7 @@ const genieM = M("genieModal", "genieModalTitle", "✦ 神燈直覺導演（單�
   D("f fa g6 fw", L("genieModelSel", "推理模型"), h("select", { id: "genieModelSel", c: "fld", onchange: (e) => (S.genieModel = e.target.value) }, opt("muse-ember-1.1", "muse-ember-1.1", true), opt("muse-spark-1.3", "muse-spark-1.3")),
    B("bxs", "偵測模型（零費用）", probeGenieModels, { id: "genieProbeBtn" })),
   D("f fa g6", SP({ id: "genieTasteMeta", c: "fm i3" }, "本地品味記憶：0 筆"), B("bxs bg", "清除記憶", () => { S.taste = { picks: [], notes: [] }; ls.d(K.taste); uGenieTaste(); toast("已清除本地品味記憶"); }, { id: "genieClearTasteBtn", hidden: true }))),
+ D({ id: 'genieMediaCtx', c: 'mctx', hidden: true }),
  h("textarea", { id: "genieIdea", c: "fld gnm w1", maxLength: 2000, placeholder: "隨口講一句感覺（例如：凌晨三點旺角落完雨，孤獨但最後有少少希望），或留空直接讀取現有分鏡參考圖…" }),
  h("details", "adv bd r1 b0", h("summary", null, "推理大腦設定（選填：預設沿用上方 Meta Key；若遇 Muse Code 訂閱限制可改填獨立 PAYG Key 或本機 Ollama）"),
   D("f fc g6",
@@ -1647,7 +3365,7 @@ E.templateMenu.replaceChildren(...TEMPLATES.map(([tt, sb, r, d, tx]) => B("!tmi 
 E.fpsSelect.value = String(S.fps); E.volRange.value = String(S.volume); E.playerVideo.volume = S.volume / 100; E.playerVideo.muted = S.muted;
 E.stayOnComposeCheck.checked = S.stay; E.autoSyncTagsCheck.checked = S.syncTags; E.durationRange.value = String(S.duration);
 E.ratioMeta.textContent = `${getR(S.ratio).w}×${getR(S.ratio).h}`;
-uDurUI(); uMute(); syncG(); uAuth(); onPrIn(); rRefs(); rFilm(); rStage(); syncUndo();
+uDurUI(); uMute(); syncG(); uAuth(); onPrIn(); syncAllMedia(); rFilm(); rStage(); syncUndo();
 openIdb("muse_video_posters_db", "posters").then(async (db) => { idbP = db; Object.entries(await idb(db, "posters", "all")).forEach(([k, v]) => (S.posters[k] ||= v)); if (S.view === "library" && S.libLoaded) rLib(); });
 openIdb("muse_video_draft_db", "refs").then(async (db) => { idbD = db; const sv2 = await idb(db, "refs", "get", "current"); if (!Array.isArray(sv2) || !sv2.length || S.images.length) return; sv2.forEach((r) => { const sz = r?.size || (r?.dataUrl ? Math.round(r.dataUrl.length * 0.75) : 0); if (r?.dataUrl && S.images.length < MAX_IMG && totB() + sz <= MAX_TOT_B) S.images.push({ id: ++imgSeq, ...r, size: sz, thumbUrl: r.thumbUrl || null }); }); syncRef(); });
 })();
