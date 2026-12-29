@@ -1,0 +1,37 @@
+{
+  "name": "muse-video-2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev --host 127.0.0.1 --port 8787",
+    "build": "nuxt build",
+    "build:node": "NITRO_PRESET=node-server nuxt build",
+    "build:mcp": "node mcp/build.mjs",
+    "mcp": "node dist/mcp-stdio.mjs",
+    "preview": "npx wrangler dev",
+    "deploy": "nuxt build && wrangler deploy",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@ffmpeg/ffmpeg": "^0.13.0",
+    "@ffmpeg/util": "^0.13.0",
+    "nuxt": "^4",
+    "vue": "^3"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.8",
+    "vitest": "^4.1.0",
+    "vue-tsc": "^3",
+    "wrangler": "^4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
+  }
+}

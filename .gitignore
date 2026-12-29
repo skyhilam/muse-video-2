@@ -2,7 +2,15 @@
 *.log
 .env
 .env.*
+.dev.vars
 node_modules/
+.nuxt/
+.output/
+.nitro/
+.cache/
 .wrangler/
+dist/
 __pycache__/
 *.pyc
+
+.compare-samples/
