@@ -93,7 +93,7 @@ npx wrangler deploy
 ### Cloudflare Workers 運行特性
 1. **內建免 CORS 同源 BYOK 代理（`/api/meta/v1`）**：
    - 前端連線設定預設勾選「使用內建同源代理（`/api/meta/v1`，免 CORS）」，亦可一鍵切換為官方直連 `https://api.meta.ai/v1` 或自訂代理。
-   - 嚴格限制 HTTP 方法（`GET` / `POST` / `OPTIONS`）與 Meta API 白名單路徑（`/v1/models`、`chat/completions`、`images/generations`、`files`、`videos`），強制檢查 `Authorization: Bearer` 並以 `redirect: 'manual'` 防止 3xx 轉跳洩漏金鑰；完整串流支援 multipart `/v1/files` 上傳與 `/v1/videos/:id/content` 二進位影片下載。
+   - 嚴格限制 HTTP 方法（`GET` / `POST` / `OPTIONS`）與 Meta API 白名單路徑（`/v1/models`、`chat/completions`、`images/generations`、`images/edits`、`files`、`videos`），強制檢查 `Authorization: Bearer` 並以 `redirect: 'manual'` 防止 3xx 轉跳洩漏金鑰；完整串流支援 multipart `/v1/files` 上傳與 `/v1/videos/:id/content` 二進位影片下載。
 2. **瀏覽器端 FFmpeg.wasm 自動轉檔（嚴格 24/1 CFR + 48kHz 整段音軌）**：
    - 單執行緒 `@ffmpeg/core@0.13.0`（約 31 MiB `.wasm`）絕不打包進 Static Assets（完全符合 Cloudflare Workers 單檔 25 MiB 限制），而是在首次需要轉檔時由瀏覽器透過 `toBlobURL` 按需自 jsDelivr／unpkg 載入。
    - 燈箱內按「⚡ 一鍵自動轉 MP4」即可於瀏覽器內執行兩段式轉檔（Step 1 `24/1` CFR 720p 視訊 + 純 TS `parseMp4Buffer` 讀取確切影格數 -> Step 2 `-c:v copy` 補齊 `nb_frames × 2000` 樣本 48kHz 立體聲 AAC 音軌）。
@@ -106,7 +106,7 @@ npx wrangler deploy
 
 本專案內建零外部依賴、100% 純 TypeScript 的 **MCP 2025-03-26 Server**，同時提供 **本機 `stdio` CLI** 與 **遠端 Streamable HTTP（`/api/mcp`）** 雙傳輸模式（亦可於 Web 介面的「API 設定 → `🔌 連接 MCP Agent`」或快捷鍵 `?` 視窗一鍵複製設定 JSON）。
 
-### 1. 本機 `stdio` CLI（完整 18 個工具，含本機 FFmpeg 與 yt-dlp）
+### 1. 本機 `stdio` CLI（完整 19 個工具，含本機 FFmpeg 與 yt-dlp）
 
 先打包為零執行期依賴的單檔 ESM（啟動約 20ms）：
 
@@ -176,7 +176,7 @@ MCP 客戶端設定範例（Cursor / Antigravity / Claude Code / Claude Desktop�
 | `muse_upload_file` | 上傳媒體至 Meta `POST /v1/files`（HTTP 僅限 `data_base64` ≤ 24 MiB；stdio 另支援本機 `file_path`） |
 | `muse_analyze_motion` | 雙 Key AI 睇片關鍵幀分析（優先以本次上傳造型圖鎖定畫風與角色人設；`script_only_i2v` 自動去除 `@Video`） |
 
-#### 💻 10 個本機原生媒體工具（僅本機 `stdio`）
+#### 💻 11 個本機原生媒體工具（僅本機 `stdio`）
 
 | 工具名稱 | 說明 |
 | --- | --- |
@@ -190,6 +190,7 @@ MCP 客戶端設定範例（Cursor / Antigravity / Claude Code / Claude Desktop�
 | `muse_compare_clips` | 原片（`REF`）vs 1–2 段成片（`GEN A` / `GEN B`）按時間間隔多幀並排對比長圖＋時長／FPS／解像度／平均與峰值音量 dB／爆音樣本報告（Web 介面亦可由頂欄 `對比` 或放映室 `🆚 對比` 直接使用） |
 | `muse_cut_and_check` | 保留原解像度／幀率／原聲之硬切與自檢報告（零淡出零配樂、證據幀與 contact sheet、可選本機日文 faster-whisper ASR、永不覆蓋源檔） |
 | `muse_burn_subtitles` | 以 ImageMagick 渲染繁體中文（上）＋英文（下）高對比雙語字幕 PNG 並透過 ffmpeg `overlay` 燒錄（免 libass/drawtext）；優先使用明確 `cues` 時間軸，缺省時僅在本機 `faster-whisper` 可用時採用 ASR 時間（否則報錯不估時）；保留原解像度／片長與無損 copy 原音訊，預設避開 Reels 底部 UI 安全區（`lower` / `upper`）且絕不覆蓋源檔 |
+| `muse_generate_styling` | 透過 Meta `muse-image-2.0` **`POST /v1/images/edits`**（註：`POST /v1/images/generations` 僅支援純文字生圖，不接受參考圖）生成單張造型定裝圖；固定參考圖順序為 `@Image1` = `styling_reference_image`（服裝／造型參考，必填）、`@Image2` = `face_baseline_image`（臉部基準，選填）、`@Image3` = `bust_baseline_image`（半身／身形基準，選填；若未提供臉部基準則作為 `@Image2`）；支援 `9:16`（預設 `720x1280`）、`16:9`、`1:1`、`3:4`、`4:3`、`21:9`，遇 `403 client_attestation_denied` 自動以 `MUSE_GENIE_API_KEY`（限官方 `api.meta.ai`）重試一次，自動偵測真實 `png`/`jpeg`/`webp` 格式與寬高，建立父目錄並預設拒絕覆蓋既有檔案（`overwrite: false`）與輸入參考圖 |
 
 #### 📚 內建 MCP Resources（3）與 Prompts（2）
 

@@ -3,8 +3,8 @@
  *
  * CRITICAL: ZERO top-level `node:*` imports so `NITRO_PRESET=cloudflare_module`
  * bundles and runs cleanly on Cloudflare Workers with zero `workerd` crashes.
- * Local native media tools (10 tools) are registered ONLY on `stdio` + Node runtime
- * and lazily import `./native-media`, `./clip-compare`, `./cut-and-check`, `./burn-subtitles`, and Node built-ins via `./runtime`.
+ * Local native media tools (11 tools) are registered ONLY on `stdio` + Node runtime
+ * and lazily import `./native-media`, `./clip-compare`, `./cut-and-check`, `./burn-subtitles`, `./generate-styling`, and Node built-ins via `./runtime`.
  */
 
 import {
@@ -891,7 +891,7 @@ async function createLocalFileBlobSliceable(filePath: string): Promise<BlobSlice
 /**
  * Create the full Muse Video 2.0 MCP dispatcher.
  * - `http` (Cloudflare Workers or Node HTTP): 8 cloud-safe tools + 3 resources + 2 prompts.
- * - `stdio` (Local Node CLI): all 18 tools (8 cloud + 10 native FFmpeg/yt-dlp tools) + 3 resources + 2 prompts.
+ * - `stdio` (Local Node CLI): all 19 tools (8 cloud + 11 local stdio tools) + 3 resources + 2 prompts.
  */
 export function createMuseMcpDispatcher(
   transport: McpTransportMode,
@@ -1328,7 +1328,7 @@ export function createMuseMcpDispatcher(
     },
   })
 
-  // --- Local-only Native Media Tools (9..17): registered ONLY on stdio + Node ---
+  // --- Local-only Native Media & Local-Write Tools (9..19): registered ONLY on stdio + Node ---
   if (enableLocalTools) {
     // --- Tool 9: muse_inspect_media ---
     tools.push({
@@ -2266,6 +2266,302 @@ export function createMuseMcpDispatcher(
         return mcpTextResult(result)
       },
     })
+
+    // --- Tool 19: muse_generate_styling ---
+    tools.push({
+      definition: {
+        name: 'muse_generate_styling',
+        description:
+          'Generate ONE styling still image using Meta muse-image-2.0 via POST /v1/images/edits (note: POST /v1/images/generations is text-to-image only and does not accept reference images). ' +
+          'Reference images are sent in exact stable order so prompts can refer to Image 1 / @Image1, Image 2 / @Image2, Image 3 / @Image3: ' +
+          '@Image1 (Image 1) = styling_reference_image (required clothing/styling reference); ' +
+          '@Image2 (Image 2) = face_baseline_image (optional face/character baseline); ' +
+          '@Image3 (Image 3) = bust_baseline_image (optional bust/body baseline; if face_baseline_image is omitted and bust_baseline_image is supplied, bust_baseline_image is sent as @Image2). ' +
+          'Accepts local file paths (stdio), data:image/... URLs, or public https:// URLs; defaults to aspect_ratio "9:16" (720x1280) and model "muse-image-2.0". ' +
+          'Retries once with MUSE_GENIE_API_KEY on 403 client_attestation_denied when configured for api.meta.ai. ' +
+          'Detects real output format (png/jpeg/webp) and dimensions from image bytes, creates parent directories, and never overwrites an existing file unless overwrite=true (never overwrites a supplied local input reference image).',
+        annotations: {
+          title: 'Generate Styling Still Image',
+          readOnlyHint: false,
+          destructiveHint: false,
+          idempotentHint: false,
+          openWorldHint: true,
+        },
+        inputSchema: {
+          type: 'object',
+          properties: {
+            prompt: {
+              type: 'string',
+              description:
+                'Styling prompt. Refer to supplied reference images in order as @Image1 (styling_reference_image), @Image2 (face_baseline_image, or bust_baseline_image if face_baseline_image is omitted), @Image3 (bust_baseline_image when both baselines are supplied).',
+            },
+            styling_reference_image: {
+              type: 'string',
+              description:
+                'Required clothing/styling reference image (@Image1): local file path (stdio), data:image/... URL, or public https:// URL.',
+            },
+            face_baseline_image: {
+              type: 'string',
+              description:
+                'Optional character face baseline image (@Image2 when supplied): local file path (stdio), data:image/... URL, or public https:// URL.',
+            },
+            bust_baseline_image: {
+              type: 'string',
+              description:
+                'Optional character bust/body baseline image (@Image3 when face_baseline_image is also supplied, otherwise @Image2): local file path (stdio), data:image/... URL, or public https:// URL.',
+            },
+            aspect_ratio: {
+              type: 'string',
+              enum: ['9:16', '16:9', '1:1', '3:4', '4:3', '21:9'],
+              description: 'Target aspect ratio (default "9:16" -> 720x1280). Maps to muse-image-2.0 compatible pixel sizes.',
+            },
+            output_path: {
+              type: 'string',
+              description: 'Required local path to write the generated image. Parent directories are created automatically. Fails if file already exists unless overwrite=true.',
+            },
+            overwrite: {
+              type: 'boolean',
+              description: 'Allow overwriting an existing output_path (default false; never allows overwriting a supplied local reference image).',
+            },
+            model: {
+              type: 'string',
+              description: 'Image generation model ID (default "muse-image-2.0").',
+            },
+          },
+          required: ['prompt', 'styling_reference_image', 'output_path'],
+          additionalProperties: false,
+        },
+      },
+      async handler(args, ctx) {
+        const prompt = typeof args.prompt === 'string' ? args.prompt.trim() : ''
+        if (!prompt) {
+          return mcpTextResult({ error: 'prompt 為必填非空字串。' }, { isError: true })
+        }
+
+        const stylingRefRaw =
+          typeof args.styling_reference_image === 'string' ? args.styling_reference_image.trim() : ''
+        if (!stylingRefRaw) {
+          return mcpTextResult({ error: 'styling_reference_image 為必填非空字串。' }, { isError: true })
+        }
+
+        const outputPathRaw = typeof args.output_path === 'string' ? args.output_path.trim() : ''
+        if (!outputPathRaw) {
+          return mcpTextResult({ error: 'output_path 為必填非空字串。' }, { isError: true })
+        }
+
+        if (
+          args.face_baseline_image !== undefined &&
+          args.face_baseline_image !== null &&
+          typeof args.face_baseline_image !== 'string'
+        ) {
+          return mcpTextResult({ error: 'face_baseline_image 必須為字串。' }, { isError: true })
+        }
+        const faceBaselineRaw =
+          typeof args.face_baseline_image === 'string' ? args.face_baseline_image.trim() : ''
+
+        if (
+          args.bust_baseline_image !== undefined &&
+          args.bust_baseline_image !== null &&
+          typeof args.bust_baseline_image !== 'string'
+        ) {
+          return mcpTextResult({ error: 'bust_baseline_image 必須為字串。' }, { isError: true })
+        }
+        const bustBaselineRaw =
+          typeof args.bust_baseline_image === 'string' ? args.bust_baseline_image.trim() : ''
+
+        if (
+          args.aspect_ratio !== undefined &&
+          args.aspect_ratio !== null &&
+          typeof args.aspect_ratio !== 'string'
+        ) {
+          return mcpTextResult({ error: 'aspect_ratio 必須為字串。' }, { isError: true })
+        }
+
+        if (
+          args.overwrite !== undefined &&
+          args.overwrite !== null &&
+          typeof args.overwrite !== 'boolean'
+        ) {
+          return mcpTextResult({ error: 'overwrite 必須為布林值。' }, { isError: true })
+        }
+        const overwrite = args.overwrite === true
+
+        const {
+          DEFAULT_STYLING_ASPECT_RATIO,
+          DEFAULT_STYLING_IMAGE_MODEL,
+          decodeGeneratedImageBase64,
+          inspectImageBytes,
+          mapAspectRatioToSize,
+          preflightOutputPath,
+          writeGeneratedImageFile,
+        } = await import('./generate-styling')
+
+        const aspectRatioRaw =
+          typeof args.aspect_ratio === 'string' && args.aspect_ratio.trim()
+            ? args.aspect_ratio.trim()
+            : DEFAULT_STYLING_ASPECT_RATIO
+        const sizeSpec = mapAspectRatioToSize(aspectRatioRaw)
+
+        if (args.model !== undefined && args.model !== null && typeof args.model !== 'string') {
+          return mcpTextResult({ error: 'model 必須為非空字串。' }, { isError: true })
+        }
+        const model =
+          args.model === undefined || args.model === null
+            ? DEFAULT_STYLING_IMAGE_MODEL
+            : args.model.trim()
+        // eslint-disable-next-line no-control-regex
+        if (!model || /[\x00-\x1f\x7f]/.test(model)) {
+          return mcpTextResult({ error: 'model 必須為有效非空字串。' }, { isError: true })
+        }
+
+        const apiKey = requireMetaApiKey(ctx)
+
+        const orderedRefs: Array<{
+          role: 'styling_reference_image' | 'face_baseline_image' | 'bust_baseline_image'
+          raw: string
+        }> = [{ role: 'styling_reference_image', raw: stylingRefRaw }]
+        if (faceBaselineRaw) {
+          orderedRefs.push({ role: 'face_baseline_image', raw: faceBaselineRaw })
+        }
+        if (bustBaselineRaw) {
+          orderedRefs.push({ role: 'bust_baseline_image', raw: bustBaselineRaw })
+        }
+
+        const resolvedImages: Array<{ image_url: string }> = []
+        const localInputPaths: string[] = []
+        const orderEntries: Array<{
+          index: number
+          tag: string
+          role: 'styling_reference_image' | 'face_baseline_image' | 'bust_baseline_image'
+          source_type: 'data_url' | 'https_url' | 'local_file'
+        }> = []
+
+        for (let i = 0; i < orderedRefs.length; i += 1) {
+          const item = orderedRefs[i]!
+          const sourceType: 'data_url' | 'https_url' | 'local_file' = item.raw.startsWith('data:')
+            ? 'data_url'
+            : item.raw.startsWith('https://') || item.raw.startsWith('http://')
+              ? 'https_url'
+              : 'local_file'
+          const resolved = await resolveReferenceImage(item.raw, ctx)
+          resolvedImages.push(resolved)
+          if (sourceType === 'local_file') {
+            localInputPaths.push(item.raw)
+          }
+          orderEntries.push({
+            index: i + 1,
+            tag: `@Image${i + 1}`,
+            role: item.role,
+            source_type: sourceType,
+          })
+        }
+
+        // Pre-flight output path checks BEFORE making any paid Meta API request.
+        const absOutPath = await preflightOutputPath(outputPathRaw, overwrite, localInputPaths)
+
+        const wireBody = {
+          model,
+          prompt,
+          images: resolvedImages.map((img) => ({ image_url: img.image_url })),
+          size: sizeSpec.size,
+          n: 1,
+          response_format: 'b64_json',
+        }
+        const serializedBody = JSON.stringify(wireBody)
+
+        let res = await metaApiFetch(
+          '/v1/images/edits',
+          '',
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: serializedBody,
+          },
+          apiKey,
+          fetchFn,
+        )
+        let body = await readJsonOrText(res)
+        let usedGenieFallback = false
+
+        const errObj = isPlainObject(body.error) ? body.error : null
+        const genieKey = String(ctx.genieApiKey ?? '').trim()
+        const rawGenieBase = String(ctx.genieBaseUrl ?? '').trim()
+        let genieTargetsOfficialMeta = !rawGenieBase
+        if (rawGenieBase) {
+          try {
+            genieTargetsOfficialMeta = new URL(rawGenieBase).origin === 'https://api.meta.ai'
+          } catch {
+            genieTargetsOfficialMeta = false
+          }
+        }
+
+        if (
+          !res.ok &&
+          res.status === 403 &&
+          errObj?.code === 'client_attestation_denied' &&
+          genieKey &&
+          genieKey !== apiKey &&
+          genieTargetsOfficialMeta
+        ) {
+          res = await metaApiFetch(
+            '/v1/images/edits',
+            '',
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: serializedBody,
+            },
+            genieKey,
+            fetchFn,
+          )
+          body = await readJsonOrText(res)
+          usedGenieFallback = true
+        }
+
+        if (!res.ok) {
+          return mcpTextResult(
+            { error: extractApiError(res.status, body), status: res.status },
+            { isError: true },
+          )
+        }
+
+        const dataArr = Array.isArray(body.data) ? body.data : []
+        const firstItem = isPlainObject(dataArr[0]) ? dataArr[0] : null
+        const b64 = typeof firstItem?.b64_json === 'string' ? firstItem.b64_json.trim() : ''
+        if (!b64) {
+          return mcpTextResult(
+            { error: 'Meta API 回應缺少 data[0].b64_json 圖片資料。' },
+            { isError: true },
+          )
+        }
+
+        const imageBytes = decodeGeneratedImageBase64(b64)
+        const detected = inspectImageBytes(imageBytes)
+        await writeGeneratedImageFile(absOutPath, imageBytes, overwrite)
+
+        return mcpTextResult({
+          tool: 'muse_generate_styling',
+          output_path: absOutPath,
+          bytes: imageBytes.byteLength,
+          width: detected.width,
+          height: detected.height,
+          format: detected.format,
+          mime_type: detected.mimeType,
+          model,
+          aspect_ratio: sizeSpec.aspectRatio,
+          size: sizeSpec.size,
+          endpoint: '/v1/images/edits',
+          used_genie_fallback: usedGenieFallback,
+          reference_images_supported: true,
+          reference_inputs: {
+            styling_reference_image: true,
+            face_baseline_image: Boolean(faceBaselineRaw),
+            bust_baseline_image: Boolean(bustBaselineRaw),
+          },
+          reference_image_order: orderEntries,
+        })
+      },
+    })
   }
 
   // Dynamic MCP Resource: muse://health
@@ -2318,6 +2614,7 @@ export function listMuseMcpToolNames(transport: McpTransportMode): string[] {
       'muse_compare_clips',
       'muse_cut_and_check',
       'muse_burn_subtitles',
+      'muse_generate_styling',
     ]
   }
   return cloudTools

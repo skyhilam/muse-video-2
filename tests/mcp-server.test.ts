@@ -171,6 +171,7 @@ describe('Remote Streamable HTTP MCP Endpoint (`/api/mcp` via `handleMcpHttpRequ
     expect(names).not.toContain('muse_compare_clips')
     expect(names).not.toContain('muse_cut_and_check')
     expect(names).not.toContain('muse_burn_subtitles')
+    expect(names).not.toContain('muse_generate_styling')
 
     // resources/read muse://health -> boolean auth only, NEVER leaks raw keys
     const secretMeta = 'LLM_super_secret_meta_key_99999'
@@ -727,7 +728,7 @@ describe('Local `stdio` MCP Server CLI (`node dist/mcp-stdio.mjs`)', () => {
     }
   })
 
-  it('runs real JSON-RPC 2.0 over stdin/stdout with 18 tools, resources, prompts, and real native FFmpeg tools', async () => {
+  it('runs real JSON-RPC 2.0 over stdin/stdout with 19 tools, resources, prompts, and real native FFmpeg tools', async () => {
     expect(ffmpegReady).toBe(true)
     const bundleStat = await stat(stdioBundlePath)
     expect(bundleStat.isFile()).toBe(true)
@@ -822,10 +823,10 @@ describe('Local `stdio` MCP Server CLI (`node dist/mcp-stdio.mjs`)', () => {
       const parseErr = await nextResponse()
       expect((parseErr.error as { code: number }).code).toBe(-32700)
 
-      // 4. tools/list -> exact 18 tools
+      // 4. tools/list -> exact 19 tools
       const listResp = await sendRpc({ jsonrpc: '2.0', id: 3, method: 'tools/list' })
       const toolNames = ((listResp.result as { tools: Array<{ name: string }> }).tools).map((t) => t.name)
-      expect(toolNames).toHaveLength(18)
+      expect(toolNames).toHaveLength(19)
       expect(toolNames).toContain('muse_health')
       expect(toolNames).toContain('muse_inspect_media')
       expect(toolNames).toContain('muse_resolve_video_url')
@@ -837,6 +838,7 @@ describe('Local `stdio` MCP Server CLI (`node dist/mcp-stdio.mjs`)', () => {
       expect(toolNames).toContain('muse_compare_clips')
       expect(toolNames).toContain('muse_cut_and_check')
       expect(toolNames).toContain('muse_burn_subtitles')
+      expect(toolNames).toContain('muse_generate_styling')
 
       // 5. resources/read (muse://specs/video-constraints + muse://health)
       const specResp = await sendRpc({
@@ -859,7 +861,7 @@ describe('Local `stdio` MCP Server CLI (`node dist/mcp-stdio.mjs`)', () => {
       expect(healthData.transport).toBe('stdio')
       expect(healthData.ffmpeg).toBe(true)
       expect(healthData.hasMetaKey).toBe(true)
-      expect(healthData.toolCount).toBe(18)
+      expect(healthData.toolCount).toBe(19)
 
       // 6. prompts/get
       const promptResp = await sendRpc({
@@ -882,7 +884,7 @@ describe('Local `stdio` MCP Server CLI (`node dist/mcp-stdio.mjs`)', () => {
         method: 'tools/call',
         params: { name: 'muse_health', arguments: {} },
       })
-      expect((healthTool.result as { structuredContent: { toolCount: number } }).structuredContent.toolCount).toBe(18)
+      expect((healthTool.result as { structuredContent: { toolCount: number } }).structuredContent.toolCount).toBe(19)
 
       const promptTool = await sendRpc({
         jsonrpc: '2.0',
@@ -1118,6 +1120,23 @@ describe('Local `stdio` MCP Server CLI (`node dist/mcp-stdio.mjs`)', () => {
         ).toBeLessThan(burnResult.structuredContent.cues[0]!.en_box.y)
         expect((await stat(burnResult.structuredContent.output_path)).isFile()).toBe(true)
       }
+
+      // 15. Real stdio: muse_generate_styling refuses to overwrite existing file (zero network/paid call)
+      const stylingGuardTool = await sendRpc({
+        jsonrpc: '2.0',
+        id: 17,
+        method: 'tools/call',
+        params: {
+          name: 'muse_generate_styling',
+          arguments: {
+            prompt: 'Dress @Image1 in studio light.',
+            styling_reference_image: TINY_PNG_DATA_URL,
+            output_path: srcClip,
+            overwrite: false,
+          },
+        },
+      })
+      expect((stylingGuardTool.result as { isError?: boolean }).isError).toBe(true)
     } finally {
       child.stdin.end()
       await new Promise<void>((resolveFn) => {

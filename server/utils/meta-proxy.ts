@@ -12,11 +12,12 @@ export const META_ALLOWED_METHODS = new Set(['GET', 'POST', 'OPTIONS'])
  * - /v1/models
  * - /v1/chat/completions
  * - /v1/images/generations
+ * - /v1/images/edits
  * - /v1/files, /v1/files/:id
  * - /v1/videos, /v1/videos/:id, /v1/videos/:id/content
  */
 export const META_ALLOWED_PATH_RE =
-  /^\/v1\/(?:models|chat\/completions|images\/generations|files(?:\/[A-Za-z0-9_-]+)?|videos(?:\/[A-Za-z0-9_-]+(?:\/content)?)?)$/
+  /^\/v1\/(?:models|chat\/completions|images\/(?:generations|edits)|files(?:\/[A-Za-z0-9_-]+)?|videos(?:\/[A-Za-z0-9_-]+(?:\/content)?)?)$/
 
 const BEARER_AUTH_RE = /^Bearer\s+[^\s\r\n]+$/i
 
