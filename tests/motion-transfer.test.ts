@@ -28,20 +28,7 @@ const FORBIDDEN_LIVE_ACTION_TERMS = [
   '寫實',
 ]
 
-const REQUIRED_25D_ANCHORS = [
-  '2.5D 厚塗插畫',
-  '銳利深色手繪線稿',
-  '插畫平塗',
-  '柔焦繪畫陰影',
-  '手繪筆觸',
-  '動畫鏡頭推進節奏',
-  '柔焦繪畫景深',
-  '手繪光暈',
-  '角色',
-  '服裝',
-  '背景',
-  '近景特寫',
-]
+const REQUIRED_STYLE_ANCHORS = ['忠於參考圖本身嘅媒介', '細緻材質', '角色', '服裝', '背景', '近景特寫']
 
 function assertNoNegativePhrasing(prompt: string): void {
   const lower = prompt.toLowerCase()
@@ -56,9 +43,9 @@ function assertNoForbiddenLiveActionTerms(prompt: string): void {
   }
 }
 
-function assert25DIllustrationAnchors(prompt: string): void {
-  for (const anchor of REQUIRED_25D_ANCHORS) {
-    expect(prompt, `prompt should contain 2.5D anchor "${anchor}"`).toContain(anchor)
+function assertReferenceStyleAnchors(prompt: string): void {
+  for (const anchor of REQUIRED_STYLE_ANCHORS) {
+    expect(prompt, `prompt should contain reference anchor "${anchor}"`).toContain(anchor)
   }
 }
 
@@ -118,10 +105,13 @@ describe('buildMotionTransferPrompt', () => {
       ...baseInput,
       characterPersona: '高冷威嚴、眼神銳利淡漠、舉止從容',
     })
-    expect(prompt).toContain('整體畫面全程鎖定 @Image1 嘅 2.5D 厚塗插畫風格，呈現銳利深色手繪線稿、插畫平塗、柔焦繪畫陰影與細膩手繪筆觸，由 @Image1 嘅角色「Luna」（銀白短髮、黑色皮褸、紅框眼鏡）演出，角色面貌、髮型髮絲、服裝造型與配件細節全部以 2.5D 厚塗插畫質感完整保留原圖畫風。')
+    expect(prompt).toContain('整體畫面全程鎖定 @Image1 嘅角色身份與造型；畫風：忠於參考圖本身嘅媒介、細緻材質、光影、色彩及輪廓，由 @Image1 嘅角色「Luna」（銀白短髮、黑色皮褸、紅框眼鏡）演出，角色面貌、髮型髮絲、服裝造型與配件細節全部準確完整保留。')
     expect(prompt).toContain('性格與神態定調為「高冷威嚴、眼神銳利淡漠、舉止從容」')
-    expect(prompt).toContain('只借鑑 @Video1 嘅身體律動節拍、走位編排、姿態轉換與動畫鏡頭推進節奏')
+    expect(prompt).toContain('只借鑑 @Video1 嘅身體律動節拍、走位編排、姿態轉換與鏡頭推進節奏')
     expect(prompt).toContain('忠於 @Image1')
+    expect(prompt).toContain('身份、髮型、服裝、背景、手持道具、文字及標誌均以 @Image1 或用戶明示設定為準')
+    expect(prompt).toContain('雙手自然維持參考圖嘅道具配置')
+    expect(prompt).toContain('表情與神態忠於角色本人')
     expect(prompt).not.toContain('神態起伏')
     expect(prompt).not.toContain('保留 @Video1 原有嘅背景場景')
     expect(prompt).not.toContain('取代')
@@ -131,7 +121,24 @@ describe('buildMotionTransferPrompt', () => {
     assertCleanTagSpacing(prompt)
     assertNoNegativePhrasing(prompt)
     assertNoForbiddenLiveActionTerms(prompt)
-    assert25DIllustrationAnchors(prompt)
+    assertReferenceStyleAnchors(prompt)
+  })
+
+  it('isolates each explicit visual preset from motion and avoids forcing coarse outlines', () => {
+    for (const transferMode of ['body_camera_only', 'script_only_i2v', 'full_performance'] as const) {
+      for (const [visualStyle, anchor] of [
+        ['preserve_reference', '忠於參考圖本身嘅媒介'],
+        ['photoreal', '真人寫實攝影質感'],
+        ['refined_2p5d', '精緻 2.5D 半寫實插畫'],
+        ['clean_anime', '細緻動漫插畫'],
+      ] as const) {
+        const prompt = buildMotionTransferPrompt({ ...baseInput, transferMode, visualStyle })
+        expect(prompt).toContain(anchor)
+        expect(prompt).not.toMatch(/銳利深色手繪線稿|插畫平塗|2.5D 厚塗/)
+        expect(prompt).toContain('角色身份與造型')
+        if (transferMode === 'script_only_i2v') expect(prompt).not.toMatch(/@Video/)
+      }
+    }
   })
 
   it('falls back to original portrait demeanor when body_camera_only has no explicit persona', () => {
@@ -141,7 +148,7 @@ describe('buildMotionTransferPrompt', () => {
     assertCleanTagSpacing(prompt)
     assertNoNegativePhrasing(prompt)
     assertNoForbiddenLiveActionTerms(prompt)
-    assert25DIllustrationAnchors(prompt)
+    assertReferenceStyleAnchors(prompt)
   })
 
   it('generates script_only_i2v pure Image-to-Video prompt with ZERO @Video1 occurrences', () => {
@@ -158,7 +165,7 @@ describe('buildMotionTransferPrompt', () => {
     })
     expect(prompt).not.toMatch(/@Video\d*/i)
     expect(prompt).not.toContain('@Audio1')
-    expect(prompt).toContain('整體畫面全程鎖定 @Image1 嘅 2.5D 厚塗插畫風格')
+    expect(prompt).toContain('整體畫面全程鎖定 @Image1 嘅角色身份與造型')
     expect(prompt).toContain('性格與神態定調為「冷靜克制、目光深邃」')
     expect(prompt).toContain('於 15 秒內')
     expect(prompt).toContain('緩慢抬手拂過衣領並微側身，動畫鏡頭平穩緩推')
@@ -167,7 +174,7 @@ describe('buildMotionTransferPrompt', () => {
     assertCleanTagSpacing(prompt)
     assertNoNegativePhrasing(prompt)
     assertNoForbiddenLiveActionTerms(prompt)
-    assert25DIllustrationAnchors(prompt)
+    assertReferenceStyleAnchors(prompt)
 
     // Even if user/summary text accidentally contains @Video1, script_only_i2v strips it
     const sanitized = buildMotionTransferPrompt({
@@ -181,7 +188,7 @@ describe('buildMotionTransferPrompt', () => {
     assertCleanTagSpacing(sanitized)
     assertNoNegativePhrasing(sanitized)
     assertNoForbiddenLiveActionTerms(sanitized)
-    assert25DIllustrationAnchors(sanitized)
+    assertReferenceStyleAnchors(sanitized)
   })
 
   it('supports full_performance mode keeping @Image1 master style lock with @Video1 full choreography & timing', () => {
@@ -190,14 +197,14 @@ describe('buildMotionTransferPrompt', () => {
       transferMode: 'full_performance',
       motionSummary: '正面節拍擺手並微側頭',
     })
-    expect(prompt).toContain('整體畫面全程鎖定 @Image1 嘅 2.5D 厚塗插畫風格')
-    expect(prompt).toContain('只參考 @Video1 嘅全身肢體動作、舞步編排、手勢節奏、神態起伏與動畫鏡頭推進節奏')
-    expect(prompt).toContain('空間構圖參考 @Video1 嘅景別佈局，並將背景、服裝光影、柔焦繪畫景深與手繪光暈完全以 @Image1 嘅 2.5D 厚塗插畫畫風、柔焦繪畫陰影與色彩基調重新統一繪製')
+    expect(prompt).toContain('整體畫面全程鎖定 @Image1 嘅角色身份與造型')
+    expect(prompt).toContain('只參考 @Video1 嘅全身肢體動作、舞步編排、手勢節奏、神態起伏與鏡頭推進節奏')
+    expect(prompt).toContain('空間構圖參考 @Video1 嘅景別佈局，並將背景、服裝光影完全以 @Image1 嘅選定畫風與色彩基調重新統一繪製')
     expect(prompt).not.toContain('保留 @Video1 原有嘅背景場景')
     assertCleanTagSpacing(prompt)
     assertNoNegativePhrasing(prompt)
     assertNoForbiddenLiveActionTerms(prompt)
-    assert25DIllustrationAnchors(prompt)
+    assertReferenceStyleAnchors(prompt)
   })
 
   it('falls back to scene ambient sound synced to @Video1 motion when original_audio has no extracted audio', () => {
@@ -213,7 +220,7 @@ describe('buildMotionTransferPrompt', () => {
     assertCleanTagSpacing(prompt)
     assertNoNegativePhrasing(prompt)
     assertNoForbiddenLiveActionTerms(prompt)
-    assert25DIllustrationAnchors(prompt)
+    assertReferenceStyleAnchors(prompt)
   })
 
   it('uses clean scene ambient audio without @Audio1 in motion_only mode', () => {
@@ -230,7 +237,7 @@ describe('buildMotionTransferPrompt', () => {
     assertCleanTagSpacing(prompt)
     assertNoNegativePhrasing(prompt)
     assertNoForbiddenLiveActionTerms(prompt)
-    assert25DIllustrationAnchors(prompt)
+    assertReferenceStyleAnchors(prompt)
   })
 
   it('binds @Audio1 in character_voice mode only when hasCharacterVoice is true', () => {
@@ -245,7 +252,7 @@ describe('buildMotionTransferPrompt', () => {
     assertCleanTagSpacing(withVoice)
     assertNoNegativePhrasing(withVoice)
     assertNoForbiddenLiveActionTerms(withVoice)
-    assert25DIllustrationAnchors(withVoice)
+    assertReferenceStyleAnchors(withVoice)
 
     const withoutVoice = buildMotionTransferPrompt({
       ...baseInput,
@@ -258,7 +265,7 @@ describe('buildMotionTransferPrompt', () => {
     assertCleanTagSpacing(withoutVoice)
     assertNoNegativePhrasing(withoutVoice)
     assertNoForbiddenLiveActionTerms(withoutVoice)
-    assert25DIllustrationAnchors(withoutVoice)
+    assertReferenceStyleAnchors(withoutVoice)
   })
 
   it('places character into customScene in @Image1 master style while preserving @Video1 motion', () => {
@@ -267,13 +274,13 @@ describe('buildMotionTransferPrompt', () => {
       sceneMode: 'custom_scene',
       customScene: '賽博龐克雨夜霓虹街頭，濕漉地面倒影',
     })
-    expect(prompt).toContain('背景與空間層次以 @Image1 嘅 2.5D 厚塗插畫、插畫平塗與手繪光暈設定於「賽博龐克雨夜霓虹街頭，濕漉地面倒影」')
-    expect(prompt).toContain('嚴格維持 @Video1 嘅身體走位與動畫鏡頭推進節奏')
+    expect(prompt).toContain('背景與空間層次以 @Image1 嘅選定畫風與色彩設定於「賽博龐克雨夜霓虹街頭，濕漉地面倒影」')
+    expect(prompt).toContain('嚴格維持 @Video1 嘅身體走位與鏡頭推進節奏')
     expect(prompt).not.toContain('保留 @Video1 原有嘅背景場景')
     assertCleanTagSpacing(prompt)
     assertNoNegativePhrasing(prompt)
     assertNoForbiddenLiveActionTerms(prompt)
-    assert25DIllustrationAnchors(prompt)
+    assertReferenceStyleAnchors(prompt)
   })
 
   it('falls back gracefully to image-dominant world wording when custom_scene is blank', () => {
@@ -282,12 +289,12 @@ describe('buildMotionTransferPrompt', () => {
       sceneMode: 'custom_scene',
       customScene: '   ',
     })
-    expect(prompt).toContain('以 @Image1 嘅 2.5D 厚塗插畫世界觀、插畫平塗、柔焦繪畫景深與手繪光暈獨立繪製')
+    expect(prompt).toContain('以 @Image1 嘅選定畫風與原圖環境獨立繪製')
     expect(prompt).not.toContain('保留 @Video1 原有嘅背景場景')
     assertCleanTagSpacing(prompt)
     assertNoNegativePhrasing(prompt)
     assertNoForbiddenLiveActionTerms(prompt)
-    assert25DIllustrationAnchors(prompt)
+    assertReferenceStyleAnchors(prompt)
   })
 
   it('binds multiple space-separated @Image tags when imageCount > 1', () => {
@@ -300,7 +307,7 @@ describe('buildMotionTransferPrompt', () => {
     assertCleanTagSpacing(prompt)
     assertNoNegativePhrasing(prompt)
     assertNoForbiddenLiveActionTerms(prompt)
-    assert25DIllustrationAnchors(prompt)
+    assertReferenceStyleAnchors(prompt)
   })
 
   it('weaves optional motionSummary and clamped durationSec seamlessly', () => {
@@ -314,10 +321,10 @@ describe('buildMotionTransferPrompt', () => {
     assertCleanTagSpacing(prompt)
     assertNoNegativePhrasing(prompt)
     assertNoForbiddenLiveActionTerms(prompt)
-    assert25DIllustrationAnchors(prompt)
+    assertReferenceStyleAnchors(prompt)
   })
 
-  it('locks 2.5D thick-paint illustration anchors including hair-flip and close-up across all 3 modes for Sky 10s dance scenario', () => {
+  it('locks reference visual fidelity including hair-flip and close-up across all 3 modes for Sky 10s dance scenario', () => {
     const modes: MotionTransferMode[] = ['body_camera_only', 'script_only_i2v', 'full_performance']
     for (const transferMode of modes) {
       const prompt = buildMotionTransferPrompt({
@@ -334,7 +341,7 @@ describe('buildMotionTransferPrompt', () => {
         motionSummary: '中景起舞轉身甩髮並平穩推進至近景特寫',
       })
       expect(prompt).toContain('於 10 秒內')
-      expect(prompt).toContain('無論全身律動、轉身甩髮動態或近景特寫，均全程鎖定 2.5D 厚塗插畫質感、銳利深色手繪線稿、柔焦繪畫陰影與手繪筆觸，搭配柔焦繪畫景深與手繪光暈')
+      expect(prompt).toContain('無論全身律動、轉身甩髮動態或近景特寫，均全程維持細緻材質、自然光影與連貫畫風')
       if (transferMode === 'script_only_i2v') {
         expect(prompt).not.toMatch(/@Video\d*/i)
       } else {
@@ -343,7 +350,7 @@ describe('buildMotionTransferPrompt', () => {
       assertCleanTagSpacing(prompt)
       assertNoNegativePhrasing(prompt)
       assertNoForbiddenLiveActionTerms(prompt)
-      assert25DIllustrationAnchors(prompt)
+      assertReferenceStyleAnchors(prompt)
     }
   })
 
@@ -360,7 +367,7 @@ describe('buildMotionTransferPrompt', () => {
         imageCount: 1,
         audioMode: 'motion_only',
       })
-      expect(prompt).toContain('整體畫面全程鎖定 @Image1 嘅 2.5D 厚塗插畫風格，呈現銳利深色手繪線稿、插畫平塗、柔焦繪畫陰影與細膩手繪筆觸，由 @Image1 嘅角色「Ada」演出，角色面貌、髮型髮絲、本次上傳造型圖嘅服裝布料與配件細節全部以 2.5D 厚塗插畫質感完整呈現。')
+      expect(prompt).toContain('整體畫面全程鎖定 @Image1 嘅角色身份與造型；畫風：忠於參考圖本身嘅媒介、細緻材質、光影、色彩及輪廓，由 @Image1 嘅角色「Ada」演出，角色面貌、髮型髮絲、本次上傳造型圖嘅服裝布料與配件細節全部準確完整呈現。')
       expect(prompt).toContain('高冷威嚴、眼神銳利淡漠')
       expect(prompt).not.toContain('黑色蕾絲長裙')
       expect(prompt).not.toContain('舊款紅框眼鏡')
@@ -372,7 +379,7 @@ describe('buildMotionTransferPrompt', () => {
       assertCleanTagSpacing(prompt)
       assertNoNegativePhrasing(prompt)
       assertNoForbiddenLiveActionTerms(prompt)
-      assert25DIllustrationAnchors(prompt)
+      assertReferenceStyleAnchors(prompt)
     }
   })
 
@@ -417,7 +424,7 @@ describe('buildMotionTransferPrompt', () => {
           assertCleanTagSpacing(prompt)
           assertNoNegativePhrasing(prompt)
           assertNoForbiddenLiveActionTerms(prompt)
-          assert25DIllustrationAnchors(prompt)
+          assertReferenceStyleAnchors(prompt)
         }
       }
     }
@@ -446,7 +453,7 @@ describe('buildMotionTransferPrompt', () => {
 describe('formatPromptParagraphs', () => {
   it('only inserts blank lines between sentences and preserves every single character verbatim', () => {
     const dense =
-      '整體畫面全程鎖定 @Image1 嘅 2.5D 厚塗插畫風格，由 @Image1 嘅角色「Luna」演出。性格與神態定調為「高冷威嚴」。於 10 秒內只借鑑 @Video1 嘅身體律動節拍與動畫鏡頭推進節奏，畫風鎖定 @Image1 。背景環境完全以 @Image1 嘅 2.5D 厚塗插畫世界觀繪製。音效：搭配貼合場景嘅自然環境聲。無論全身律動或近景特寫，均全程保持畫面穩定清晰。'
+      '整體畫面全程鎖定 @Image1 嘅 2.5D 厚塗插畫風格，由 @Image1 嘅角色「Luna」演出。性格與神態定調為「高冷威嚴」。於 10 秒內只借鑑 @Video1 嘅身體律動節拍與鏡頭推進節奏，畫風鎖定 @Image1 。背景環境完全以 @Image1 嘅 2.5D 厚塗插畫世界觀繪製。音效：搭配貼合場景嘅自然環境聲。無論全身律動或近景特寫，均全程保持畫面穩定清晰。'
     const formatted = formatPromptParagraphs(dense)
     expect(formatted).toContain('\n\n')
     expect(formatted.split('\n\n').length).toBeGreaterThanOrEqual(4)

@@ -332,7 +332,7 @@ export function buildIterationPrompt(
     const audioLine = hasAudio
       ? '音效：以 @Audio1 作為主音軌，精準同步延展畫面嘅節奏與氛圍。'
       : '音效：延續自然連貫嘅環境聲與動作音效。'
-    return `無縫承接 the previous video 嘅最後一格構圖、人物姿態與光影氛圍，${imgClause}自然延展後續畫面：${requestText}。動畫鏡頭推進平滑連貫，動作節奏自然銜接。${audioLine}畫面穩定清晰，全程保持 2.5D 厚塗插畫質感、手繪光暈與柔焦繪畫景深。`
+    return `無縫承接 the previous video 嘅最後一格構圖、人物姿態與光影氛圍，${imgClause}自然延展後續畫面：${requestText}。動畫鏡頭推進平滑連貫，動作節奏自然銜接。${audioLine}畫面穩定清晰，全程保持前一段嘅畫風、材質與光影連貫。`
   }
 
   const requestText = cleaned || '優化光影層次、色彩質感與運鏡穩定度'

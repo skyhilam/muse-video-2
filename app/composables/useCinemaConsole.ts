@@ -31,6 +31,7 @@ import {
   validateRemoteId,
 } from '#shared/utils/mp4-meta'
 import { buildMotionTransferPrompt, clampMotionDuration, formatPromptParagraphs } from '#shared/utils/motion-prompt'
+import { VISUAL_STYLES, normalizeVisualStyle, visualStyleDirection, type VisualStyle } from '#shared/utils/visual-style'
 import { buildIterationPrompt, inferDirectorIntent } from '#shared/utils/director-intent'
 import { classifyDashMedia, pairDashMedia } from '#shared/utils/dash-pair'
 import { MediaProcessorError, useMediaProcessor } from '~/composables/useMediaProcessor'
@@ -335,6 +336,7 @@ const K = {
   meta: 'muse_video_lib_meta',
   taste: 'muse_video_taste',
   sysPrompts: 'muse_video_sys_prompts',
+  visualStyle: 'muse_video_visual_style',
 } as const
 const VERIFIED_TTL_MS = 7 * 24 * 60 * 60 * 1000
 
@@ -545,7 +547,7 @@ const OMNI_POLISH_SCHEMA = {
   },
 }
 
-const OMNI_POLISH_SYS = 'You are an expert cinema director for Meta muse-video-2.0. Expand the user\'s brief natural-language instruction into a crisp 50-90 word POSITIVE director shot-list in natural HK Traditional Chinese ([Setting/Lighting] + [Subject & Action] + [Camera Movement] + [Sound Cues] + visual stability). STRICTLY preserve every required tag (@Image1..N, @Video1, @Audio1, or "the previous video") verbatim with ASCII spaces before and after each tag. NEVER use negative words (避免/不要/avoid/do not). Return ONLY valid JSON matching the schema.'
+const OMNI_POLISH_SYS = 'You are an expert cinema director for Meta muse-video-2.0. Expand the user\'s brief natural-language instruction into a crisp 50-90 word POSITIVE director shot-list in natural HK Traditional Chinese ([Setting/Lighting] + [Subject & Action] + [Camera Movement] + [Sound Cues] + visual stability). Preserve explicit visual rendering directions and reference identity; never impose an unrelated rendering medium. STRICTLY preserve every required tag (@Image1..N, @Video1, @Audio1, or "the previous video") verbatim with ASCII spaces before and after each tag. NEVER use negative words (避免/不要/avoid/do not). Return ONLY valid JSON matching the schema.'
 
 const G_SYS = 'You are a concise cinema director for Meta muse-video-2.0. Return ONLY valid JSON matching the schema. Write shot_prompt in Traditional Chinese (HK natural tone) as a 50-90 word POSITIVE director shot-list: [Setting/Lighting] + [Characters & Actions] + ["Dialogue" if any] + [Camera movement] + [Sound cues]. NEVER include negative-prompt lists or words like 避免/不要/avoid/do not/negative prompt; describe clean stability positively (e.g., 畫面穩定清晰、純環境音、無配樂無螢幕文字). Keep keyframe_prompt as a concise English visual still prompt leaving room for motion, zero text overlays. When reference images exist, bind characters as Name from @Image1 etc. When reference videos exist, keep exact @Video1/@Video2 tags and specify what to edit vs preserve. When reference audios exist, keep exact @Audio1/@Audio2 tags for voice or music. When previous_video is set, refer to it explicitly as "the previous video" and describe only what happens next. Produce exactly 3 proposals: #1 kind=\'aligned\', #2 kind=\'aligned\' (distinct mood/lens), #3 kind=\'wildcard\' (unexpected counter-intuitive yet cinematic twist).'
 
@@ -810,6 +812,7 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
   const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '')
 
   const S = {
+    visualStyle: 'preserve_reference' as VisualStyle,
     view: 'studio' as 'studio' | 'library',
     token: '',
     remember: false,
@@ -1663,6 +1666,7 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
         ls.d(K.base)
       }
     }
+    S.visualStyle = normalizeVisualStyle(ls.g(K.visualStyle))
     const p = ls.j(K.prefs)
     if (p && typeof p === 'object') {
       if (p.ratio) S.ratio = getR(p.ratio).ratio
@@ -3476,7 +3480,7 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
     if (item.source === 'url') return SP('upb ok', 'HTTPS 連結')
     if (item.uploading) return SP('upb busy', '上傳中…')
     if (item.fileId && (item.source === 'file_id' || item.fileOrigin === S.baseUrl)) {
-      return SP('upb ok', 'file_id ✓')
+      return SP('upb ok', '已上傳 · 可重用')
     }
     return B(
       'bxs',
@@ -3497,6 +3501,7 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
     if (kind === 'audio') rAuds()
     else if (kind === 'prev') rPrev()
     else rVids()
+    rDirectorCanvas()
     try {
       const id = await uploadMediaFile(item, undefined, bv)
       toast(`已上傳 ${item.name}（${id}）`, 'ok')
@@ -3507,6 +3512,7 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
       if (kind === 'audio') rAuds()
       else if (kind === 'prev') rPrev()
       else rVids()
+      rDirectorCanvas()
     }
   }
 
@@ -8088,7 +8094,7 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
     },
   }
 
-  const MT_VISION_SYS = 'You are an expert 2.5D thick-paint illustration animation director for Meta muse-video-2.0 Motion Transfer. You are shown a target character reference portrait (@Image1) followed by 4 chronological keyframes sampled from a SILENT motion-only choreography and anime lens pacing reference video (@Video1 — original audio has been stripped from @Video1; sound comes ONLY from @Audio1 when specified, or newly generated ambient sound). Return ONLY valid JSON matching the schema. CRITICAL STYLE & PERSONA LOCK: Inspect @Image1 carefully for its exact art style, rendering medium, texture, lighting aesthetic, and color palette (e.g. 2.5D 厚塗插畫 / 暗黑哥德厚塗插畫 / 日系動畫賽璐璐 / 手繪水彩插畫), and LOCK @Image1 as the SOLE MASTER VISUAL STYLE of the entire generated video, positively anchoring character, outfit, background, hair-flip motion, and close-ups with 2.5D thick-paint illustration cues (such as 2.5D 厚塗插畫、銳利深色手繪線稿、插畫平塗、柔焦繪畫陰影、手繪筆觸、手繪光暈、柔焦繪畫景深) and anime lens phrasing (such as 動畫鏡頭推進、動畫鏡頭平穩跟拍). Completely ignore @Video1\'s art style, rendering medium, color palette, lighting, and character appearance. STRICTLY HONOR THE REQUESTED TRANSFER MODE: (1) body_camera_only (default Persona Lock): extract ONLY body rhythm, choreography pacing, posture shifts, and anime lens movement from @Video1 keyframes; COMPLETELY DISCARD @Video1\'s facial expressions, winks, pouts, cute gestures, and story — craft facial expressions, gaze, and demeanor strictly from @Image1 + Character Persona + user story note; NEVER describe copying @Video1\'s facial expressions or 神態起伏. (2) script_only_i2v (Pure Image-to-Video Zero Bleed): distill ONLY abstract pacing, anime lens trajectory, and body rhythm from the keyframes into a pure @Image1 -ONLY Image-to-Video shot-list 100% faithful to @Image1\'s art style, Character Persona, expression, and story — MUST NOT include @Video1 anywhere in shot_prompt! (3) full_performance: lock @Image1 master visual style while transferring full body choreography, gestures, expression timing, and anime lens trajectory from @Video1. Summarize the observed motion and anime lens rhythm in motion_summary (15-35 chars, Traditional Chinese HK, using anime lens wording such as 動畫鏡頭推進 / 動畫鏡頭平穩跟拍). Write shot_prompt in natural Traditional Chinese (HK tone) as a crisp 50-90 word POSITIVE director shot-list: ALWAYS leave an ASCII space before and after every tag (@Image1 , @Image2 , @Image3 , @Video1 , @Audio1 — NEVER glue tags onto words). Open shot_prompt by locking @Image1\'s 2.5D thick-paint illustration art style, identity, and Character Persona; conclude with positive 2.5D thick-paint texture, 手繪光暈, 柔焦繪畫景深, and visual stability cues. NEVER use negative words or lists (避免/不要/avoid/do not/negative prompt).'
+  const MT_VISION_SYS = "You are a cinema motion-transfer director for Meta muse-video-2.0. Inspect the target reference portrait for identity, outfit, rendering medium, facial proportions, fine material detail, lighting and palette. Keep its visual medium by default; an explicitly selected visual style changes rendering only while preserving identity and wardrobe. Use the silent motion keyframes only for pacing, posture, choreography, and camera trajectory. Body camera only: expressions, gaze, demeanor, hair, clothing, background, hands and props, text and logos come from the character reference or explicit user direction; the motion clip supplies body movement and camera only. Audio is independent and comes from the requested audio directive. Script only: never emit @Video1 in shot_prompt. Full performance: borrow gesture and expression timing as well, keeping target identity. Follow the requested scene and audio directives. Write a positive HK Traditional Chinese director shot-list with ASCII spaces around each reference tag and stable natural transitions. Return only matching JSON: motion_summary and shot_prompt."
 
   const buildMotionVisionUserText = (opts: {
     characterName: string
@@ -8101,23 +8107,25 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
     sceneDirective: string
     audioDirective: string
     storyNote?: string
+    visualStyle?: VisualStyle
   }): string => {
     const modeRule =
       opts.transferMode === 'script_only_i2v'
-        ? 'Transfer mode: script_only_i2v (PURE IMAGE-TO-VIDEO — ZERO @Video1). Distill ONLY abstract pacing, posture flow, and anime lens trajectory from the keyframes into a pure @Image1-ONLY shot_prompt faithful to @Image1 2.5D thick-paint illustration art style, Character Persona, and story. MUST NOT emit @Video1 anywhere in shot_prompt!'
+        ? 'Transfer mode: script_only_i2v (PURE IMAGE-TO-VIDEO — ZERO @Video1). Distill ONLY abstract pacing, posture flow, and camera trajectory from the keyframes into a pure @Image1-ONLY shot_prompt faithful to @Image1 identity and requested visual medium, Character Persona, and story. MUST NOT emit @Video1 anywhere in shot_prompt!'
         : opts.transferMode === 'full_performance'
-          ? 'Transfer mode: full_performance. Lock @Image1 as sole master visual style while transferring full body choreography, hand gestures, expression timing, and anime lens trajectory from @Video1.'
-          : 'Transfer mode: body_camera_only (PERSONA LOCK). Extract ONLY body rhythm, choreography pacing, posture shifts, and anime lens trajectory from @Video1. COMPLETELY DISCARD @Video1 facial expressions, winks, pouts, cute gestures, and story; drive all facial expressions, gaze, and demeanor strictly from @Image1 and Character Persona.'
+          ? 'Transfer mode: full_performance. Lock @Image1 identity and the selected rendering medium while transferring full body choreography, hand gestures, expression timing, and camera trajectory from @Video1.'
+          : 'Transfer mode: body_camera_only (PERSONA LOCK). Extract ONLY body rhythm, choreography pacing, posture shifts, and camera trajectory from @Video1. COMPLETELY DISCARD @Video1 identity, hairstyle, clothing, background, handheld objects, text, logos, audio, facial expressions, and story; preserve @Image1 prop configuration, facial expressions, gaze, and demeanor unless explicitly directed by the user.'
     const lines = [
       `Target character: ${opts.characterName || '主角'}${opts.characterTraits ? ` (${opts.characterTraits})` : ''}`,
       `Character persona & demeanor lock: ${opts.characterPersona.trim() || 'Maintain @Image1 portrait\'s intrinsic poise, independent facial expressions, and gaze.'}`,
-      `Character portrait tag(s): ${opts.imgTags} (first image attached below is @Image1 — SOLE MASTER VISUAL STYLE).`,
-      `Driving motion reference: ${opts.transferMode === 'script_only_i2v' ? 'Silent choreography and anime lens study clip (for text distillation ONLY — DO NOT mention @Video1 in shot_prompt!)' : '@Video1 (silent motion-only choreography and anime lens clip)'}, target duration: ${opts.durationSec}s; next ${opts.keyframeCount} images are chronological keyframes.`,
+      `Character portrait tag(s): ${opts.imgTags} (first image attached below is @Image1 — identity and original visual medium by default).`,
+      `Driving motion reference: ${opts.transferMode === 'script_only_i2v' ? 'Silent choreography and camera study clip (for text distillation ONLY — DO NOT mention @Video1 in shot_prompt!)' : '@Video1 (silent motion-only choreography and camera clip)'}, target duration: ${opts.durationSec}s; next ${opts.keyframeCount} images are chronological keyframes.`,
+      `Visual rendering direction (explicitly selected): ${visualStyleDirection(opts.visualStyle || S.visualStyle)}. Preserve identity and outfit; this overrides any conflicting medium suggested by the motion clip.`,
       modeRule,
       opts.storyNote?.trim() ? `User story / scene note: "${opts.storyNote.trim()}"` : '',
       `Scene directive: ${opts.sceneDirective}`,
       `Audio directive: ${opts.audioDirective}`,
-      'Output motion_summary (15-35 chars HK Traditional Chinese) and a crisp 50-90 word positive HK Traditional Chinese shot_prompt anchored in 2.5D thick-paint illustration style and anime lens wording, with ASCII spaces around every tag and zero negative words.',
+      'Output motion_summary (15-35 chars HK Traditional Chinese) and a crisp 50-90 word positive HK Traditional Chinese shot_prompt anchored in the selected visual medium and natural camera wording, with ASCII spaces around every tag and zero negative words.',
     ]
     return lines.filter(Boolean).join('\n')
   }
@@ -8280,6 +8288,7 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
     const effImgs = getEffectiveMtImages(sel)
     const usingCustomOutfit = Boolean(sel && sel.images.length === 0 && S.images.length > 0)
     return buildMotionTransferPrompt({
+      visualStyle: S.visualStyle,
       characterName: sel?.name || '',
       characterTraits: usingCustomOutfit ? '' : (sel?.traits || ''),
       characterPersona: sel?.persona || '',
@@ -9070,8 +9079,8 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
               : 'Motion only: clean natural ambient sound matching the scene.'
       const sceneDesc =
         MT.sceneMode === 'custom_scene' && MT.customScene.trim()
-          ? `Render the custom scene "${MT.customScene.trim()}" strictly in @Image1's dominant art style, rendering medium, texture, and lighting aesthetic.`
-          : 'Anchor environment, atmosphere, and story strictly to @Image1\'s art style, palette, and world (never @Video1\'s lighting/story).'
+          ? `Render the custom scene "${MT.customScene.trim()}" in the selected visual medium, preserving @Image1 identity, wardrobe and palette.`
+          : 'Anchor environment and atmosphere to @Image1\'s palette and world in the selected visual medium (never @Video1\'s lighting/story).'
 
       const uParts: any[] = [
         {
@@ -11033,6 +11042,7 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
     visionPrompt: '',
     visionDuration: null as number | null,
     visionMode: null as MotionTransferMode | null,
+    visionStyle: null as VisualStyle | null,
     transferMode: 'body_camera_only' as MotionTransferMode,
     motionSummary: '',
     dismissedUrl: '',
@@ -11388,6 +11398,7 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
             const imgTags = Array.from({ length: imgCount }, (_, i) => `@Image${i + 1}`).join(' ')
             const visionDur = OMNI.userPickedDur ? S.duration : nextDur
             const visionMode = OMNI.transferMode
+            const visionStyle = S.visualStyle
             const storyTxt = (E.omniInput?.value || '').trim()
             const uParts: any[] = [
               {
@@ -11400,9 +11411,10 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
                   keyframeCount: keyframes.length,
                   durationSec: visionDur,
                   transferMode: visionMode,
+                  visualStyle: visionStyle,
                   sceneDirective: storyTxt
-                    ? `Render the requested story/scene strictly in @Image1's dominant art style, texture, and lighting aesthetic.`
-                    : 'Anchor environment, atmosphere, and story strictly to @Image1\'s art style, palette, and world (never @Video1\'s lighting/story).',
+                    ? `Render the requested story/scene in the selected visual medium, preserving @Image1 identity, wardrobe and palette.`
+                    : 'Anchor environment and atmosphere to @Image1\'s palette and world in the selected visual medium (never @Video1\'s lighting/story).',
                   audioDirective:
                     'Silent motion-only driving clip: original BGM will be losslessly muxed after generation. Write clean natural ambient motion cues and DO NOT emit any @Audio1 tag.',
                   storyNote: storyTxt,
@@ -11434,6 +11446,7 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
               OMNI.visionPrompt = shot.slice(0, MAX_LEN)
               OMNI.visionDuration = visionDur
               OMNI.visionMode = visionMode
+              OMNI.visionStyle = visionStyle
               OMNI.motionSummary = summary
               if (!opts?.preserveUserSpec) {
                 OMNI.promptManual = false
@@ -11662,6 +11675,7 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
       const plan = getCurrentDirectorIntent()
       const visionDur = plan.duration || S.duration
       const visionMode = OMNI.transferMode
+      const visionStyle = S.visualStyle
       const storyTxt = (E.omniInput?.value || '').trim()
       const imgCount = Math.max(1, S.images.length)
       const imgTags = Array.from({ length: imgCount }, (_, i) => `@Image${i + 1}`).join(' ')
@@ -11683,9 +11697,10 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
             keyframeCount: keyframes.length,
             durationSec: visionDur,
             transferMode: visionMode,
+            visualStyle: visionStyle,
             sceneDirective: storyTxt
-              ? `Render the requested story/scene strictly in @Image1's dominant art style, texture, and lighting aesthetic.`
-              : 'Anchor environment, atmosphere, and story strictly to @Image1\'s art style, palette, and world (never @Video1\'s lighting/story).',
+              ? `Render the requested story/scene in the selected visual medium, preserving @Image1 identity, wardrobe and palette.`
+              : 'Anchor environment and atmosphere to @Image1\'s palette and world in the selected visual medium (never @Video1\'s lighting/story).',
             audioDirective,
             storyNote: storyTxt,
           }),
@@ -11716,6 +11731,7 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
       OMNI.visionPrompt = shot.slice(0, MAX_LEN)
       OMNI.visionDuration = visionDur
       OMNI.visionMode = visionMode
+      OMNI.visionStyle = visionStyle
       OMNI.motionSummary = summary
       OMNI.promptManual = false
       OMNI.promptCollapsed = false
@@ -12001,11 +12017,13 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
         && !plan.sceneOverride
         && !durChangedFromVision
         && modeMatchesVision
+        && OMNI.visionStyle === S.visualStyle
         && (willHaveAudio || !/@Audio\d+/i.test(OMNI.visionPrompt))
 
       let out = useVision
         ? formatPromptParagraphs(OMNI.visionPrompt)
         : buildMotionTransferPrompt({
+            visualStyle: S.visualStyle,
             characterName: cast?.name || '',
             characterTraits: usingCustomOutfit ? '' : (cast?.traits || ''),
             characterPersona: cast?.persona || '',
@@ -12051,8 +12069,12 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
       }
     }
 
+    if (!rawText && plan.kind === 'image_to_video' && S.images.length) {
+      const tags = S.images.map((_, i) => `@Image${i + 1}`).join(' ')
+      return { prompt: `以 ${tags} 為主角，完整保留身份、髮型與造型。畫風：${visualStyleDirection(S.visualStyle)}。自然微表情、流暢肢體動作與平穩運鏡，畫面清晰連貫。`, source: 'template', hasAutoPrompt: true }
+    }
     if (!rawText) {
-      if (OMNI.visionPrompt && !hasCompletedTake) {
+      if (OMNI.visionPrompt && OMNI.visionStyle === S.visualStyle && !hasCompletedTake) {
         return { prompt: formatPromptParagraphs(OMNI.visionPrompt).slice(0, MAX_LEN), source: 'vision', hasAutoPrompt: true }
       }
       return { prompt: '', source: 'none', hasAutoPrompt: false }
@@ -12074,6 +12096,10 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
     }
     if (!hasCompletedTake && S.videos.length > 0 && !/@Video\d+/i.test(out)) {
       out = `基於 @Video1 嘅畫面與節奏：${out}`
+      injected = true
+    }
+    if (S.images.length > 0) {
+      out = `${out}。畫風：${visualStyleDirection(S.visualStyle)}；角色身份與造型保持一致。`
       injected = true
     }
     if (S.audios.length > 0 && !/@Audio\d+/i.test(out)) {
@@ -12134,6 +12160,10 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
     if (E.omniGoTxt) E.omniGoTxt.textContent = goLabel
     else E.omniGoBtn.textContent = goLabel
     E.omniGoBtn.disabled = OMNI.busy || OMNI.pipeBusy || S.submitting
+    if (E.omniStyleSelect) {
+      E.omniStyleSelect.value = S.visualStyle
+      E.omniStyleSelect.disabled = OMNI.busy || OMNI.pipeBusy || S.submitting
+    }
 
     // Audio mode controls & status preserved cleanly inside the Specs popover
     const showAutoMuxTog = !hasCompletedTake && S.videos.length > 0 && Boolean(S.lastExtractedAudio)
@@ -12268,7 +12298,8 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
         const vDur = Number.isFinite(v.duration) && (v.duration as number) > 0
           ? Math.round(v.duration as number)
           : null
-        const vMeta = [vRatio || '', vDur ? `${vDur}s` : ''].filter(Boolean).join(' · ')
+        const vStatus = isScriptOnly ? '' : v.uploading ? '上傳中…' : (v.source === 'file_id' || (v.fileId && v.fileOrigin === S.baseUrl)) ? '已上傳' : v.source === 'file' ? '待上傳' : ''
+        const vMeta = [vRatio || '', vDur ? `${vDur}s` : '', vStatus].filter(Boolean).join(' · ')
         const vName = isScriptOnly ? '劇本藍本' : formatChipStem(v.name, '動作影片', 12)
         chips.push(
           D(
@@ -14693,6 +14724,31 @@ export function mountCinemaConsole(container: HTMLElement): () => void {
                       { id: 'omniDismissUrlBtn', al: '忽略連結偵測' },
                     ),
                   ),
+                ),
+                D(
+                  'omni-import',
+                  B('!omni-import-btn', '＋ 參考圖', () => openOutfitPicker(false), { al: '上傳參考圖片' }),
+                  B('!omni-import-btn', '＋ 動作片', () => E.omniMotionInput.click(), { al: '上傳動作影片' }),
+                  h('input', {
+                    id: 'omniMotionInput', type: 'file', accept: VID_PICK_ACCEPT, hidden: true,
+                    onchange: (e: Event) => {
+                      const inp = e.target as HTMLInputElement
+                      if (inp.files?.length) void addFiles(inp.files)
+                      inp.value = ''
+                    },
+                  }),
+                  h('label', { c: 'omni-style-label', for: 'omniStyleSelect' }, '風格'),
+                  h('select', {
+                    id: 'omniStyleSelect', c: 'omni-style-select',
+                    onchange: (e: Event) => {
+                      S.visualStyle = normalizeVisualStyle((e.target as HTMLSelectElement).value)
+                      ls.s(K.visualStyle, S.visualStyle)
+                      OMNI.visionPrompt = ''
+                      OMNI.visionStyle = null
+                      if (OMNI.promptManual) toast('已保留手動提示詞；按重設先套用新風格', 'info')
+                      rDirectorCanvas()
+                    },
+                  }, ...Object.entries(VISUAL_STYLES).map(([value, style]) => h('option', { value }, style.label))),
                 ),
                 D(
                   'omni-row f',

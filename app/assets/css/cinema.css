@@ -3166,3 +3166,14 @@ kbd { font: 11px var(--fm); padding: 2px 7px; border-radius: 5px; background: va
   :is(.btn, .bsm, .bxs, .bi, .bis, .ht, .sgb, .ap, .ct, .dc, .dir-chip-edit, .dir-chip-del, .dur-preset, .fp, .sbt, .toast-x, .rmb, .ref-rm, .rtb, .lvl, .fps, .mt, .aplay, .mpki) { min-height: 40px; min-width: 40px; }
   .top :is(.btn, .sgb, .ap) { min-height: 34px; min-width: 34px; }
 }
+
+/* Small camera-roll-friendly import controls; existing media chips carry status. */
+.omni-import { display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-width:0; margin:4px 0 8px; }
+.omni-import-btn, .omni-style-select { font:inherit; font-size:12px; min-height:36px; padding:6px 9px; color:inherit; background:transparent; border:1px solid rgba(128,128,150,.36); border-radius:8px; }
+.omni-style-label { font-size:12px; opacity:.74; margin-left:auto; }
+.omni-style-select { color-scheme:dark; max-width:100%; cursor:pointer; }
+@media (max-width:600px) {
+  .omni-import-btn,.omni-style-select { min-height:44px; }
+  .omni-style-label { margin-left:0; }
+  .omni-style-select { flex:1; min-width:100px; }
+}

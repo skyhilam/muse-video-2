@@ -150,6 +150,7 @@ export interface CastCharacter {
 }
 
 export interface MotionPromptInput {
+  visualStyle?: import('../utils/visual-style').VisualStyle
   characterName: string
   characterTraits?: string
   characterPersona?: string
